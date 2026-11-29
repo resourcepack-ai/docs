@@ -89,6 +89,34 @@ settings, set on its page there.
 | `free` | Exactly the way you were looking |
 | `fixed` | Always the same way, for something with no front |
 
+## Moving one after it's placed
+
+A placed model goes down in the middle of the block you clicked. If its cubes
+weren't built in the middle of their block, it stands off to one side. You can
+fix that where it stands: look at it and run `/rp adjust`.
+
+A panel of buttons comes up in chat. Click them to move it left, right, away,
+closer, up or down (1, 4 or 16 pixels at a time), turn it, or make it bigger or
+smaller. **Center** puts its cubes in the middle of its block in one click,
+which is usually all an off-center model needs. **Reset** puts it back how it
+was placed. The panel keeps working on that model until you pick another, so
+you can step back to look while you click.
+
+```
+/rp adjust                   pick the model you're looking at
+/rp adjust center            center its cubes over its block
+/rp adjust move left 4       left, right, forward, back, up or down, in pixels
+/rp adjust turn 15           degrees clockwise; negative turns it back
+/rp adjust size 1.5          how many times its own size, 0.125 to 8
+/rp adjust reset             back to how it was placed
+```
+
+Directions are the way you're facing. Only what you see moves: the part you
+click to use or break it stays in its block, so a model can move up to a block
+from it on each side. Its seat goes with it. The change is saved on the model
+and stays through restarts. It needs `rpengine.adjust`, which only ops have by
+default, and works on any placed model, Studio's included.
+
 ## What players can hit and walk into
 
 The hitbox (what you can punch) is measured off the model, so a two-block
