@@ -210,6 +210,15 @@ still matters for `llms.txt`**: a new page, a renamed segment, a deleted one. Th
 files is being trustworthy about which links resolve, and a crawler that finds
 a 404 in one has no way to tell us.
 
+The ⌘K palette searches page contents as well as titles. `prebuild` and
+`predev` also run `scripts/gen-search-index.mjs`, which writes every page's
+text, split at its `##` and `###` headings, to `public/search-index.json`
+(gitignored, like `llms-full.txt`). The palette fetches it only when somebody
+opens it, so it is never part of a page's bundle. A heading's id comes from
+the same slugger `rehype-slug` uses, so a result opens the page at the section
+that matched; if a result ever lands at the top of its page instead, the two
+have disagreed about a heading.
+
 The components a page can use without importing anything — `Callout`, `Card`,
 `CardGroup`, `Steps`, `Step` — are registered in `src/mdx-components.tsx`;
 read that file for the props. `Card`'s `icon` comes from the fixed set in

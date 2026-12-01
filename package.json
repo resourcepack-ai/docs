@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/gen-llms-full.mjs",
+    "predev": "node scripts/gen-llms-full.mjs && node scripts/gen-search-index.mjs",
     "dev": "next dev --port 3001",
-    "prebuild": "node scripts/gen-llms-full.mjs",
+    "prebuild": "node scripts/gen-llms-full.mjs && node scripts/gen-search-index.mjs",
     "build": "next build",
     "start": "next start --port 3001",
     "lint": "eslint",
@@ -13,6 +13,7 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "gen:llms-full": "node scripts/gen-llms-full.mjs",
+    "gen:search-index": "node scripts/gen-search-index.mjs",
     "verify:llms": "node scripts/verify-llms.mjs"
   },
   "dependencies": {
