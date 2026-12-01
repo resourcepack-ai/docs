@@ -12,47 +12,50 @@ minutes.
 <Callout type="note" title="You'll need">
   A free ResourcePack AI account, and Minecraft: **Java or Bedrock**. You don't
   need to install anything. Generating uses **AI Credits**, the app's
-  currency: a free account gets 50 every month, and a Block costs 10.
+  currency: the free plan, Starter, gets 50 every 30 days, and a Block costs 10.
 </Callout>
 
 ## Make something
 
 <Steps>
   <Step title="Create a pack">
-    Open [studio.resourcepack.ai](https://studio.resourcepack.ai) and press
-    **New pack**. Give it a name; the description and icon are optional. A
-    pack holds everything you make, and it's what you test and export.
+    Open [studio.resourcepack.ai](https://studio.resourcepack.ai), go to
+    **Resource Packs** and press **New pack**. Give it a name; the description
+    and picture are optional. A pack holds everything you make, and it's what
+    you test and export. Creating it opens the pack's page.
   </Step>
-  <Step title="Press Add asset">
-    Each thing in a pack is an **asset**. The sheet that opens has a row of tabs across the top for **what** you're
-    making: Model, Block, Item, Armor, GUI, Dialog, HUD, Icon, Sound, Emote,
-    Shader, Text Effect and VFX. Under them you choose **how** to start:
+  <Step title="Press Generate">
+    Each thing in a pack is an **asset**. On the pack's page, press
+    **Generate** at the top right. A window opens with a row of tabs across
+    the top for **what** you're making: 3D Model, Item, Block, Dialog, Armor,
+    Sound, Mob and GUI, with everything else (HUD, Icon, Shader, Emote and
+    more) under **More**.
 
-    | Option | What it does |
-    | --- | --- |
-    | **Generate** | You describe it and the AI makes it |
-    | **Blank** | Opens the editor with nothing in it |
-    | **Upload** | Uses files you already have |
-
-    Pick the **Block** tab and **Generate**.
+    Pick the **Block** tab.
   </Step>
   <Step title="Describe what you want">
-    Choose the vanilla block to replace (say, **Stone**), then describe the
-    new look in a sentence. Every Stone block in the game will wear it, so
-    you'll see it everywhere you dig. Talk about the material and its wear,
-    not about pixels:
+    Under **Block to replace**, type the vanilla block this one replaces, for
+    example `stone`. Every Stone block in the game will wear it, so you'll see
+    it everywhere you dig. Then describe the new look in the big box. Talk
+    about the material and its wear, not about pixels:
 
     > rough gray granite, hairline cracks, small flecks of white quartz
 
-    The cost is shown next to the **Generate** button before you press it. A
-    Block takes a minute or two. A 3D Model takes a few minutes, and you can
-    leave the tab while it works. See
+    Stuck for words? Press **Write it for me** under the box, say what you
+    want in a few words, and it writes the description for you. That's free.
+  </Step>
+  <Step title="Press Generate">
+    The cost is shown beside the **Generate** button ("About 10 AI Credits")
+    before you press it. A Block takes a minute or two; a 3D Model takes a few
+    minutes, and you can close the window or leave the tab while it works.
+    The new asset appears in the pack, with its progress on its tile. See
     [Generating with AI](/generating) for every type and what it costs.
   </Step>
   <Step title="Edit it">
     What comes back is a starting point, not the finished thing. Click it to
-    open its editor and fix what isn't right. Blocks, Items and Icons open in
-    the [pixel editor](/blocks), and 3D Models in the [model editor](/models).
+    open its panel, then press **Open in editor** to fix what isn't right.
+    Blocks, Items and Icons open in the [pixel editor](/blocks), and 3D Models
+    in the [model editor](/models).
   </Step>
 </Steps>
 
@@ -67,39 +70,53 @@ The quickest way is our test server. It already runs everything a pack needs.
     own, which is kept between visits.
   </Step>
   <Step title="Link your account (once)">
-    In Studio, open your account page. Under **Minecraft account**, press
-    **Get link code**, then type the command it shows in game:
+    In Studio, open **Account** in the sidebar. Under
+    **Minecraft account**, press **Get a link code**, then type the command it
+    shows in game:
 
     ```
     /permlink 48213097
     ```
 
-    You only do this once. It tells Studio which Minecraft player is you, so
-    it knows where to send your pack.
+    The code is yours alone and works for 10 minutes. You only do this once:
+    it tells Studio which Minecraft player is you, so it knows where to send
+    your pack.
   </Step>
-  <Step title="Press Sync">
-    Back in Studio, press **Sync** at the top of the pack page. Sync sends the
-    pack to your game, to you alone: other players don't see it. On Java the
-    new stone appears where you're standing in a few seconds. On Bedrock you're disconnected
-    and reconnected for a few seconds, because Bedrock only accepts a pack
-    while joining.
+  <Step title="Press Test in game">
+    Back in Studio, click your new block in the pack and press **Test in
+    game** on its panel. Studio sends the pack to your game, to you alone
+    (other players don't see it), and hands you the block. To send the whole
+    pack without picking an asset, press **Test it in game** under **Next
+    steps** on the right of the pack's page.
+
+    On Java the new stone appears where you're standing in a few seconds. On
+    Bedrock you're disconnected and reconnected for a few seconds, because
+    Bedrock only accepts a pack while joining.
+
+    If you skipped the step above, Studio asks you to **Link your game**
+    first, and carries on by itself once you have.
   </Step>
   <Step title="Go round again">
-    Change something in Studio, press Sync, look again. Good packs come from
-    going round this loop a lot, not from getting it right first time.
+    Change something in Studio, press **Test in game**, look again. Good packs
+    come from going round this loop a lot, not from getting it right first
+    time. Inside an editor, the **Sync** button at the top does the same job
+    without leaving the editor.
   </Step>
 </Steps>
 
 <Callout type="tip" title="Your own server">
-  To test on your own Paper or Spigot server instead, install our plugin,
-  [RP Engine](/testing/plugin). Sync works there the same way.
+  To test on your own Paper, Spigot or Folia server instead, install our
+  plugin, [RP Engine](/testing/plugin). When Studio asks you to **Link your
+  game**, run the `/rp sync <code>` it shows there instead of `/permlink`.
+  **Test in game** then works the same way.
 </Callout>
 
 ## When it's finished: export it
 
-You never need a file to test. When the pack is done, export it as a Java
-`.zip` or a Bedrock `.mcpack` from the pack page. To use the `.zip` in your
-own game, put it in your `resourcepacks` folder:
+You never need a file to test. When the pack is done, press **Export…**
+under **Pack details** on the right of the pack's page, and choose a Java
+`.zip` or a Bedrock `.mcpack`. To use the `.zip` in your own game, put it in
+your `resourcepacks` folder:
 
 ```bash
 # Windows
@@ -115,5 +132,6 @@ own game, put it in your `resourcepacks` folder:
 Then turn it on under **Options → Resource Packs**. The exported pack doesn't
 depend on us and keeps working if you never open Studio again. The exceptions
 are things vanilla Minecraft can't do on its own, such as animated models,
-Vehicles and Emotes, which need RP Engine on the server. See
+Vehicles and Emotes, which need RP Engine on the server. To hand the pack to
+every player on your own server, see [Hosting](/distribution). See also
 [Exporting a pack](/exporting).
