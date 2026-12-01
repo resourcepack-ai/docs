@@ -17,7 +17,7 @@ ability, a boss attack, a rank's arrival or a minigame moment. It needs
 
 ## Making one
 
-Press **Add asset** and pick the **VFX** tab. Then either:
+Press **Generate**, open **More** and pick **VFX**. Then either:
 
 - **Describe it** ("a meteor shower that leaves glowing craters"). It costs 30
   credits and takes a minute or two.
@@ -32,8 +32,8 @@ game. Drag to look around it, and scrub through it to stop on a moment.
 
 - **Edit with AI**: say what to change ("make it blue", "twice as big",
   "add a shockwave at the end") and Studio changes that effect.
-- **Play in game**: plays it where you stand on the server your pack is synced
-  to.
+- **Play in game**: plays it where you stand on the server your game is linked
+  to, like **Test in game**.
 - **Recipe**: downloads the effect as JSON, which RP Engine can play from a
   server's own content folder.
 - **Publish to Gallery**: anybody can then copy it into a pack of their
@@ -58,14 +58,15 @@ and Studio gives it a loop section, or ask an existing one with **Edit with AI**
 You need [RP Engine](/rp-engine/vfx) 0.2.20 or newer on a Minecraft 1.21.4+
 server.
 
-1. Press **Sync** and run the `/rp sync <code>` it shows in game. That sends
-   your pack, VFX included, to you on that server.
-2. Press **Play in game**, or run `/rp cast studio:<id>`. The id is the last
+1. Press **Test in game** on the VFX's panel. The first time, Studio asks you
+   to **Link your game**: run the `/rp sync <code>` it shows, in game. Studio
+   sends your pack, VFX included, to you on that server and plays the effect.
+2. To play it again, press **Test in game** again or run `/rp cast studio:<id>`. The id is the last
    part of the VFX page's address. `/rp cast studio:<id> at <x> <y> <z>`
    plays it at a place instead. `/rp cast stop` ends every effect playing.
 
 For every player, not just you, serve the pack with
-[Distribution](/distribution). A player whose pack doesn't have the VFX sees
+[Hosting](/distribution). A player whose pack doesn't have the VFX sees
 nothing. Playing it from other plugins, at coordinates, or on a loop is on
 [VFX in RP Engine](/rp-engine/vfx).
 

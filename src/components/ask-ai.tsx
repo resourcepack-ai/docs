@@ -456,7 +456,7 @@ const EXAMPLES: {
   {
     Icon: Monitor,
     title: "Test a pack on a real server",
-    detail: "Join the test server, or sync to your own",
+    detail: "Join the test server, or use your own",
     question: "How do I test my pack on a real server?",
   },
   {

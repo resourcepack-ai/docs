@@ -24,7 +24,7 @@ A pack holds one HUD, because each piece replaces a vanilla file.
 
 ## Making one
 
-Open a pack, press **Add asset** and pick **HUD**. Describe the theme, for
+Open a pack, press **Generate**, open **More** and pick **HUD**. Describe the theme, for
 example "rusted iron and dried blood" or "frosty winter".
 
 Under **Parts to redraw**, every part starts ticked. Untick the ones you want
@@ -71,7 +71,8 @@ hearts".
 ## Seeing it in game
 
 On a server running [RP Engine](/testing/plugin), our free plugin, press
-**Sync** to send the pack to yourself in game, and look at your screen.
+**Test it in game** under **Next steps** on the pack's page to send the pack to
+yourself in game, and look at your screen.
 Without a plugin, [export](/exporting) the pack and apply it like any resource
 pack. Take a hit to see the
 damage flash, or go underwater for the air row. No command is needed.
@@ -90,7 +91,7 @@ Click the HUD to open its editor, with three modes along the top:
 
 The layers drawn over the whole screen (**Vignette**, **Nausea**, **Frost
 rim**, **Spyglass scope**, **Pumpkin blur** and **Underwater tint**) are a
-second HUD set. Studio's Add asset sheet doesn't offer it yet; it can be made
+second HUD set. Studio's **Generate** window doesn't offer it yet; it can be made
 through the [public API](/api-reference) by asking for the `overlays` set. A
 pack can have one HUD and one set of overlays.
 

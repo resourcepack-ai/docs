@@ -21,8 +21,7 @@ Our [test server](/testing/test-server) has it.
 
 The quickest way to a mob is to describe it.
 
-1. On the pack page, press **Add asset**, stay on the **Model** tab, and set
-   **What is it** to **Mob**.
+1. On the pack page, press **Generate** and pick the **Mob** tab.
 2. Describe the creature: *"a waffle and cake golem boss with a crocodile
    jaw"*, *"a raccoon"*, *"a purple cave spider"*. A reference picture works
    here as it does for any model.
@@ -245,12 +244,13 @@ drops nothing but its XP.
 
 ## Spawning it in game
 
-1. **Sync the pack**: press **Sync** and run the `/rp sync <code>` it shows on
-   a server running RP Engine. That sends the pack, mobs included, to you
-   there. For every player, serve it with [Distribution](/distribution).
-2. Press **Spawn in game** on the model's page (or **Give** on its card) to get
-   a spawn egg for it. Use the egg on a block to hatch the mob there. This needs
-   a 1.20.5 or newer pack.
+1. **Test in game**: on a server running RP Engine, press **Test in game** on
+   the mob's panel. The first time, Studio asks you to **Link your game**: run
+   the `/rp sync <code>` it shows, in game. Studio sends you the pack, mobs
+   included, and hands you a spawn egg for this one. For every player, serve
+   it with [Hosting](/distribution).
+2. Use the egg on a block to hatch the mob there. This needs a 1.20.5 or newer
+   pack.
 3. Or use the commands on the server:
 
 | Command | What it does |
@@ -258,10 +258,10 @@ drops nothing but its XP.
 | `/rp spawn studio:<id>` | Spawns one where you stand |
 | `/rp egg studio:<id> [player] [amount]` | Gives a spawn egg for it |
 
-`<id>` is the model's id, shown on its page.
+`<id>` is the model's id, shown under **Details** on its panel.
 
 Bedrock players joining through Geyser see the mob as its model too, animated
-the same way, from the Bedrock pack a sync sends them (RP Engine 0.2.53 or
+the same way, from the Bedrock pack Test in game sends them (RP Engine 0.2.53 or
 newer). See [Bedrock and Geyser](/rp-engine/bedrock#custom-mobs-and-bound-models).
 
 <CardGroup cols={2}>
@@ -275,7 +275,7 @@ newer). See [Bedrock and Geyser](/rp-engine/bedrock#custom-mobs-and-bound-models
 
 ## Exports
 
-The mob settings reach RP Engine when you sync the pack or serve it with
-Distribution. An exported Java `.zip` carries them too (in its
+The mob settings reach RP Engine when you send the pack with **Test in game**
+or serve it with Hosting. An exported Java `.zip` carries them too (in its
 `studio-content.json`), and RP Engine reads them when the zip is dropped into
 its `content/` folder. The other exports carry the model, but not the mob.

@@ -24,14 +24,15 @@ pages: [Text Effects](/text-effects) make text wave, burn or shine, and
 
 ## Making a 2D shader object
 
-1. Open a pack, press **Add asset**, pick the **Shader** tab and leave the
-   switch on **2D**.
-2. Press **Blank** to build it yourself, or **Generate** and describe it (10
-   credits), for example "health, hunger and level in the bottom left". A
+1. Open a pack, press **Generate**, open **More** and pick **Shader**.
+2. Under **Or start blank**, press **An empty shader** to build it yourself
+   (free), or describe it and press **Generate** (10 credits), for example "health, hunger and level in the bottom left". A
    generated one is made of ordinary pieces you can keep editing.
 3. Draw and place it in the editor (below).
-4. Press **Sync** and run the `/rp sync <code>` it shows in game. Sync sends
-   the pack straight to you on your server and puts the object on your screen.
+4. Press **Test in game** on its panel (or **Sync** at the top of the
+   editor). The first time, Studio asks you to **Link your game**: run the
+   `/rp sync <code>` it shows, in game. Studio sends the pack straight to you
+   on your server and puts the object on your screen.
 5. Decide when players see it: see [Showing it in game](#showing-it-in-game).
 
 <Callout type="warning" title="A 2D shader object needs RP Engine">
@@ -63,7 +64,7 @@ Add components and shapes with the **+** beside Elements.
 | Component | What it is |
 | --- | --- |
 | **Label** | A line of Minecraft text. It can include [live values](#live-values) like `{player}` or `{health}` |
-| **Player head** | The face of the player looking at it. In the editor, and in an exported or distributed pack, it is Steve. A pack sent with **Sync** shows the real faces of the players it was sent to |
+| **Player head** | The face of the player looking at it. In the editor, and in an exported or distributed pack, it is Steve. A pack sent with **Test in game** shows the real faces of the players it was sent to |
 | **Progress bar** | Fills from a live value, solid or in segments. It can change color as the value passes thresholds you set, and **Glow** gives it a soft halo (leave room round it: the glow stops at the canvas edge) |
 | **Picture** | An image you upload or have drawn. Pictures are shared across the pack, so one upload can be used by any number of objects |
 
@@ -230,7 +231,7 @@ renaming it later doesn't change the id, so don't guess it from the current
 name.
 
 To get it to everyone on your server, not just you, serve the pack with
-[Distribution](/distribution) (players get it as they join), or export the pack
+[Hosting](/distribution) (players get it as they join), or export the pack
 as a `.zip` and drop it into RP Engine's `content/` folder ([Adding a resource
 pack](/rp-engine/resource-packs#a-pack-from-resourcepack-ai-studio)). Both need
 RP Engine 0.2.38 or newer.
@@ -264,7 +265,7 @@ from every side and can move.
 
 ### Making one
 
-Press **Add asset**, pick the **Shader** tab, switch to **3D** and describe it,
+Press **Generate**, open **More**, pick **3D Shader** and describe it,
 for example "a slowly spinning plasma orb with a purple core and crackling
 white arcs". It costs 30 credits and takes a few minutes. There is nothing to
 draw by hand, so **Blank** isn't offered.
@@ -294,8 +295,8 @@ across), then either:
   applied. **No plugin is needed**: it works on any server or in single
   player. The object appears just above you and always faces the camera.
   Players can't hit or break it; remove it with `/kill`.
-- **Place in game** puts it in front of you on the server your pack is
-  [synced](/testing/plugin) to. Sync first.
+- **Test in game** on its panel sends the pack and places it in front of you,
+  on a server running [RP Engine](/testing/plugin).
 
 Blocks in front of it hide it, like any other object.
 

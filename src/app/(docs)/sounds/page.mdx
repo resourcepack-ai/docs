@@ -38,7 +38,7 @@ Both land in the `minecraft` namespace, so a new event is played as
 
 ## Making one
 
-Open a pack, press **Add asset** and pick **Sound**. Describe it the way you'd
+Open a pack, press **Generate** and pick the **Sound** tab. Describe it the way you'd
 describe it to someone who has to make it:
 
 > a heavy iron door dragging open, stone grinding, echoing hall
@@ -77,9 +77,10 @@ event can be renamed onto a vanilla one without generating it again.
 ## Hearing it in game
 
 A replacement plays wherever the game would have played the vanilla sound.
-To hear any sound on demand, first send the pack to yourself: on a server
-running [RP Engine](/testing/plugin), our free plugin, press **Sync**. The
-sound's page then has a play command, and a button that plays it to you:
+To hear any sound on demand, on a server running
+[RP Engine](/testing/plugin), our free plugin, press **Test in game** on the
+sound's panel: Studio sends the pack to you and plays the sound where you
+stand. The panel also shows the play command:
 
 ```
 /rp sound studio:<id> @p
@@ -94,7 +95,7 @@ operators:
 ```
 
 <Callout>
-  A player can only hear a sound their pack has. Sync the pack to them first;
+  A player can only hear a sound their pack has. Send them the pack first;
   playing an event they don't have does nothing, with no error.
 </Callout>
 

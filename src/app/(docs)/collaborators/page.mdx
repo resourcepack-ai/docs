@@ -21,9 +21,8 @@ one of those places until it's accepted, declined, withdrawn or expires.
 
 <Steps>
   <Step title="Open the pack's Collaborators page">
-    Press the people icon at the top of the pack page, beside **Edit** and
-    **Export**. Only the pack's owner sees it. Then press **Add
-    collaborator**.
+    Open the pack and choose **Collaborators** in the sidebar, under the
+    pack's name. Only the pack's owner sees it. Then press **Invite**.
   </Step>
   <Step title="Find them by Minecraft username or email">
     **Minecraft username** works if they have linked their Minecraft account
@@ -57,22 +56,22 @@ With **Custom** you make two separate choices: which parts of the pack they
 see, and what they can do there. So "can generate but can't touch my
 Models" is possible.
 
-**Which sections**, matching the tabs on the pack page: Models, Vehicles, Mobs,
-Blocks, Items, Armor, GUIs, HUD, Dialogs, Icons, Sounds, Emotes, Shaders, and
-Distribution. A section they aren't given simply isn't there for them.
+**Parts of the pack**, matching the tabs on the pack page: Models, Vehicles,
+Mobs, Blocks, Items, Armor, GUIs, HUD, Dialogs, Icons, Sounds, Emotes and
+Shaders. A part they aren't given simply isn't there for them.
 
 **What they can do in those sections:**
 
 | Capability | Lets them |
 | --- | --- |
-| **Edit** | Create, edit, rename and delete assets by hand |
-| **Generate with AI** | Run AI generation and edits, which spend AI Credits (see below) |
-| **Sync & test in game** | Send the pack to their own game with **Sync**, and use the in-game buttons |
-| **Export** | Download the pack as a `.zip` or export single models |
-| **Publish to servers** | Update the pack your live server hands its players ([Distribution](/distribution)), pause it or rename a server |
+| **Edit** | Change and delete assets by hand |
+| **Generate** | Make new assets and changes with AI, which spend AI Credits (see below) |
+| **Send to game** | Send the pack to their own game with **Test in game** |
+| **Export** | Export the pack |
+| **Hosting** | Connect servers and release the pack your live server hands its players ([Hosting](/distribution)) |
 
-**Publish to servers** is never part of Editor. Give it by name with Custom
-when you want someone to be able to update a live server.
+**Hosting** is never part of Editor. Give it by name with Custom when you want
+someone to be able to update a live server.
 
 Some things stay yours whatever you grant: renaming, deleting or duplicating
 the pack, changing its icon, moving assets to or from other packs, choosing
@@ -81,12 +80,12 @@ whose credits it spends, and managing collaborators.
 ## Whose credits get spent
 
 Generating costs AI Credits. By default a collaborator spends yours. Change
-it in **Edit pack**, under **AI Credits for this pack**:
+it under **Who pays for collaborators** on the pack's **Collaborators** page:
 
 | Option | What happens |
 | --- | --- |
-| **Use my credits** (default) | Whatever a collaborator generates comes out of your balance |
-| **Everyone uses their own** | Collaborators spend their own credits. Yours stay untouched |
+| **You, the pack's owner** (default) | Anything a collaborator generates comes out of your AI Credits |
+| **Whoever generates** | Collaborators spend their own AI Credits. Yours stay untouched |
 
 Either way your billing history records who ran each action. On a team pack
 this setting doesn't apply to team members, who spend the team's credits unless they have
@@ -94,34 +93,34 @@ chosen to [use their own](/teams#using-your-own-credits).
 
 ## Testing as a collaborator
 
-**Sync** sends the pack into Minecraft for **whoever pressed it**. So a
-collaborator links their own Minecraft account (see
-[Linking your account](/testing/test-server#linking-your-account)) and Sync
-lands on them, not on the pack's owner. To test on their own server instead,
-each collaborator pairs with their own code (see [The plugin](/testing/plugin)).
+**Test in game** sends the pack into Minecraft for **whoever pressed it**. So
+a collaborator links their own Minecraft account (see
+[Linking your account](/testing/test-server#linking-your-account)) and the
+pack lands on them, not on the pack's owner. To test on their own server instead,
+each collaborator pairs with their own code (see [RP Engine on your server](/testing/plugin)).
 
 ## Hearing about what they do
 
 **Notifications** on the Collaborators page chooses what you're told about and
 where, by email, Discord message or in-game chat (the same channels as
-[generation notifications](/generating#getting-told-when-its-done)). Set it for the whole pack, or override it per person from the
-gear beside their name.
+[generation notifications](/generating#getting-told-when-its-done)). Set it for the whole pack, or override it per person with
+**Notifications…** in the **···** menu on their row.
 
 | Event | On by default |
 | --- | --- |
-| Adds something | |
-| Edits something | |
-| Deletes something | Yes |
-| Runs AI generation | Yes |
-| Syncs to Minecraft | |
+| Adds an asset | |
+| Changes an asset | |
+| Deletes an asset | Yes |
+| Generates with AI | Yes |
+| Sends the pack to a game | |
 | Exports the pack | |
-| Accepts collaboration invite | Yes |
+| Accepts an invitation | Yes |
 
-Every event is sent as it happens, so turning on **Edits something** for a busy
+Every event is sent as it happens, so turning on **Changes an asset** for a busy
 collaborator means a message per save.
 
 ## Changing or removing access
 
-The gear beside a collaborator's name opens their grant, so you can change what
-they reach. **Remove from pack** ends their access and their sync code for the
-pack straight away. Anything they made stays in the pack.
+The **···** menu on a collaborator's row lets you change what they reach.
+**Remove from pack** ends their access straight away, and the game they linked
+for it stops getting the pack. Anything they made stays in the pack.

@@ -40,16 +40,19 @@ for you and puts it in the give command.
 
 ## Making one
 
-Open a pack, press **Add asset** and pick **Item**. Choose the **Item to
-reskin** (or **Custom** for a custom item), then how it **Applies to**, and
-keep **Shape** on **2D**.
+Open a pack, press **Generate** and pick the **Item** tab. Open **Advanced**
+under the description: type the **Vanilla item to replace** (leave it empty
+for a custom item), choose what it **Applies to**, and keep **Shape** on
+**2D**.
 
 Then either:
 
 - **Generate**: describe it, for example "a rune-etched iron key, cold blue
   glow along the teeth". See [Generating with AI](/generating).
-- **Blank**: draw it yourself in the pixel editor.
-- **Upload**: bring a PNG you already have, or a model (`.json` or
+- **Blank**: under **Or start blank** in the same window, draw it yourself in
+  the pixel editor. Free.
+- **Upload**: press **Upload** beside **Generate** on the pack's page, and
+  bring a PNG you already have, or a model (`.json` or
   `.bbmodel`) for a 3D item. Once Studio knows which vanilla item a file is
   for, its row asks whether it changes **Every one** of that item (a reskin)
   or **Custom model data only** (a variant), the same choice as **Applies
@@ -66,18 +69,18 @@ Then either:
 A generated sprite comes in those four sizes only. For any other size, draw it
 from blank or upload it.
 
-On the item's page, **Regenerate** tries the same prompt again and **Edit with
-AI** changes one thing about the sprite you have, which is usually what you
+On the item's panel, **Regenerate** (in its **···** menu) tries the same
+prompt again and **Change with AI** changes one thing about the sprite you have, which is usually what you
 want when only a detail is wrong.
 
 ### Choosing from 4 versions
 
 Every 2D Item you generate is drawn 4 times, and Studio
-picks the best one to start you off. On Creator, Studio or a Team, the **Versions** card on
-its page shows all 4: hover over one to preview it, and click it to use it
+picks the best one to start you off. On Creator, Studio or a Team, the **Takes** card on
+its panel shows all 4: hover over one to preview it, and click it to use it
 instead. Switching is free, and the one it replaces stays in the 2D Item's AI
-history, so you can always switch back. On the free plan, the card shows that 4
-were drawn.
+history, so you can always switch back. On Starter, the free plan, the card
+shows that 4 were drawn.
 
 With a reference picture of the thing itself, 2 of the 4 are redrawn from
 your picture and 2 are drawn from a description of it, in no particular
@@ -96,7 +99,7 @@ That's wrong for a staff, a wand or a flag. A variant or a custom item has a
 | **Rod** | A fishing rod: the tool angle turned the other way |
 
 For **Tool**, draw the handle in the bottom left and the tip in the top right,
-as vanilla's swords are. Sync to see the change in game; it's in every export
+as vanilla's swords are. Press **Test in game** to see the change in game; it's in every export
 too. A reskin is held the way its vanilla item is, so it has no card.
 
 ### Drawing a good sprite
@@ -113,12 +116,13 @@ the same one Blocks use. Two habits help:
 ## Seeing it in game
 
 On a server running [RP Engine](/testing/plugin), our free plugin, press
-**Sync**: Studio sends the pack straight to you in game. A reskin needs nothing
-else, since every copy of that item already shows it. Without a plugin,
+**Test in game** on the item's panel: Studio sends the pack straight to you in
+game and hands you one. A reskin needs nothing else, since every copy of that
+item already shows it. Without a plugin,
 [export](/exporting) the pack and add it like any resource pack.
 
-For a variant or a custom item, the item's page has the give command and a
-**Give in-game** button that hands you one directly. A variant's command looks
+For a variant or a custom item, the item's panel also shows the give command,
+to copy into a shop, a crate or your own plugin. A variant's command looks
 like this:
 
 ```
@@ -132,9 +136,9 @@ behavior, an ID or a permission in RP Engine, define it in a
 [content pack](/rp-engine/items) and point its `texture:` at this picture.
 
 The string in `custom_model_data` is made from the item's name, so it can come
-out long. To pick a shorter one, press the pencil on the item's page and change
-**Custom Model Data**. Copies handed out before the change stop showing the
-item, so give them again after you Sync.
+out long. To pick a shorter one, change **Custom Model Data** on the item's
+panel. Copies handed out before the change stop showing the item, so give them
+again after you next press **Test in game**.
 
 ## States: a bow that draws back
 

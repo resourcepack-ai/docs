@@ -32,11 +32,12 @@ Several features need a recent plugin version: see [Plugin versions](#plugin-ver
 
 <Steps>
   <Step title="Add a dialog to your pack">
-    Open a pack, press **Add asset** and pick **Dialog**. Then choose:
+    Open a pack, press **Generate** and pick the **Dialog** tab. Then either:
 
     - **Generate**: describe the screen and the AI designs it. See
       [Generating one](#generating-one).
-    - **Blank**: start from nothing (a title, a line of words and a **Close**
+    - **Blank**: under **Or start blank**, press **An empty dialog** (free) to
+      start from nothing (a title, a line of words and a **Close**
       button) or from a **template**: an event shop, a quest board, a server
       hub, a rank store, daily rewards, a crate, a profile, warps, rules, a
       welcome screen, an NPC conversation, a battle pass, a podium, a hero
@@ -53,10 +54,11 @@ Several features need a recent plugin version: see [Plugin versions](#plugin-ver
     the editor](#finding-your-way-round-the-editor).
   </Step>
   <Step title="Send it to your server">
-    On a server running RP Engine, press **Sync** in Studio. Sync sends your
-    pack (pictures and dialogs together) to you in game, in seconds, without
-    a restart. The first time, it asks you to link the pack to your server:
-    see [The plugin](/testing/plugin). Our [test server](/testing/test-server)
+    On a server running RP Engine, press **Test in game** on the dialog's
+    panel (or **Sync** at the top of its editor). It sends your pack
+    (pictures and dialogs together) to you in game, in seconds, without a
+    restart, and opens the dialog. The first time, it asks you to link your
+    game: see [RP Engine on your server](/testing/plugin). Our [test server](/testing/test-server)
     already runs RP Engine if you don't have a server yet.
   </Step>
   <Step title="Open it">
@@ -107,14 +109,14 @@ tall before saving. Kits, banners, motion and the rest of the
 
 There are two ways, and you can use both.
 
-**Sync, with RP Engine.** Press **Sync** and the dialog opens straight away
-with `/rp dialog <id>`, no restart needed. RP Engine also writes your dialogs
+**Test in game, with RP Engine.** Press **Test in game** and the dialog opens
+straight away, as it does with `/rp dialog <id>`, no restart needed. RP Engine also writes your dialogs
 into a datapack, so after the next restart each one also has a real
 `namespace:id` you can open from a command block or your own datapack.
 
 **As files.** The editor's **Export** menu downloads the dialog for a server
-you don't Sync to, and for [Dialog Engine](/dialog-engine), which doesn't
-take a Sync (the two plugins don't share dialogs):
+you don't test on, and for [Dialog Engine](/dialog-engine), which Studio
+doesn't send packs to (the two plugins don't share dialogs):
 
 | Export | Where it goes |
 | --- | --- |
@@ -1147,11 +1149,11 @@ placeholder glyphs come out white, and so on.
 
 ## Questions
 
-- **`/rp dialog` can't find my dialog.** Press **Sync** again, and
+- **`/rp dialog` can't find my dialog.** Press **Test in game** again, and
   check the id with `/rp dialogs`. The server and the player's game both need
   Minecraft 1.21.6 or newer.
 - **The screen opens but shows boxes or nothing.** The player doesn't have
-  your resource pack (or has an older copy). Sync again, or check the pack your
+  your resource pack (or has an older copy). Press **Test in game** again, or check the pack your
   server sends.
 - **Can I remove the blur behind a dialog?** No. The game blurs the world
   behind every menu, and how much is each player's own **Menu Background
@@ -1166,7 +1168,7 @@ placeholder glyphs come out white, and so on.
 
 Dialogs made before 30 September 2026 may be in the older UI style: a drawn
 256×256 picture with button guides, edited in the GUI editor. They still open,
-edit and sync as before, but new dialogs aren't made this way.
+edit and go to your game as before, but new dialogs aren't made this way.
 
 When you open one, the editor asks whether to **Convert** it to the Dialog
 style or **Keep as it is**. Converting keeps how it looks and what every click
@@ -1188,4 +1190,4 @@ as it is is remembered in that browser.
 - **Nudge**: if the picture sits a few pixels off in game, type an offset in the
   **Nudge** fields, save and look again.
 - A UI-style dialog saved before 26 September 2026 only answers clicks on its
-  first line in 1.21.9 and newer. Open it, save, and sync again.
+  first line in 1.21.9 and newer. Open it, save, and send it to your game again.

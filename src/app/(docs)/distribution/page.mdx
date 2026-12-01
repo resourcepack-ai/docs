@@ -1,44 +1,50 @@
 export const metadata = {
-  title: "Distribution",
+  title: "Hosting",
   description:
     "Serve your pack to your own server's players, on whatever Minecraft version each of them is running.",
 };
 
-# Distribution
+# Hosting
 
-Distribution is how you give your pack to **every player on your own
-server**. You connect your server to a pack once. After that, whenever you
-press **Publish** in Studio, everyone who joins gets the new version
-automatically. Studio also shows you who downloaded it.
+Hosting is how you give your pack to **every player on your own server**.
+You connect your server to a pack once. After that, whenever you press
+**Release** in Studio, everyone who joins gets the new version automatically.
+Studio also shows you who got it.
 
-It's the step after testing. **Sync** (see [The plugin](/testing/plugin))
-sends a pack to just you while you build it. Distribution is the finished pack
-your server runs for everybody.
+It's the step after testing. **Test in game** (see [RP Engine on your server](/testing/plugin))
+sends a pack to just you while you build it. Hosting is the finished pack your
+server runs for everybody. (RP Engine's commands and config still call this
+**distribution**, as in `/rp distribute`.)
 
 You need [RP Engine](/testing/plugin), our free plugin, on the server.
 
 ## Setting it up
 
 <Steps>
-  <Step title="Choose the pack">
-    In Studio, open **Distribution** in the sidebar, press **Serve a pack**,
-    and choose the pack your server should hand its players.
+  <Step title="Open the pack's Hosting page">
+    In Studio, open the pack and choose **Hosting** in the sidebar, under the
+    pack's name. (**Put it on your own server** under **Next steps** on the
+    pack's page goes to the same place.) Only the pack's owner sees it, or a
+    collaborator given **Hosting**.
+  </Step>
+  <Step title="Release the pack">
+    Press **Release** in the bar at the top, tick the Minecraft versions your
+    players use, and confirm. Each ticked version is built straight away, so
+    nobody waits when they join.
   </Step>
   <Step title="Connect your server">
-    You get an eight-digit code, good for 30 minutes. On your server, as an
-    operator (or anyone with the `rpengine.distribute` permission), run:
+    Press **Connect a server**. With [RP Engine](/testing/plugin) installed,
+    run the command Studio shows in your server's console (or in game, as an
+    operator or anyone with the `rpengine.distribute` permission). It carries
+    an eight-digit code that works for 30 minutes:
 
     ```
     /rp distribute 12345678
     ```
 
     This is called **binding** the server to the pack. The server remembers
-    it, so you do it once. A pack can be bound to up to 10 servers.
-  </Step>
-  <Step title="Publish">
-    Press **Publish**, tick the Minecraft versions your players use, and
-    confirm. Each ticked version is built straight away, so nobody waits when
-    they join.
+    it, so you do it once, and Studio shows **Your server is connected** when
+    it has. A pack can be bound to up to 10 servers.
   </Step>
 </Steps>
 
@@ -47,10 +53,10 @@ Players get the pack the next time they join. No restart is needed.
 ## Updating the pack
 
 Change the pack in Studio as usual, then press **New release** on its
-Distribution page. It builds your ticked versions again and replaces what
+Hosting page. It builds your ticked versions again and replaces what
 players get. There's one live release at a time, and no rollback.
 
-Players only ever get what you last published, not what's in the editor, so a
+Players only ever get what you last released, not what's in the editor, so a
 half-finished edit never reaches your server.
 
 ## Which Minecraft versions to tick
@@ -65,8 +71,8 @@ Each version you tick is a separate build of the pack.
   automatically, if the pack has anything Bedrock can show. See
   [Bedrock and Geyser](/bedrock).
 
-The version breakdown on the Distribution page shows which versions your
-players are really on, so you can tick any you missed and publish again.
+The **Versions** breakdown on the Hosting page shows which versions your
+players are really on, so you can tick any you missed and release again.
 
 <Callout type="note" title="Brand-new Minecraft versions">
   A version we haven't added yet shows as unrecognized. Those players start
@@ -75,9 +81,11 @@ players are really on, so you can tick any you missed and publish again.
 
 ## Seeing who got it
 
-The Distribution page shows downloads per day for the last 30 days, which
-versions your players are on, recent joins, and each bound server with the
-last time it served somebody.
+The Hosting page shows serves per day for the last 30 days, which versions
+your players are on, recent serves, every player who got it (**Players**) and
+each connected server with the last time it served somebody (**Servers**).
+The **Hosting** page in Studio's main sidebar, outside any pack, adds it all
+up across your packs.
 
 **Watch the Declined count.** Players can turn off server resource packs in
 their server list settings (*Server Resource Packs*) and never see a prompt,
@@ -89,20 +97,19 @@ can be faked, so unique-player counts there are an estimate.
 
 ## Pausing and stopping
 
-The **Manage** card at the bottom of the Distribution page has two buttons:
+The Hosting page has two buttons for this:
 
 - **Pause** stops your servers handing out the pack, and keeps everything
   else. **Resume** starts again with no rebuild.
-- **Stop distributing** deletes the release, disconnects every server and
-  clears the numbers. The pack itself is kept, and you can start again from
-  **Serve a pack**. Only the pack's owner can do this.
+- **Stop hosting** deletes the release, disconnects every server and clears
+  the numbers. The pack itself is kept, and you can host it again later from
+  the start. Only the pack's owner can do this.
 
-To rename a bound server, press the pencil beside its name. To disconnect just
-one, press the bin beside it.
+To rename or disconnect one server, use the menu on its row under **Servers**.
 
 ## On your server
 
-When you publish, RP Engine puts the pack in its content folder (the folder of
+When you release, RP Engine puts the pack in its content folder (the folder of
 packs it builds and sends to players) as
 `plugins/RPEngine/content/studio-<pack>/`. It's merged with anything else you
 have there, so players still download one pack. `/rp shaders`, `/rp dialogs`
@@ -117,31 +124,31 @@ not in the folder: files you edit there by hand are copied to
 | `/rp distribute off` | Disconnects the server and removes the folder |
 | `/rp distribute off --keep` | Disconnects the server and keeps the folder as your own content, no longer updated |
 
-This needs RP Engine 0.2.49 or newer. Older versions send the published pack
+This needs RP Engine 0.2.49 or newer. Older versions send the released pack
 to each player separately instead of writing the folder.
 
 ### Players on many versions
 
 The folder holds the build for your server's own version (or the nearest one
-below it that you published), and that's what every Java player gets. If your
+below it that you released), and that's what every Java player gets. If your
 players join on many versions through ViaVersion, set
 `distribution.mode: cdn` in RP Engine's [config](/rp-engine/config#studio):
 each player is then sent the build for their own version. A player on a version you
 didn't tick is then sent nothing, and shows up in the version breakdown.
 
 **Shader objects or Dialogs not showing?** They need RP Engine 0.2.38 or newer
-and a release published on or after 29 October 2026. Press **New release** if
+and a release made on or after 29 October 2026. Press **New release** if
 yours is older.
 
-## Who can publish
+## Who can release
 
-On your own packs, you. A [collaborator](/collaborators) can see the
-Distribution numbers if you give them that section, but publishing needs the
-**Publish to servers** permission, which you grant separately. On a
-[team](/teams), owners and admins can publish; members can't.
+On your own packs, you. A [collaborator](/collaborators) can connect servers
+and release only with the **Hosting** permission, which you grant by name
+with a Custom role. On a [team](/teams), owners and admins can release;
+members can't.
 
 ## Limits
 
-Every plan can distribute. Starter serves up to 50 different players a month,
+Every plan can host. Starter, the free plan, serves up to 50 different players a month,
 counted across all the packs you own. Hobby, Creator, Studio and Team are unlimited.
-Your current usage is on the Distribution page.
+Your current usage is under **Delivery** on the Hosting page.

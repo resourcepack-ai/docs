@@ -14,26 +14,35 @@ is shown before you start.
 ## Generating something
 
 <Steps>
-  <Step title="Open Add asset">
-    On your pack's page, press **Add asset**.
+  <Step title="Open Generate">
+    On your pack's page, press **Generate** at the top right. The window
+    asks **What do you want to make?**
   </Step>
   <Step title="Pick what you're making">
-    Choose a tab along the top (Model, Block, Item and so on), then
-    **Generate**.
+    Choose a tab along the top: 3D Model, Item, Block, Dialog, Armor, Sound,
+    Mob or GUI. Everything else (HUD, Icon, Rank Tag, Shader, 3D Shader, Text
+    Effect, VFX, Transition, Loading Screen, Emote, Emote Group, Tooltip and
+    Custom GUI) is under **More**.
   </Step>
-  <Step title="Fill in the form">
-    Write your prompt. Depending on the type you also pick which vanilla block
-    or item it replaces, a size for pixel art, or a sound event name.
+  <Step title="Describe it">
+    Write your prompt in the box. Depending on the type you also fill in the
+    vanilla block it replaces, or open **Advanced** for things like a size for
+    pixel art, the vanilla item to replace, or a sound event name. The right
+    side has a few ideas to **Try one of these**.
   </Step>
   <Step title="Press Generate">
-    The cost is on the button. Most things take a minute or two, a 3D Model a
-    few minutes, and you can leave the page while it works. The new asset
-    appears in the pack when it's ready.
+    The cost is shown beside the button ("About 10 AI Credits"); hover it to
+    see how long it usually takes. Most things take a minute or two, a 3D
+    Model a few minutes, and you can close the window or leave the page while
+    it works. The new asset appears in the pack, with its progress on its
+    tile, and is ready to open when it finishes.
   </Step>
 </Steps>
 
-If you can't think how to phrase it, press **Write a prompt for me**, say
-what you want in a few words, and it fills in the prompt box. That's free.
+If you can't think how to phrase it, press **Write it for me** under the box,
+say what you want in a few words, and it writes the prompt for you. That's
+free: it costs no AI Credits, though there is a daily limit on how many it
+writes. **Undo** brings back what you had.
 
 Making a lot at once, or a whole pack? Press **Chat** instead and describe
 it: you get a list of everything to make, with prices, and generate it all
@@ -41,8 +50,10 @@ with one button. See [Chat](/chat).
 
 ## What each type can start from
 
-**Generate** is the AI. **Blank** opens the editor empty. **Upload** uses a
-file you already have.
+**Generate** is the AI. **Blank** opens the editor empty: in the **Generate**
+window, press **An empty …** under **Or start blank** (free). **Upload** uses a
+file you already have: press **Upload** beside **Generate** on the pack's
+page.
 
 | Type | Generate | Blank | Upload |
 | --- | --- | --- | --- |
@@ -54,7 +65,7 @@ file you already have.
 | **Dialog** | ✓ | ✓ | ✕ |
 | **HUD** | ✓ | ✓ | `.png` sheet |
 | **Icon** | ✓ | ✓ | `.png` `.jpg` `.webp` |
-| **Rank Tag** (on the Icon tab) | ✓ | ✓ | ✕ |
+| **Rank Tag** | ✓ | ✓ | ✕ |
 | **Sound** | ✓ | ✓ | `.ogg` `.mp3` `.wav` |
 | **Emote** | ✓ | ✓ | ✕ |
 | **Shader** (2D or 3D) | ✓ | ✓ | ✕ |
@@ -66,9 +77,9 @@ Item 16, 32, 64 or 128, and an Icon 8, 16, 32, 64 or 128 pixels tall. Blocks,
 2D Items and Icons are each drawn 4 times, and you get the best one (see
 below).
 
-An emote **Group** (a set of Emotes a player wears while moving) is made from
-Emotes you already have, so it's started blank. Vehicles and Mobs start as a
-3D Model: see [Vehicles](/vehicles) and [Mobs](/mobs). Skins are made from
+An **Emote Group** (a set of Emotes a player wears while moving) is made from
+Emotes you already have, so it's started blank. A Vehicle starts as a
+3D Model, and a Mob has its own **Mob** tab: see [Vehicles](/vehicles) and [Mobs](/mobs). Skins are made from
 their own page: see [Skins](/skins).
 
 ## What it costs

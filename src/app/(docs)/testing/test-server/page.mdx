@@ -8,8 +8,8 @@ export const metadata = {
 
 Our test server is the quickest way to see a pack in Minecraft. It's free,
 already runs everything a Studio pack needs, and you don't need a server of
-your own. You link your Minecraft account once, then press **Sync** in Studio
-and your pack loads on your game.
+your own. You link your Minecraft account once, then press **Test in game**
+in Studio and your pack loads on your game.
 
 ```
 play.resourcepack.ai
@@ -20,13 +20,14 @@ so Java and Bedrock players see each other.
 
 ## Linking your account
 
-Do this once. It tells Studio which player is you, so **Sync** knows where to
-send your pack. It also gives you your [in-game rank](#your-in-game-rank).
+Do this once. It tells Studio which player is you, so **Test in game** knows
+where to send your pack. It also gives you your [in-game rank](#your-in-game-rank).
 
 <Steps>
   <Step title="Get a code from Studio">
-    On your [account page](https://studio.resourcepack.ai/account), under
-    **Minecraft account**, press **Get link code**. It's good for ten
+    Open **Account** in Studio's sidebar
+    ([studio.resourcepack.ai/account](https://studio.resourcepack.ai/account)).
+    Under **Minecraft account**, press **Get a link code**. It's good for ten
     minutes.
   </Step>
   <Step title="Run it in game">
@@ -39,9 +40,14 @@ send your pack. It also gives you your [in-game rank](#your-in-game-rank).
 
 ## Seeing your pack
 
-Once you're linked there's no per-pack setup: press **Sync** on any pack while
-you're on the server and it arrives. On Java it loads where you stand; on
-Bedrock you're briefly disconnected and reconnected.
+Once you're linked there's no per-pack setup. While you're on the server,
+open any pack in Studio and press **Test it in game** under **Next steps** on
+the right of the pack's page, or **Test in game** on any asset, and the pack
+arrives. On Java it loads where you stand; on Bedrock you're briefly
+disconnected and reconnected.
+
+If you press either before linking, Studio opens **Link your game** with the
+command to run, and carries on by itself once you have.
 
 <Callout type="note">
   The pack goes to **you**, not to the whole server. Someone standing next to
@@ -51,20 +57,25 @@ Bedrock you're briefly disconnected and reconnected.
 ## Trying out each asset
 
 Reskins are live as soon as the pack loads: every reskinned block, item or
-sound in the world uses your version. For everything else, the asset's page in
-Studio has a button that does it for you while you're on the server:
+sound in the world uses your version. For everything else, click the asset in
+your pack and press **Test in game** on its panel (or right-click it and
+choose **Test in game**, or press Ctrl+T). It sends the pack first, so what you
+get matches what's in Studio, then does whatever suits that kind of asset.
+Hover the button to see what it will do:
 
-| Asset | Button | What happens in game |
-| --- | --- | --- |
-| Model | **Give in-game** | The model's item lands in your hand. Right-click a block to place it; punch it to pick it back up |
-| Block | **Give in-game** | You're handed the vanilla block it reskins |
-| Item | **Give in-game** | You're handed the item, tagged so it wears your sprite |
-| GUI | **Open in-game** | The reskinned screen opens in front of you |
-| Icon | **Send in-game** | The Icon arrives in your chat |
-| Sound | **Play in-game** | The Sound plays where you're standing |
+| Asset | What happens in game |
+| --- | --- |
+| Model, Vehicle | The model's item lands in your hand. Right-click a block to place it; punch it to pick it back up. A Model's button first asks what size to place it at, and which animation to play when it has more than one |
+| Block, Item, Tooltip | You're handed it |
+| Mob | You're handed a spawn egg for it |
+| GUI, Dialog | It opens in front of you. A Dialog with several pages asks which page |
+| Icon, Rank Tag, Text Effect | It shows in your chat |
+| Sound, Emote, VFX, Transition | It plays where you're standing |
+| Armor, Emote Group | It's put on you |
+| Shader | A 2D shader shows on your screen; a 3D one is placed in front of you |
 
-Each button sits next to the matching command, so you can copy that instead to
-type it yourself or use it on your own server.
+A HUD or a Loading Screen has no button of its own: send the whole pack with
+**Test it in game** under **Next steps** on the pack's page and look.
 
 ## Where to build
 
@@ -99,7 +110,7 @@ It's removed after **a week without a visit**; any visit resets the clock.
 | `/shared` (or `/plot`) | Straight to the shared sandbox in the lobby |
 | `/leave` | Leave the sandbox you're in |
 | `/hub`, `/lobby`, `/spawn` | Back to the lobby |
-| `/builder` | Every model in the pack you synced, in a menu to take them from. The Builder NPC in both sandboxes opens the same menu |
+| `/builder` | Every model in the pack you last sent from Studio, in a menu to take them from. The Builder NPC in both sandboxes opens the same menu |
 | `/arena` | Go to the boss arena and fight the Brass Colossus. `/arena leave` brings you back |
 | `/cinematic` | Take the balloon tour of the server |
 

@@ -18,12 +18,14 @@ resource pack can't play them, and they aren't in a Bedrock `.mcpack`.
 
 ## Making one
 
-Open a pack, press **Add asset** and pick **Emote**. There are two ways in:
+Open a pack, press **Generate**, open **More** and pick **Emote**. There are
+two ways in:
 
 - **Generate**: describe the motion and the AI animates it. It costs 25
   credits and takes one to five minutes. An emote that uses one of your models
   (a chair, a sword) can cost more the first time, while that model is rigged.
-- **Blank**: opens the editor with nothing on the timeline, to key by hand.
+- **Blank**: under **Or start blank**, **An empty emote** opens the editor
+  with nothing on the timeline, to key by hand. Free.
 
 When generating, describe the movement, not the character:
 
@@ -112,8 +114,8 @@ armor stomp, a strut, a zombie shuffle. It holds one emote per movement state:
 A state left empty uses the player's normal animation. Many sets look best
 with only a walk and an idle.
 
-To make one, press **Add asset**, pick **Emote**, then **Group** (groups are
-made blank, since they're built from emotes). Name the group, then for each
+To make one, press **Generate**, open **More** and pick **Emote Group**
+(groups are made blank, since they're built from emotes). Name the group, then for each
 state choose **Use an existing emote**, **Generate one** or **Draw a new one**.
 A pack holds up to 16 groups. Deleting a group keeps its emotes.
 
@@ -153,21 +155,23 @@ other players in it, since they're held in place around the lead.
   <Step title="Install RP Engine">
     On your server. See [Installing RP Engine](/rp-engine/install).
   </Step>
-  <Step title="Sync">
-    Press **Sync** in the pack or the emote editor, and run the
-    `/rp sync <code>` it shows in game. That sends the pack, emotes included,
-    to you on that server. For every player, serve the pack with
-    [Distribution](/distribution).
+  <Step title="Test in game">
+    Press **Test in game** on the emote's panel (or **Sync** at the top of the
+    emote editor). The first time, Studio asks you to **Link your game**: run
+    the `/rp sync <code>` it shows, in game. That sends the pack, emotes
+    included, to you on that server, and plays the emote on you. For every player, serve the pack with
+    [Hosting](/distribution).
   </Step>
   <Step title="Play it">
-    `/emote <name>`, or `/emote` and Tab to list them. Each emote's card on the
-    pack page has a button that copies its command.
+    `/emote <name>`, or `/emote` and Tab to list them. Each emote's panel in
+    Studio shows its command, with a button to copy it.
   </Step>
 </Steps>
 
 A player needs a rig (a copy of the emote built from their own skin) in the
 pack before they can emote. RP Engine makes these automatically. If someone
-who joined after the last sync can't emote, sync again.
+who joined after the pack was last sent can't emote, press **Test in game**
+again.
 
 Hand-written emote files, permissions, what stops an emote and the server's
 settings are all on [Emotes in RP Engine](/rp-engine/emotes).

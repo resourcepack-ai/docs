@@ -7,8 +7,8 @@ export const metadata = {
 # Exporting
 
 Exporting turns your pack into a file you can install, upload to a server, or
-hand to a friend. You don't need to export to test a pack: **Sync** sends it
-straight to your game (see the [Quickstart](/quickstart)).
+hand to a friend. You don't need to export to test a pack: **Test in game**
+sends it straight to your game (see the [Quickstart](/quickstart)).
 
 ## Which export do I need?
 
@@ -17,19 +17,20 @@ by where it's going:
 
 | You want to | Choose |
 | --- | --- |
-| Use it in your own Java game, or send it to every player from `server.properties` | **Minecraft: Java Edition** |
-| Use it in a Bedrock world or Realm | **Minecraft: Bedrock Edition** |
+| Use it in your own Java game, or send it to every player from `server.properties` | **Java Edition** |
+| Use it in a Bedrock world or Realm | **Bedrock Edition** |
 | Give it to Bedrock players on a Java server running Geyser (without RP Engine) | **Bedrock players on a Java server** |
-| Use your Dialogs without RP Engine | **Dialogs (minecraft:dialog)** |
-| Add it to a server running ItemsAdder, Nexo, Oraxen, CraftEngine or Model Engine | That plugin's name, on the **Plugin Support** tab |
+| Use your Dialogs without RP Engine | **Dialogs** |
+| Add it to a server running ItemsAdder, Nexo, Oraxen, CraftEngine or Model Engine | That plugin's name, under **For server plugins** |
 
 Running [RP Engine](/testing/plugin), our plugin? You don't need any of these
-for your server: [Distribution](/distribution) sends the pack to your players
+for your server: [Hosting](/distribution) sends the pack to your players
 for you.
 
 ## Exporting a pack
 
-Open the pack and press **Export** (or right-click its card and choose
+Open the pack and press **Export…** under **Pack details** on the right of
+its page (or right-click the pack in **Resource Packs** and choose
 **Export**), then pick a target. The file is built on the spot from what's in
 the pack right now, and downloads.
 
@@ -42,12 +43,12 @@ plugins involved:
 
 | Export | File | Use it for |
 | --- | --- | --- |
-| **Minecraft: Java Edition** | `.zip` | The ordinary resource pack. Goes in `resourcepacks`, or on a server |
-| **Minecraft: Bedrock Edition** | `.mcpack` | The Bedrock version, converted. Open it on any Bedrock device to import it |
+| **Java Edition** | `.zip` | The ordinary resource pack. Goes in `resourcepacks`, or on a server |
+| **Bedrock Edition** | `.mcpack` | The Bedrock version, converted. Open it on any Bedrock device to import it |
 | **Bedrock players on a Java server** | `.zip` | The `.mcpack` plus the item list Geyser needs, for a server running Geyser without RP Engine |
-| **Dialogs (minecraft:dialog)** | `.zip` | Your Dialogs as a vanilla datapack |
+| **Dialogs** | `.zip` | Your Dialogs as a vanilla datapack |
 
-**Plugin Support** is for servers running another plugin that makes custom
+**For server plugins** is for servers running another plugin that makes custom
 items and builds its own resource pack. What you get isn't a resource pack:
 it's your content in that plugin's format, and the plugin builds the pack from
 it.
@@ -254,8 +255,8 @@ Things to know:
   `/rp dialog <your-pack>:<id> <player>`; RP Engine fills in placeholders,
   settings, bars and inventories. Without it, move the datapack folder into
   your world's `datapacks/`, restart, and use
-  `/dialog show <player> studio:<id>`; nothing per-player is filled in. A dialog synced from the
-  editor won't work on an ItemsAdder server, because its characters clash with
+  `/dialog show <player> studio:<id>`; nothing per-player is filled in. A dialog sent with Test in
+  game won't work on an ItemsAdder server, because its characters clash with
   ItemsAdder's.
 
 ## Nexo and Oraxen

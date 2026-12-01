@@ -187,10 +187,11 @@ See [Armor](/rp-engine/armour#3d-armor-from-studio).
 
 ## Studio
 
-**Sync** sends a pack open in Studio to you (and anybody you add) for testing,
-on top of the server's own pack. Nobody else sees it and nothing on the server
-changes. **Distribute** serves a published pack to every player. See
-[Testing with the plugin](/testing/plugin) and [Distribution](/distribution).
+**Sync** is what Studio's **Test in game** button uses: it sends a pack open
+in Studio to you (and anybody you add) for testing, on top of the server's own
+pack. Nobody else sees it and nothing on the server changes. **Distribute**
+serves a pack released from Studio's **Hosting** page to every player. See
+[Testing with the plugin](/testing/plugin) and [Hosting](/distribution).
 
 | Command | What it does | Permission |
 |---|---|---|
@@ -201,7 +202,7 @@ changes. **Distribute** serves a published pack to every player. See
 | `/rp sync remove <player>` | Take somebody off, and the pack off them | `rpengine.sync` |
 | `/rp sync leave` | Leave somebody else's sync | `rpengine.sync` |
 | `/rp sync stop` | End yours, for everybody on it | `rpengine.sync` |
-| `/rp distribute <code>` | Serve a pack published in Studio to everybody who joins, using the code from the pack's Distribution page. It is kept in `content/studio-<pack>/` and updated on every release | `rpengine.distribute` |
+| `/rp distribute <code>` | Serve a pack released in Studio to everybody who joins, using the code from the pack's Hosting page. It is kept in `content/studio-<pack>/` and updated on every release | `rpengine.distribute` |
 | `/rp distribute off` | Stop serving it, and remove its folder | `rpengine.distribute` |
 | `/rp distribute off --keep` | Stop serving it, and keep its folder as your own content | `rpengine.distribute` |
 

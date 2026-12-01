@@ -19,7 +19,7 @@ uploading a zip anywhere.
 <Callout type="note" title="A building tool, not a distribution channel">
   Linking is per player, so it's how you and the people building with you see
   a pack while it's being made. To serve a pack to every player, use
-  [Distribution](/distribution), or point `server.properties` at an
+  [Hosting](/distribution), or point `server.properties` at an
   [exported](/exporting) `.zip`, which needs nothing of ours installed.
 </Callout>
 
@@ -55,8 +55,9 @@ uploading a zip anywhere.
 
 <Steps>
   <Step title="Get a pairing code from the Studio">
-    Press **Sync** on the pack and choose **Testing on your own server
-    instead?** to get an 8-digit code as a ready-to-paste command.
+    Press **Test in game** on the pack. The first time, Studio shows **Link
+    your game**; the command under **On your own server** carries an 8-digit
+    code, ready to paste.
   </Step>
   <Step title="Run /rp sync in game">
     ```
@@ -130,5 +131,5 @@ playback.
 | "Unknown code" | It was mistyped or the pairing was unlinked. Get the code again from Sync |
 | Pack pushes but nothing changes | The client declined it. The plugin tells that player how to fix it in chat: it's the **Server Resource Packs** setting on the server entry |
 | Works for you, not for others | Each player pairs separately; one `/rp sync` doesn't cover the server. `/rp sync add <player>` shares yours |
-| Linked, then went quiet | A push lasts until the player leaves. Press Sync again after they rejoin |
+| Linked, then went quiet | A push lasts until the player leaves. Press Test in game again after they rejoin |
 | "Lost the connection to that server", but the server is fine | The plugin's link to the sync service dropped. It reconnects and re-announces every pairing on its own within a few seconds, so push again |

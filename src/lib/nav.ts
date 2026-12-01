@@ -317,9 +317,9 @@ export const nav: NavGroup[] = [
         keywords: ["sandbox", "lobby", "portal", "play", "world"],
       },
       {
-        title: "The plugin",
+        title: "RP Engine on your server",
         href: "/testing/plugin",
-        description: "What the plugin adds to a Paper or Spigot server, and how to install it.",
+        description: "What RP Engine adds to a Paper or Spigot server, and how to install it.",
         keywords: [
           "plugin",
           "spigot",
@@ -430,10 +430,12 @@ export const nav: NavGroup[] = [
       // distribution is an account-level surface with its own sidebar page in
       // studio, not a way of testing a pack.
       {
-        title: "Distribution",
+        title: "Hosting",
         href: "/distribution",
         description: "Serve your pack to your own server's players, on whatever version they run.",
         keywords: [
+          "hosting",
+          "distribution",
           "distribute",
           "server",
           "publish",

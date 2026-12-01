@@ -16,9 +16,9 @@ Java server. If that's you, read the first two rows.
 
 | Where they play | What to use | What they get |
 | --- | --- | --- |
-| A Java server running Geyser and [RP Engine](/rp-engine), our plugin | Nothing extra. [Sync](/testing/plugin) (sends a pack to you while testing) or [Distribution](/distribution) (sends it to every player) | Everything below, plus placed models with their animations and 3D Armor |
+| A Java server running Geyser and [RP Engine](/rp-engine), our plugin | Nothing extra. [Test in game](/testing/plugin) (sends a pack to you while testing) or [Hosting](/distribution) (sends it to every player) | Everything below, plus placed models with their animations and 3D Armor |
 | A Java server running Geyser, without RP Engine | **Export › Bedrock players on a Java server** | Custom items with their icons, reskins, Sounds, Armor and chat Icons |
-| A Bedrock world or Realm | **Export › Minecraft: Bedrock Edition** | Reskins, Sounds, Armor and chat Icons |
+| A Bedrock world or Realm | **Export › Bedrock Edition** | Reskins, Sounds, Armor and chat Icons |
 
 ## On a Java server with Geyser
 
@@ -29,10 +29,10 @@ which Bedrock items. Studio makes both.
 ### With RP Engine
 
 If the server runs RP Engine, there is nothing to set up. Each time you press
-**Sync**, a Bedrock player on the receiving end gets the Bedrock build of the
+**Test in game**, a Bedrock player on the receiving end gets the Bedrock build of the
 pack; they are disconnected and rejoined for a few seconds, because Bedrock
 only accepts packs while joining. A pack served with
-[Distribution](/distribution) always includes the Bedrock build too.
+[Hosting](/distribution) always includes the Bedrock build too.
 
 RP Engine registers your items with Geyser itself and draws placed models for
 Bedrock players near them. See [RP Engine › Bedrock and Geyser](/rp-engine/bedrock)
@@ -52,8 +52,8 @@ README.txt
 1. Unzip it into Geyser's folder: `plugins/Geyser-Spigot/` on Paper or Spigot
    (`plugins/Geyser-Velocity/`, `config/Geyser-Fabric/` and so on elsewhere).
 2. Restart the server. Geyser reads packs and mappings only when it starts.
-3. Give Java players the Java pack as usual (**Export › Minecraft: Java
-   Edition**, set in `server.properties`).
+3. Give Java players the Java pack as usual (**Export › Java Edition**,
+   set in `server.properties`).
 
 That's it. A custom item is the same item for both editions: the give command
 on its page works for everyone, and Bedrock players see it with its own icon
@@ -63,8 +63,8 @@ and name instead of a piece of paper.
   If the server runs RP Engine, leave `custom_mappings/` out. RP Engine
   registers the same items with Geyser, and two mappings for one item is one too
   many. The one part worth taking from this zip there is `packs/`, and only if
-  you put the Java pack in RP Engine's `content/` folder by hand: Sync and
-  Distribution send Bedrock players the pack themselves.
+  you put the Java pack in RP Engine's `content/` folder by hand: Test in game
+  and Hosting send Bedrock players the pack themselves.
 </Callout>
 
 The same file works whatever Minecraft version your server runs. Keep Geyser
@@ -72,7 +72,7 @@ up to date, since it uses Geyser's newer mapping format.
 
 ## In a Bedrock world or Realm
 
-**Export › Minecraft: Bedrock Edition** gives you a `.mcpack`. Open it on any
+**Export › Bedrock Edition** gives you a `.mcpack`. Open it on any
 Bedrock device and it imports itself; then turn it on under the world's
 **Resource Packs**. Without a server there's nothing to hand out custom items
 or place models, so a world shows the reskins, Sounds, Armor and chat Icons.
@@ -115,4 +115,4 @@ that only exists as a custom screen, the HUD or a dialog is invisible to them.
 ## Testing it
 
 The [test server](/testing/test-server) runs Geyser: join from Bedrock on the
-same address and Sync as usual.
+same address and press **Test in game** as usual.

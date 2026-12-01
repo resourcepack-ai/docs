@@ -23,7 +23,8 @@ picked with the **2D / 3D** switch under **Shape** when you add one:
 Eight vanilla sets can be reskinned: **Leather**, **Chainmail**, **Copper**,
 **Iron**, **Gold**, **Diamond**, **Netherite** and the **Turtle Shell**. A pack
 holds one of each, because a 2D Armor asset *is* the vanilla set it replaces.
-Sets your pack already has are grayed out in the Add asset sheet.
+Sets your pack already has are grayed out when you pick one in the
+**Generate** window.
 
 <Callout type="warning" title="Copper needs 1.21.9, and the turtle shell is a helmet">
   Copper armor arrived in Minecraft 1.21.9, so a pack exported for an older
@@ -76,10 +77,10 @@ nothing can stick out past the body's boxes.
 
 ## Seeing it in game
 
-On a server running [RP Engine](/testing/plugin), our free plugin, press
-**Sync** to send the pack to yourself in game, then choose **Wear in-game** on
-the set's card (or press **Sync** in the editor): you're dressed in the real
-vanilla pieces, now showing your art. Without a plugin,
+On a server running [RP Engine](/testing/plugin), our free plugin, open the
+set in your pack and press **Test in game** (or **Sync** at the top of the
+editor). Studio sends the pack to you and puts the set on you: you're dressed
+in the real vanilla pieces, now showing your art. Without a plugin,
 [export](/exporting) the pack, apply it, and put on the vanilla armor.
 
 Minecraft moved armor textures in 1.21.2. You don't have to think about it:
@@ -153,8 +154,8 @@ the player's version:
 | **26.1 to 26.3** | By the game itself, through shaders in your pack. Moves exactly with the body | Nothing: the set's page lists a vanilla `/give` command per piece |
 | **1.21.4 to 1.21.11** | The helmet by the game; the rest fitted to the limbs by [RP Engine](/rp-engine/armour#3d-armor-from-studio) | RP Engine 0.1.61 or newer |
 
-On a server running RP Engine you don't have to choose: **Sync** the pack and
-press **Give in-game**, and each player sees the set the way their client can
+On a server running RP Engine you don't have to choose: press **Test in
+game** on the set, and each player sees the set the way their client can
 draw it. When RP Engine is drawing the body pieces you won't see them on
 yourself in first person; `/rp armor self` shows them in third person (F5).
 
@@ -172,8 +173,8 @@ Each body part is a group: `head`, `body`, `right_arm`, `left_arm`, `waist`,
 part its group is named after. If you add a cube and don't put it in a group,
 it goes on the body part it's sitting on.
 
-Changes save as you work, like any other editor. **Sync** pushes the set to
-your server.
+Changes save as you work, like any other editor. **Sync** at the top of the
+editor sends the pack to you in game, as **Test in game** does.
 
 **Export** downloads the set as a Blockbench `.bbmodel`, with bones named the
 way MythicArmors expects.

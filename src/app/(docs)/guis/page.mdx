@@ -58,15 +58,15 @@ asset's page shows the menu as the pause screen it becomes, in singleplayer
 and multiplayer. It opens in the pixel editor, with a guide box round each
 sprite.
 
-Besides **Add asset**, you can ask [Chat](/chat) for one ("a frozen pause menu
+Besides the **Generate** window, you can ask [Chat](/chat) for one ("a frozen pause menu
 headed FROSTHOLD"), or make one from your own code or an AI agent with the
 [API](/api-reference/generate-escape-menu) or [MCP](/api-reference/mcp)
 (`generate_escape_menu`). All three make the same menu at the same price.
 
 ## Making one
 
-Open a pack, press **Add asset** and pick **GUI**, with **GUI** chosen at the
-top (the other choice, **Custom GUI**, is [below](#custom-guis)).
+Open a pack, press **Generate** and pick the **GUI** tab. (**Custom GUI**,
+under **More**, is a different thing: see [below](#custom-guis).)
 
 **Generate** takes a description and a **Layout**:
 
@@ -77,16 +77,19 @@ top (the other choice, **Custom GUI**, is [below](#custom-guis)).
   and it repaints the whole screen to match. Ask for drawn art ("painted",
   "made of wood", "illustrated cards") and it draws pictures and item sprites
   too. Everything lands as separate layers you can keep editing.
-- **Design it yourself**: pick the **Screen to reskin** and place the buttons
+- **Reskin a screen**: pick the **Screen to reskin** and place the buttons
   and drawings yourself.
+- **Escape menu**: the pause screen, described under
+  [Which screens you can change](#which-screens-you-can-change) above.
 
 For the Player Inventory you choose whether to draw the slot cells and color
 them from your panel; vanilla owns the rest of the layout.
 
-**Blank** starts from the real vanilla art for the screen, centered on the
-sheet. **Upload** takes a 256×256 sheet.
+**Blank** (**Or start blank → An empty menu** in the same window, free) starts
+from the real vanilla art for the screen, centered on the sheet. **Upload**,
+beside **Generate** on the pack's page, takes a 256×256 sheet.
 
-On a chest GUI's page, **Edit with AI** rebuilds the screen with one change
+On a chest GUI's panel, **Change with AI** rebuilds the screen with one change
 made ("make the frame gold", "add a sell button"). It costs about the same as
 generating one, and a failed edit leaves the screen as it was.
 
@@ -136,8 +139,8 @@ short:
 ## Seeing it in game
 
 **An overlay** needs something to open it. With [RP Engine](/rp-engine), our
-free server plugin, the GUI's page has an **Open in-game** button, and the
-command it runs:
+free server plugin, **Test in game** on the GUI's panel sends the pack to you
+and opens it. The panel also shows the command it runs:
 
 ```
 /rp screen studio:<id> @p
@@ -145,10 +148,11 @@ command it runs:
 
 It needs the `rpengine.screen` permission (op by default); the button works
 without it. The screen is real, so you see your art against real slots and
-items. First [Sync](/testing/plugin) the pack, which sends it to you in game.
+items. To run the command yourself, first send the pack to your game with
+[Test in game](/testing/plugin).
 
-**The Player Inventory and Escape Menu** need no command: Sync the pack and
-press <kbd>E</kbd> or <kbd>Esc</kbd>.
+**The Player Inventory and Escape Menu** need no command: send the pack with
+**Test in game** and press <kbd>E</kbd> or <kbd>Esc</kbd>.
 
 ### Opening it from your own plugin
 
@@ -186,16 +190,17 @@ your pack.
 | Layout | Vanilla's window and slots | Anything HTML and CSS can lay out |
 | Holds real items | Yes | No |
 | Needs | Your pack, plus a plugin to open it | The [MC GUI](/mcgui) plugin (it makes its own resource pack) |
-| Gets to the server | Sync or export | **Send to server**, then `/mcgui import` |
+| Gets to the server | Test in game, Hosting or export | **Send to server**, then `/mcgui import` |
 
 ### Making one
 
 <Steps>
   <Step title="Add it">
-    Press **Add asset**, pick **GUI**, and choose **Custom GUI** at the top.
+    Press **Generate**, open **More** and pick **Custom GUI**.
     **Generate** asks you to describe it ("a server menu with my level, who's
     online and buttons for Kits, Rewards and Warps"); the editor opens and
-    writes the first page as you watch. **Blank** starts from an empty page or
+    writes the first page as you watch. **Blank** (**Or start blank** in the
+    same window) starts from an empty page or
     a template (Server menu, Shop, Server selector, Leaderboard, Rules or Style
     guide).
   </Step>
@@ -219,7 +224,7 @@ Each AI request (a new page or a change) costs **10 AI Credits**. Editing by
 hand is free.
 
 Custom GUIs are listed on the pack's **GUIs** tab beside your other screens. They
-aren't part of an exported resource pack or a Sync: MC GUI builds the pack its
+aren't part of an exported resource pack or what Test in game sends: MC GUI builds the pack its
 pages need on the server. To put the files on a server by hand, **Export**
 downloads them as a `.zip` for `plugins/MCGUI/pages/`. See [MC GUI](/mcgui) for
 installing the plugin, what a page can use, and its commands.

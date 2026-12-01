@@ -52,9 +52,11 @@ Vanilla Minecraft can't animate a model, so playback in game is done by
     plays on its own, though a plugin can still play it by name.
   </Step>
   <Step title="Try it in game">
-    On a server running RP Engine, press **Sync** (it sends the pack to you in
-    game), then **Give in-game** on the model's page and right-click a block
-    to place it. Sync again after each change.
+    On a server running RP Engine, open the model in your pack and press
+    **Test in game**. It sends the pack to you in game and hands you the
+    model; pick the animation to play if it has more than one, then
+    right-click a block to place it. Press it again after each change (or
+    **Sync** at the top of the editor).
   </Step>
 </Steps>
 
@@ -143,7 +145,8 @@ isn't found. The full API, including listening for clicks on a model, is in
 - What you preview in the editor is what plays: the editor and RP Engine use
   the same keyframe math.
 - RP Engine saves the animations it was sent, so placed models keep animating
-  after a restart. If a model plays an old version, Sync again.
+  after a restart. If a model plays an old version, press **Test in game**
+  again.
 - On Java the server updates moving parts ten times a second and the player's
   game smooths between updates, which keeps a build full of animated props
   cheap for the server.
