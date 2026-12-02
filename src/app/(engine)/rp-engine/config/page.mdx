@@ -327,6 +327,11 @@ claim plugins:
 - **Reward plugins** such as Jobs or mcMMO may pay for it, so placing and picking
   up a model could be farmed. Check their settings before turning this on.
 
+It doesn't cover **opening** a storage model. Claim plugins decide who may open
+a container by what block it is, and a model isn't one, so there's nothing to
+ask them. To keep other players out of a chest model in a claim, cancel
+`ModelInteractEvent` from a plugin; see [the API](/rp-engine/api).
+
 WorldGuard doesn't need it: its `rpengine-place` flag is checked directly. See
 [WorldGuard](/rp-engine/worldguard).
 
