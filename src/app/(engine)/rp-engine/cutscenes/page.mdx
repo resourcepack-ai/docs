@@ -185,6 +185,8 @@ never does either.
 A dialog can pause the scene until the viewer answers. Give its buttons the
 command `/cutscene jump <marker>`, with a marker you set on the timeline, and
 the scene carries on from that marker. That is how a choice branches a scene.
+A jump only counts from a button of the dialog on the viewer's screen, so
+typing the command can't skip a branch or jump to the end.
 
 A **Branch** (in the library, under World) chooses without asking: at its
 moment it tests a condition for the viewer and jumps to one marker if it
@@ -254,6 +256,7 @@ too long.
 | `cutscenes.record` | op | Recording a part in game |
 | `cutscenes.stats`, `cutscenes.stats.reset` | op | Seeing a scene's watch counts, and forgetting them |
 | `cutscenes.stop`, `cutscenes.stop.others` | op | Stopping your own scene, or somebody else's |
+| `cutscenes.jump.any` | op | Jumping to any marker, not only one a dialog offered |
 | `cutscenes.reload` | op | Re-reading `config.yml` and every scene |
 
 ## What it cannot do
