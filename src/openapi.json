@@ -1055,7 +1055,7 @@
                       },
                       "url": {
                         "type": "string",
-                        "description": "A public https URL to fetch the file from."
+                        "description": "A public https URL to fetch the file from. Up to 16MB; anything bigger goes through `POST /uploads`."
                       },
                       "base64": {
                         "type": "string",
@@ -2138,7 +2138,7 @@
                       },
                       "url": {
                         "type": "string",
-                        "description": "A public https URL to fetch the file from."
+                        "description": "A public https URL to fetch the file from. Up to 16MB; anything bigger goes through `POST /uploads`."
                       },
                       "base64": {
                         "type": "string",
@@ -8121,7 +8121,7 @@
                       },
                       "url": {
                         "type": "string",
-                        "description": "A public https URL to fetch the file from."
+                        "description": "A public https URL to fetch the file from. Up to 16MB; anything bigger goes through `POST /uploads`."
                       },
                       "base64": {
                         "type": "string",
@@ -17761,7 +17761,7 @@
                       },
                       "url": {
                         "type": "string",
-                        "description": "A public https URL to fetch the file from."
+                        "description": "A public https URL to fetch the file from. Up to 16MB; anything bigger goes through `POST /uploads`."
                       },
                       "base64": {
                         "type": "string",
@@ -19399,7 +19399,7 @@
                       },
                       "url": {
                         "type": "string",
-                        "description": "A public https URL to fetch the file from."
+                        "description": "A public https URL to fetch the file from. Up to 16MB; anything bigger goes through `POST /uploads`."
                       },
                       "base64": {
                         "type": "string",
@@ -19659,7 +19659,7 @@
                       },
                       "url": {
                         "type": "string",
-                        "description": "A public https URL to fetch the file from."
+                        "description": "A public https URL to fetch the file from. Up to 16MB; anything bigger goes through `POST /uploads`."
                       },
                       "base64": {
                         "type": "string",
