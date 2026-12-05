@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "Cosmetics",
+  description:
+    "Hats, backpacks and wings worn over armor in slots of their own, with a permission each.",
+};
+
+# Cosmetics
+
+A cosmetic is something a player wears that is not armor: a hat, a backpack,
+wings, a tail. Each one sits in a slot of its own, so it goes on over whatever
+armor the player has. A helmet does not take a hat off.
+
+Cosmetics need Minecraft 1.21.4 or newer.
+
+## Adding a cosmetic
+
+Put a Blockbench model in `assets/models/` and name it in `cosmetics/`:
+
+```yaml
+# cosmetics/shop.yml
+top_hat:
+  name: "Top Hat"          # optional; the ID when left out
+  model: top_hat           # assets/models/top_hat.bbmodel; the ID when left out
+red_backpack:
+  name: "Red Backpack"
+angel_wings:
+  name: "Angel Wings"
+  slot: wings              # optional; see Slots
+```
+
+The model is built the same way as a
+[3D armor model](/rp-engine/armour#3d-armor-in-your-content-folder): a
+`.bbmodel` project on Blockbench's player template, with cubes in groups named
+after the bone they ride.
+
+| What | Where its cubes go |
+|---|---|
+| A hat or a crown | `head` |
+| A backpack | `body` |
+| Wings or a cape | a group inside `body` |
+| A tail | `waist` |
+
+Any bone works, so a cosmetic can be on an arm or a leg too.
+
+## Slots
+
+A player wears one cosmetic per slot. Putting on a second in the same slot
+takes the first off.
+
+With no `slot:`, a model with cubes only on `head` goes in the `head` slot, and
+anything else goes in `back`. Name your own slots freely (`wings`, `tail`,
+`aura`): there is no fixed list. A slot name is up to 32 lowercase letters,
+digits, `_` and `-`.
+
+## Who can wear what
+
+Every cosmetic has its own permission, made from its ID with `:` and `/` turned
+into `.`:
+
+| Cosmetic | Permission |
+|---|---|
+| `shop:top_hat` | `rpengine.cosmetic.wear.shop.top_hat` |
+| `shop:hats/crown` | `rpengine.cosmetic.wear.shop.hats.crown` |
+
+Give it to a rank, or have your store grant it. `rpengine.cosmetic.all` allows
+every cosmetic.
+
+| Command | What it does | Permission |
+|---|---|---|
+| `/rp cosmetic` | The cosmetics you may wear | `rpengine.cosmetic` |
+| `/rp cosmetic wear <cosmetic> [player]` | Put one on, in its slot | `rpengine.cosmetic`, plus that cosmetic's own |
+| `/rp cosmetic remove <slot\|all> [player]` | Take one off, or all of them | `rpengine.cosmetic` |
+| `/rp cosmetic self` | See your own in F5. Run it again to hide them | `rpengine.cosmetic` |
+
+`rpengine.cosmetic` is given to every player by default. Naming another player
+needs `rpengine.cosmetic.others` (op by default) and no per-cosmetic
+permission, so staff, the console and a menu button that runs a console
+command can dress anybody in anything. That is the way to hand one out from a
+shop or a wardrobe menu:
+
+```
+rp cosmetic wear shop:top_hat %player%
+```
+
+What a player wears is kept on the player, so it is still on the next time
+they join.
+
+## How cosmetics are drawn
+
+Cosmetics are drawn as display entities that RP Engine moves with the player's
+walk, arm swing and crouch, the same way
+[3D armor is drawn](/rp-engine/armour#how-3d-armor-is-drawn) for a player
+whose game cannot use the shaders. They follow a moment behind the player's own
+movement; [Why 3D armor lags behind](/rp-engine/armour#why-3d-armor-lags-behind)
+explains why.
+
+You do not see your own cosmetics in first person. `/rp cosmetic self` shows
+them to you in F5 (it is the same switch as `/rp armor self`), apart from
+anything on your head, which would sit around the camera.
+
+Bedrock players do not see cosmetics.
+
+## From a plugin
+
+`engine.cosmetics()` lists them, puts them on and takes them off. See the
+[API page](/rp-engine/api).

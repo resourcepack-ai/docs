@@ -193,6 +193,12 @@ export const engineNav: EngineGroup[] = [
         keywords: ["armor", "armour", "equipment", "helmet", "leggings", "humanoid", "trim"],
       },
       {
+        title: "Cosmetics",
+        href: "/rp-engine/cosmetics",
+        description: "Hats, backpacks and wings worn over armor.",
+        keywords: ["cosmetic", "hat", "backpack", "wings", "cape", "tail", "wardrobe", "slot"],
+      },
+      {
         title: "GUIs",
         href: "/rp-engine/screens",
         description: "A picture drawn behind a container window.",

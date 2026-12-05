@@ -41,6 +41,7 @@ Everything defaults to op, except these, which every player has:
 | `rpengine.click` | Pressing a dialog's console button: what a `console:` button runs. It runs only a button on the dialog the player has open |
 | `rpengine.run` | Pressing a dialog's button of several commands: what a `command:` list runs, each as the player. It runs only a button on the dialog the player has open |
 | `rpengine.quick` | Opening a dialog on the Quick Actions key: what a quick action's launcher runs |
+| `rpengine.cosmetic` | Listing, putting on and taking off your own [cosmetics](/rp-engine/cosmetics). Wearing one also needs its own node, below |
 
 `var`, `page` and `slot` can do no more than the click that runs them: a
 setting must be one a dialog offers, a page one the dialog links to, a slot
@@ -57,6 +58,8 @@ one the dialog has that exact click for. Taking them away breaks those clicks.
 | `rpengine.chat.effects.all` | op | Typing every [Text Effect](/rp-engine/text-effects#in-chat) in chat, as `<fx:name>text</fx>` |
 | `rpengine.chat.effects.<name>` | op | Typing one Text Effect in chat: `rpengine.chat.effects.fire`. A `/` in the name is a `.` |
 | `rpengine.sync.console` | op | Trusting a pack you push from Studio with the server. Without it, console commands are left out of your push (dialog buttons set to run as the console, and mob skills that use `command`), a dialog's own `/command` and Quick Actions key are not registered, its mobs do not spawn on their own, and mob skills are limited to Studio's own list. Everything else arrives. Kept apart from `rpengine.sync` so you can let everybody live-test safely |
+| `rpengine.cosmetic.wear.<id>` | op | Wearing one [cosmetic](/rp-engine/cosmetics#who-can-wear-what): `rpengine.cosmetic.wear.shop.top_hat`. A `:` or `/` in the ID is a `.` |
+| `rpengine.cosmetic.all` | op | Wearing every cosmetic |
 | `rpengine.update` | op | Being told on join when a newer RP Engine is out |
 | `rpengine.shaders.notify` | op | Being told, on join and when it happens, that another plugin's pack replaces a core shader RP Engine's packs also replace |
 | `rpengine.tag.<namespace>.<id>` | nobody | Wearing that [rank tag](/rp-engine/rank-tags) in `%rpengine_tag%`. One per tag |
@@ -101,7 +104,7 @@ it is not a permission problem: look at its [actions](/rp-engine/actions).
 
 ## Pointing a command at somebody else
 
-Twelve commands can name another player. Naming yourself, or nobody, needs only
+Fifteen commands can name another player. Naming yourself, or nobody, needs only
 the command's own node. Naming somebody else also needs
 `rpengine.<command>.others`:
 
@@ -116,6 +119,7 @@ the command's own node. Naming somebody else also needs
 | `rpengine.dialog.others` | Opening a dialog on somebody else's screen |
 | `rpengine.var.others` | Changing somebody else's dialog settings |
 | `rpengine.armor.others` | Dressing somebody else in 3D armor, or handing them a set |
+| `rpengine.cosmetic.others` | Putting a cosmetic on somebody else, or taking theirs off |
 | `rpengine.bind.others` | Putting a model on another player. A mob needs only `rpengine.bind` |
 | `rpengine.unbind.others` | Taking a bound model off another player |
 | `rpengine.egg.others` | Giving a custom mob's spawn egg to somebody else |

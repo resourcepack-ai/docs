@@ -70,6 +70,7 @@ engine.emotes();        // emotes and movement sets
 engine.vehicles();      // vehicles, and the ones standing in your worlds
 engine.shaderObjects(); // 3D shader objects: place them and drive them
 engine.armor();         // 3D armour sets, and putting them on people
+engine.cosmetics();     // hats, backpacks, wings, worn over armor
 engine.sounds();        // custom sounds
 engine.music();         // background music: playlists, one per player
 engine.scoreboards();   // scoreboards: show one, hide one
@@ -98,6 +99,7 @@ engine.emotes()         // emotes and movement sets
 engine.vehicles()       // vehicles, and the ones standing in your worlds
 engine.shaderObjects()  // 3D shader objects: place them and drive them
 engine.armor()          // 3D armour sets, and putting them on people
+engine.cosmetics()      // hats, backpacks, wings, worn over armor
 engine.sounds()         // custom sounds
 engine.music()          // background music: playlists, one per player
 engine.scoreboards()    // scoreboards: show one, hide one
@@ -566,6 +568,42 @@ nobody. `ArmorResult` has a reason: `WORN`, `UNKNOWN_SET` or `UNSUPPORTED`.
 A set pushed from Studio is only drawn for players holding that push's pack.
 Main thread only, except `available`, `ids` and `info`. See
 [3D armor](/rp-engine/armour).
+
+## Cosmetics
+
+<CodeTabs labels={["Java", "Kotlin"]}>
+
+```java
+ContentId hat = ContentId.parse("shop:top_hat").orElseThrow();
+
+engine.cosmetics().available();                // false before 1.21.4
+engine.cosmetics().info(hat);                  // its name and slot
+engine.cosmetics().mayWear(player, hat);       // whether their permissions allow it
+engine.cosmetics().wear(player, hat);          // on, replacing what was in its slot
+engine.cosmetics().wearing(player);            // slot -> cosmetic
+engine.cosmetics().remove(player, "head");     // one slot off; returns what was there
+engine.cosmetics().clear(player);              // everything off
+```
+
+```kotlin
+val hat = ContentId.parse("shop:top_hat").orElseThrow()
+
+engine.cosmetics().available()                 // false before 1.21.4
+engine.cosmetics().info(hat)                   // its name and slot
+engine.cosmetics().mayWear(player, hat)        // whether their permissions allow it
+engine.cosmetics().wear(player, hat)           // on, replacing what was in its slot
+engine.cosmetics().wearing(player)             // slot -> cosmetic
+engine.cosmetics().remove(player, "head")      // one slot off; returns what was there
+engine.cosmetics().clear(player)               // everything off
+```
+
+</CodeTabs>
+
+A cosmetic takes no armor slot and no inventory space, and what a player wears
+is kept across rejoins. `wear` does not check permissions: a shop or wardrobe
+plugin decides who gets what, and `mayWear` gives the engine's answer if you
+want it. Main thread only, except `available`, `ids` and `info`. See
+[Cosmetics](/rp-engine/cosmetics).
 
 ## 3D shader objects
 
