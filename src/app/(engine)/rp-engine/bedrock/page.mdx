@@ -105,6 +105,42 @@ own textures (a model painted with oak planks, or an item falling back to its
 material's icon): those are downloaded once, after startup, and a restart puts
 their items in front of Bedrock players. After that they come from disk.
 
+## Geyser on a proxy
+
+Everything above is for Geyser-Spigot on the same server as RP Engine. A
+network that runs Geyser on its proxy (Velocity or BungeeCord) instead can take
+the Bedrock pack and the item mappings as files. Turn the export on in
+`config.yml`:
+
+```yaml
+bedrock-export:
+  enabled: true
+  packs: "bedrock-export/packs"
+  mappings: "bedrock-export/custom_mappings"
+```
+
+Every build (startup and `/rp reload`) then writes two files, inside
+`plugins/RPEngine/` unless the paths are absolute:
+
+- `packs/rpengine-<bundle>.mcpack`, the Bedrock pack. It goes in the proxy
+  Geyser's `packs/` folder.
+- `custom_mappings/rpengine-<bundle>.json`, the item mappings, in Geyser's own
+  format. It goes in the proxy Geyser's `custom_mappings/` folder.
+
+Copy them across however suits your setup, or point the two paths straight at
+Geyser's folders when the proxy and the server share a machine. A file is only
+rewritten when its contents change, so a sync script or file watcher sees a
+change only when there is one. Nothing is uploaded anywhere: the conversion
+happens on your server.
+
+Geyser reads item mappings when it starts, so restart the proxy after the item
+list changes. New art for existing items reaches Bedrock players on their next
+join once the new pack is in place.
+
+What a proxy Geyser gets from these files: items, armor, sounds and icons.
+**Placed models and custom mobs are not drawn** for Bedrock players this way,
+because they are drawn live by a Geyser on the server itself.
+
 ## A server without RP Engine
 
 Geyser alone can show a pack exported from Studio: **Export › Bedrock players
