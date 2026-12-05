@@ -47,7 +47,11 @@ ruby:
 
 `material` decides how the item behaves, so pick it for that. A `PAPER` ruby
 does nothing when used; a `DIAMOND_SWORD` one swings like a sword. Names and
-lore take `&` color codes.
+lore take `&` color codes, `&#rrggbb`, or MiniMessage tags (`<red>`,
+`<#fa4943>`, `<bold>`, `<gradient:#9055FF:#13E2DA>`, `<rainbow>`), mixed as you
+like: `name: "<gradient:#ff5555:#ffaa00>Ruby</gradient>"`. Start a name with
+`<!italic>` or `&r` to keep it upright. Hover and click tags do nothing on an
+item and are left as typed.
 
 `/rp give mypack:ruby` gives you one. `/rp items` lists them all, and
 `/rp item menu` opens them in a chest to take from.

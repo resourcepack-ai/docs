@@ -73,7 +73,7 @@ Needs RP Engine 0.2.51 or newer; [skills](/rp-engine/skills), the options under
 |---|---|---|
 | `type` | required | The vanilla mob it is underneath. See [Choosing the type](#choosing-the-type) |
 | `model` | none | The model it wears: a file in `assets/models/`, or an item id |
-| `name` | none | Its name, with `&` color codes. See [Its name](#its-name) |
+| `name` | none | Its name, with `&` color codes or MiniMessage tags. See [Its name](#its-name) |
 | `name-visible` | shown when named | `true` always shows the name, `false` only when somebody looks at the mob |
 | `health` | the mob's own | Max health, 1 to 1024 |
 | `damage` | the mob's own | Attack damage |
@@ -219,7 +219,7 @@ model's top, or at its `tag_name` bone if it has one, whatever the type and
 `name-visible: true` shows it always. `false` shows it only to a player whose
 crosshair is on the mob, within reach and not through a block, as vanilla does
 for a named mob. Unlike a vanilla name it is not drawn through walls, so it
-never vanishes inside the model. `&` colors and `<fx:...>`
+never vanishes inside the model. `&` colors, MiniMessage colors and `<fx:...>`
 [Text Effects](/rp-engine/text-effects) work in it.
 
 A name can carry live values, kept current until a name tag renames the mob:
