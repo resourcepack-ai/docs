@@ -783,9 +783,14 @@ item model and custom model data pick, as it does in the inventory.
   real tooltip.
 - If a plugin rebuilds its pack while the server is running (`/iazip`), run
   `/de reload` to pick up the change.
+- An item made of layers drawn as separate models (RP Engine's items made of
+  parts, any `composite` item definition) shows every layer, each over the one
+  before.
+- When a plugin keeps several copies of its pack, the newest is the one read.
 - `pack.item-pictures: false` turns this off.
 
-The console says how many items it drew and from how many packs.
+The console says how many items it drew and from how many packs, or that it
+found none.
 
 ### Other plugins' shaders
 
