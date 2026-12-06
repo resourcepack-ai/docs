@@ -132,8 +132,9 @@ like this:
 That string is what makes the item look like yours, so a shop, crate or menu
 plugin can show it too: give that plugin the vanilla item and the same
 `custom_model_data` string. An Item is art, not a plugin item: to give it
-behavior, an ID or a permission in RP Engine, define it in a
-[content pack](/rp-engine/items) and point its `texture:` at this picture.
+behavior, an ID or a permission in RP Engine, export the pack as
+[RP Engine](/exporting#rp-engine), which writes an RP Engine item for every
+custom item and variant, on the vanilla item you chose for it.
 
 The string in `custom_model_data` is made from the item's name, so it can come
 out long. To pick a shorter one, change **Custom Model Data** on the item's

@@ -25,7 +25,8 @@ by where it's going:
 
 Running [RP Engine](/testing/plugin), our plugin? You don't need any of these
 for your server: [Hosting](/distribution) sends the pack to your players
-for you.
+for you. To keep the pack in RP Engine's own folder instead, and give its items
+by name, use **RP Engine** under **For server plugins** ([below](#rp-engine)).
 
 ## Exporting a pack
 
@@ -55,6 +56,7 @@ it.
 
 | Export | File | Use it for |
 | --- | --- | --- |
+| **RP Engine** | `.zip` of folders | A server running [RP Engine](/rp-engine): the pack, plus your custom items as RP Engine items |
 | **Model Engine** | `.zip` of `.bbmodel` | Animated models on a server running [Model Engine](https://git.mythiccraft.io/mythiccraft/model-engine-4) or [BetterModel](https://modrinth.com/plugin/bettermodel) |
 | **ItemsAdder** | `contents` folder | A server running [ItemsAdder](https://wiki.itemsadder.com/) |
 | **Nexo** | `.zip` | A server running [Nexo](https://docs.nexomc.com/) |
@@ -133,6 +135,52 @@ On a server without RP Engine, the parts that change per player don't work:
 `{placeholders}` show as typed, settings switches stay on their default, live
 heads, inventory slots and bars are empty, and `/rp` clicks do nothing. The
 editor's **JSON › minecraft:dialog** view lists which of those a dialog uses.
+
+## RP Engine
+
+The **RP Engine** export is the Java pack plus an RP Engine
+[content pack](/rp-engine/content) that makes every custom item and variant an
+RP Engine item, built on the vanilla item you chose for it in Studio (**Vanilla
+item to replace** under **Advanced** when you made it; see
+[Items](/items)). A custom item with no vanilla item is built on paper.
+
+Unzip it into `plugins/`. It already contains `RPEngine/content/`:
+
+```
+plugins/RPEngine/content/
+  my_pack/                  your items, as RP Engine YAML
+    pack.yml
+    items/items.yml
+  my_pack_art/              the Java pack, unchanged
+```
+
+Run `/rp reload`, then give one with `/rp give <player> my_pack:<item>`. The
+`README.txt` in the zip lists every item's id.
+
+`items.yml` is yours to change. Add anything from
+[RP Engine's item format](/rp-engine/items) to an item, such as lore, actions or
+a recipe, and it keeps the look Studio gave it:
+
+```yaml
+quest_blade:
+  material: IRON_SWORD
+  name: "Quest Blade"
+  model: {parent: "minecraft:block/quest_blade"}   # the model in my_pack_art
+  lore: ["Bound to the one who finds it"]
+```
+
+When the art changes, export again and replace only `my_pack_art/`. Keep your
+`items.yml`, and copy across the lines for any new item.
+
+- **Reskins aren't listed.** A reskin changes every copy of a vanilla item, so
+  there's nothing to give: it's in the art and applies by itself.
+- **The rest of the pack comes with the art.** Shader objects, dialogs,
+  vehicles, mobs and sounds work exactly as they do with the
+  [Java pack in `content/`](/rp-engine/resource-packs#a-pack-exported-from-studio).
+- **States don't come across.** A bow's or crossbow's drawn looks are made for
+  Studio's own give command. Give the RP Engine item `pull:` or `charged:` to
+  have them there.
+- **Items still generating are left out**, and listed in the README.
 
 ## Model Engine and BetterModel
 
