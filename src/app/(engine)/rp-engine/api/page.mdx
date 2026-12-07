@@ -775,6 +775,11 @@ An overlay made in Studio has the id `studio:<id>`, where `<id>` is the one on
 its card on the pack page. There is no duration: to show one for five seconds,
 schedule the `hide`.
 
+A player can wear several at once. Every boss-bar overlay they wear is drawn,
+side by side on the one boss bar, each where it would be on its own (since RP
+Engine 0.3.2). The action bar holds one line, so there the last one shown is
+drawn and hiding it uncovers the one before.
+
 ### Feeding it values
 
 An overlay's labels and progress bars can print `{name}` placeholders. Any name
