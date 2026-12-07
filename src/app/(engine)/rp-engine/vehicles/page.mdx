@@ -99,15 +99,56 @@ anything except the road.
 - **A vehicle only turns while it's moving**, so a parked one keeps its
   heading. `turn-in-place: true` lets a tank, hovercraft or digger pivot on the
   spot. An aircraft in the air always steers.
+- **`handling: boat`** makes it move like a Minecraft boat instead of a car,
+  on land or water: it keeps sliding the way it was going, left and right spin
+  it even standing still, and ice and blue ice make it fast. See
+  [Boat handling](#boat-handling).
 - The body follows the ground: it tilts on kerbs and slopes, dips when braking,
   squats under power and bounces on landing. Hills slow you going up. A wall
   hit at an angle scrapes you along it; one hit square stops you.
+
+## Boat handling
+
+`handling: boat` gives any vehicle the game's boat physics, which is what ice
+boat racing is built on. Use it with `medium: land` for an ice-racing kart, or
+with `medium: water` for a boat of your own that handles exactly like the
+game's.
+
+- It keeps its momentum: turning changes where it points, and it carries on
+  sliding the old way until the surface slows it.
+- Left and right spin it, even standing still. Forward pushes it along its
+  nose, back pushes it backwards gently. There is no brake.
+- The block under it sets how far it slides and how fast it can go, using the
+  game's own slipperiness:
+
+| Surface | Top speed |
+|---|---|
+| Water | `speed` |
+| Most blocks | a quarter of `speed` |
+| Ice, packed ice | 5 × `speed` |
+| Blue ice | 9 × `speed`, up to 60 |
+
+`speed` is the top speed on water and `turn-speed` the fastest spin on water.
+A vanilla boat is `speed: 8`, `turn-speed: 200`. `acceleration` and
+`turn-in-place` are not used.
+
+```yaml
+ice_kart:
+  model: mypack:kart_item
+  medium: land
+  handling: boat
+  speed: 8          # 40 on ice, 60 on blue ice
+  turn-speed: 200
+  seats:
+    - {role: driver, y: 0.4}
+```
 
 ## Handling reference
 
 | Field | Default | Range | What it does |
 |---|---|---|---|
 | `medium` | `land` | `land`, `water`, `air` | Where it drives |
+| `handling` | `car` | `car`, `boat` | How it moves along: tyres, or a Minecraft boat's sliding and spinning |
 | `speed` | 12 | 1 to 60 | Top speed, blocks per second |
 | `acceleration` | 6 | 0.5 to 40 | How quickly it reaches top speed |
 | `turn-speed` | 120 | 15 to 720 | The most it turns, degrees per second. Low is a lorry, high is a go-kart |
