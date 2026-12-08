@@ -83,6 +83,10 @@ that file from every pack's icons. If a pack does have one (a resource pack
 dropped into `content/`, or a Studio pack), its characters are kept and RP
 Engine's icons are given other ones, so both draw.
 
+Characters start at U+E000. With Bedrock players, move them to U+E200 with
+`glyphs.first: "E200"` in `config.yml`, because Bedrock draws its own buttons
+with the first two pages (see [Bedrock](/rp-engine/bedrock#icons-and-bedrocks-buttons)).
+
 Icons made in Studio come in under the `studio` namespace: a pack synced or
 published from Studio, or a Studio export dropped into `content/`, lists its
 icons in `/rp icons`, and each can be typed as `:studio:<name>:`. Studio packs

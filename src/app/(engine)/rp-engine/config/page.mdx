@@ -231,6 +231,18 @@ default.
 Text that is not an icon name is left exactly as typed, so `10:30`, `:)` and
 links are safe.
 
+## Where icons start
+
+```yaml
+glyphs:
+  first: "E000"
+```
+
+The character icons, screens, HUDs and scoreboards start from, in the Private
+Use Area (E000 to F8FF). Set it to `E200` when Bedrock players join, through
+Geyser on this server or on a proxy: Bedrock draws its own buttons with E000
+to E1FF. See [Bedrock](/rp-engine/bedrock#icons-and-bedrocks-buttons).
+
 ## Text Effects in chat
 
 `chat.text-effects: true` (the default) lets players type

@@ -1959,6 +1959,7 @@ otherwise.
 | Event | When |
 |---|---|
 | `ContentLoadEvent` | Content finished loading and the packs are built. A reload replaces every definition, so rebuild anything you cached here. `cause()` is `STARTUP` or a reload. Not cancellable |
+| `BedrockExportEvent` | The [Bedrock export](/rp-engine/bedrock#geyser-on-a-proxy) was written, after every build while it is on. `pack()` and `mappings()` are the two files, `version()` the pack's version, `changed()` whether either file changed and `mappingsChanged()` whether the item mappings did (Geyser needs a restart for those). Not cancellable |
 | `PackSendEvent` | A pack went out to a player. `pack()` is the built pack; its `uuid()` is the id `PlayerResourcePackStatusEvent` reports on 1.20.3+, so you can match the two. Not cancellable |
 | `RigPackBuildEvent` | The emote rigs were rebaked: on every content load, or alone for a new skin or `reloadRigs()`. `alone()` and `separate()` say which. Not cancellable |
 | `PackBuildEvent` | The packs were built again (startup, a reload, the rigs alone, a shader re-merge) and are on disk, before players online are sent them. `packs()` is `Packs.all()`; `changed()` the bundles whose SHA-1 moved. Not cancellable |

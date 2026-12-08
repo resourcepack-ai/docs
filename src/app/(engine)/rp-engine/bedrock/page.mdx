@@ -133,13 +133,42 @@ rewritten when its contents change, so a sync script or file watcher sees a
 change only when there is one. Nothing is uploaded anywhere: the conversion
 happens on your server.
 
-Geyser reads item mappings when it starts, so restart the proxy after the item
-list changes. New art for existing items reaches Bedrock players on their next
-join once the new pack is in place.
+Geyser reads the pack and the item mappings when it starts, so restart the
+proxy to pick up a new export.
+
+The pack's version goes up by one each time its contents change (1.0.1, 1.0.2
+and so on) and stays the same when they don't, so a Bedrock player downloads it
+again only when there is something new. The console prints the version when a
+new export is written.
+
+A plugin can listen for `BedrockExportEvent`, which fires after every build
+while the export is on. `changed()` says whether either file changed and
+`mappingsChanged()` whether the item mappings did, so a script that copies the
+files to the proxy, or restarts it, can do nothing the rest of the time. See
+[the API](/rp-engine/api#events).
 
 What a proxy Geyser gets from these files: items, armor, sounds and icons.
 **Placed models and custom mobs are not drawn** for Bedrock players this way,
 because they are drawn live by a Geyser on the server itself.
+
+## Icons and Bedrock's buttons
+
+Bedrock draws its own controller and keyboard buttons with the characters
+U+E000 to U+E1FF, and RP Engine's icons start at U+E000 too. A Bedrock pack
+with icons in that range replaces Bedrock's buttons with them, everywhere in
+the game. The console warns when this happens.
+
+To move your icons out of the way, set the first character in `config.yml`:
+
+```yaml
+glyphs:
+  first: "E200"
+```
+
+Every icon, screen, HUD and scoreboard then starts at U+E200. Anything that
+shows an icon by its name or a placeholder follows it; a character somebody
+pasted into a config file does not (see
+[Icons](/rp-engine/icons#store-the-id-never-the-character)).
 
 ## A server without RP Engine
 
