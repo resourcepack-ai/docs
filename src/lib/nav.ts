@@ -475,8 +475,8 @@ export const nav: NavGroup[] = [
       {
         title: "Bring your own key",
         href: "/own-key",
-        description: "Run 3D model generation on your own OpenAI key instead of your AI Credits.",
-        keywords: ["byok", "own key", "openai", "api key", "key", "3d models", "orchestrator", "billing"],
+        description: "Run 3D model generation on your own OpenAI or Anthropic key instead of your AI Credits.",
+        keywords: ["byok", "own key", "openai", "anthropic", "claude", "api key", "key", "3d models", "orchestrator", "billing"],
       },
       {
         title: "Affiliate program",

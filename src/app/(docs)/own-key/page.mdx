@@ -1,27 +1,31 @@
 export const metadata = {
   title: "Bring your own key",
   description:
-    "Add your own OpenAI key and 3D model generation bills to your OpenAI account instead of your AI Credits.",
+    "Add your own OpenAI or Anthropic key and 3D model generation bills to that account instead of your AI Credits.",
 };
 
 # Bring your own key
 
-Add your own OpenAI key, and **3D models (generating, editing and animating
-them) bill to your OpenAI account instead of your AI Credits**. Everything else
-still uses AI Credits.
+Add your own OpenAI or Anthropic key, and **3D models (generating, editing and
+animating them) bill to that account instead of your AI Credits**. Everything
+else still uses AI Credits.
 
 It's on every paid plan. Starter, the free plan, doesn't include it.
 
 ## Set it up
 
-1. Make an API key in your OpenAI account.
+1. Make an API key in your OpenAI account or in the Claude Console.
 2. In Studio, open **Account** and find **Bring Your Own Key (BYOK)**.
-3. Paste the key and save it.
+3. Paste the key and save it. Studio tells the two apart by the key itself.
 4. Optionally, pick the **Orchestrator model** that runs on it, to balance
    price against quality.
 
-From then on, 3D model actions cost 0 AI Credits and show up on your OpenAI
-bill instead. To go back to AI Credits, remove the key.
+From then on, 3D model actions cost 0 AI Credits and show up on that
+provider's bill instead. To go back to AI Credits, remove the key.
+
+You can keep one key at a time. Saving an Anthropic key replaces an OpenAI one,
+and the other way round. An Anthropic key runs on Claude Opus 5.5 unless you
+choose another model.
 
 For a Team, an admin sets the key in the Team's settings. One key covers the
 whole Team, and Team packs always use the Team's key, never a member's own.
