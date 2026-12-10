@@ -776,9 +776,13 @@ plugins keep in their folders, draws every flat item in them (a layered tool
 too) and adds the pictures to the drawn pack. Each item shows the picture its
 item model and custom model data pick, as it does in the inventory.
 
-- A pack that is not in a plugin's folder, such as one your server sends from
-  `server.properties`, can be dropped into `plugins/DialogEngine/item-packs/`,
-  as a zip or a folder.
+- The pack your server sends from `server.properties` (`resource-pack=`) is
+  downloaded and read too (0.9.2+), once a start and only when it has changed.
+  Its address has to download the zip itself, not a page with a download
+  button. `pack.item-pictures-server-pack: false` turns this off.
+- Any other pack that is not in a plugin's folder can be dropped into
+  `plugins/DialogEngine/item-packs/`, as a zip or a folder. Packs there are
+  read before any other.
 - 3D items (models made of cubes) still show as a question mark, with their
   real tooltip.
 - If a plugin rebuilds its pack while the server is running (`/iazip`), run
@@ -789,8 +793,14 @@ item model and custom model data pick, as it does in the inventory.
 - When a plugin keeps several copies of its pack, the newest is the one read.
 - `pack.item-pictures: false` turns this off.
 
-The console says how many items it drew and from how many packs, or that it
+The console says how many items it drew and from which packs, or that it
 found none.
+
+If an item still shows as a question mark, hold it and run `/de item`
+(0.9.2+). It says which pack's item definition was read, which branch the
+item's custom model data picked, and why the model it landed on has no picture:
+no pack read has its definition, it is a 3D model, a texture is missing, or the
+pack still uses `overrides`, which Minecraft 1.21.4 and newer no longer read.
 
 ### Other plugins' shaders
 
@@ -842,6 +852,7 @@ the subcommands you can use, and tab completion only offers those.
 | `/de info <id>` | What a dialog is made of: type, buttons, inputs, command, permission | `dialogengine.info` |
 | `/de edit <id>` | Draw one in the browser editor, or make a new one | `dialogengine.edit` |
 | `/de pack` | Write the drawn dialogs' resource pack to a file | `dialogengine.pack` |
+| `/de item` | How a drawn dialog's item slot draws the item in your hand, and why it is a question mark when it is | `dialogengine.item` |
 | `/de reload` | Read everything again and report what is wrong | `dialogengine.reload` |
 
 `/dialogclick` is what a click on a drawn dialog runs. It only does what the
@@ -860,6 +871,7 @@ Every node is op-only by default.
 | `dialogengine.info` | `/de info` |
 | `dialogengine.edit` | `/de edit`. Pressing Send in the editor **writes files into your server's dialog folder**, so grant it with care |
 | `dialogengine.pack` | `/de pack` |
+| `dialogengine.item` | `/de item` |
 | `dialogengine.reload` | `/de reload` |
 | `dialogengine.pack.notify` | Being told the drawn dialogs' pack address when it fails to load for you |
 | `dialogengine.samples` | Opening the sample dialogs |
@@ -900,6 +912,7 @@ Give them out with your permissions plugin as usual:
 | `pack.url` | blank | Host the pack yourself and put its URL here. The built-in server is then off |
 | `pack.prompt` | | The line shown when the pack is offered |
 | `pack.item-pictures` | `true` | Draw other plugins' custom items in a drawn dialog's item slots. See [Other plugins' items](#other-plugins-items) |
+| `pack.item-pictures-server-pack` | `true` | Also download the pack `server.properties` sends, to draw its items |
 
 ## How clicks are kept safe
 
