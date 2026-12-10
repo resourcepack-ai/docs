@@ -227,11 +227,16 @@ change takes a server restart**, and the console says when one is due.
 
 ## Reacting to a click in your own plugin
 
-RP Engine has no "button clicked" event: a button runs a command, so register
-that command in your plugin and handle it there. To change what a dialog shows,
-set values from code with `dialogs().set(...)` and open it again. See
-[Dialogs in the API](/rp-engine/api#dialogs). Moving an item in a Studio dialog's slots
-fires `DialogSlotMoveEvent`, which you can cancel.
+A button runs a command, so the simplest way is to register that command in
+your plugin and handle it there. To check a click before it goes through, listen
+for `DialogClickEvent`: it names the dialog, the values it was opened with and
+the command the click runs, and cancelling it stops the command. A click the
+client answers by itself (a link, a copy, a plain Close) never reaches the
+server, so it fires no event. `DialogOpenEvent` fires as a dialog is put on a
+player's screen, and cancelling it keeps the screen as it is. To change what a
+dialog shows, set values from code with `dialogs().set(...)` and open it again.
+See [Dialogs in the API](/rp-engine/api#dialogs). Moving an item in a Studio
+dialog's slots fires `DialogSlotMoveEvent`, which you can cancel.
 
 ## Dialogs from Studio
 
