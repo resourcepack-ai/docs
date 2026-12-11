@@ -530,6 +530,10 @@ players in emotes), call `engine.reloadRigs()` on the main thread. On 1.20.3+,
 where packs stack, that resends only the small rig pack and fires
 `RigPackBuildEvent`; on older versions it is a full `reload()`.
 
+With `emotes.rig-skins: player` there is nothing to wait for: every client
+fetches each skin itself. `engine.rigSkinsInPack()` is `false` then, so check
+it and skip the reload.
+
 ## 3D armor
 
 <CodeTabs labels={["Java", "Kotlin"]}>

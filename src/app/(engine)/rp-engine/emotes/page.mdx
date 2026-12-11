@@ -42,12 +42,25 @@ they are sent a pack: nobody's game reloads just because someone walked in.
 |---|---|---|
 | `emotes.rigs` | `true` | Build rigs on this server at all |
 | `emotes.bake-on-join` | `true` | Rebuild when someone new joins. Off, and `/rp reload` builds whoever has arrived |
+| `emotes.rig-skins` | `pack` | `player` draws each rig from the player's own skin, fetched by the client, so nothing is rebuilt when someone joins. See below |
 | `emotes.rig-days`, `emotes.rig-players` | 30, 64 | Only players seen in the last 30 days get a rig, at most 64, newest first. Each rig adds about 20 KB to everybody's download. 0 is no limit |
 | `emotes.player-commands` | `true` | Registers `/emote`. Off, and it's still there as `/rp emote` |
 | `emotes.cast-permission` | `rpengine.emote.cast` | Who may pull other players into an emote. Empty for no check |
 
 Building rigs needs Minecraft 1.21.4 or newer. On older servers, rigs that
 arrive in a Studio push still work.
+
+### Rigs with no rebuild
+
+On a server where players come and go all day (a minigame network, an event),
+waiting for a rebuild every time somebody new joins gets in the way. Set
+`emotes.rig-skins: player` and the pack holds no skins at all: each client
+downloads a player's skin itself, as it does for the player, and a newcomer's
+rig is there for everybody the moment they join.
+
+It needs a 26.1, 26.2 or 26.3 server with every player on one of those
+versions, and players using a shader pack (Iris, OptiFine) do not see the rigs.
+The [config page](/rp-engine/config#emotes) has the full list of limits.
 
 ## Getting emotes onto a server
 

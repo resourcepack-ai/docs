@@ -259,6 +259,7 @@ emotes:
   player-commands: true
   bake-on-join: true
   rigs: true
+  rig-skins: pack
   rig-days: 30
   rig-players: 64
   cast-permission: "rpengine.emote.cast"
@@ -275,6 +276,7 @@ part of the pack.
 |---|---|---|
 | `player-commands` | `true` | Registers `/emote`. Turn it off if another plugin already has `/emote`; `/rp emote` still works, and `/emotereply` is always registered |
 | `rigs` | `true` | Builds a rig for players who have joined, plus a shared default, so emotes and vehicle seats work without Studio. Needs Minecraft 1.21.4 or newer |
+| `rig-skins` | `pack` | Where a rig's skin comes from: `pack` bakes a copy of each skin into the pack, `player` has each client fetch the skin itself, so nothing is rebuilt when somebody joins. See below |
 | `rig-days` | `30` | Only players seen in this many days get a rig. Anybody else wears the default until they come back. `0` is no limit |
 | `rig-players` | `64` | The most players with a rig, newest first. Each is about 20 KB of every player's download. `0` is no limit |
 | `bake-on-join` | `true` | Rebuilds the rigs when somebody joins who has none yet. See below |
@@ -291,6 +293,27 @@ get it the next time they are sent a pack anyway, such as on rejoining or with
 `/rp push`. Until then they see the newcomer as the default. Turn it off to
 choose the moment yourself; `/rp reload` always includes every rig that has
 arrived.
+
+**What `rig-skins: player` does.** Each part of a rig becomes a player head
+carrying the player's own profile, so every client downloads the skin itself,
+the same way it does for the player. Nothing about any player is in the pack:
+somebody who joined a second ago has a rig everybody can already see, nothing
+is rebuilt and nobody's screen reloads. The rigs pack also shrinks to a few
+tens of kilobytes however many players have joined. It is drawn by a shader in
+the pack, which sets its limits:
+
+- The server has to be on Minecraft 26.1, 26.2 or 26.3. Anywhere else the
+  setting falls back to `pack` and the console says so.
+- Every player has to be on one of those versions too. With ViaVersion letting
+  other versions in, block them or stay on `pack`: a client outside them does
+  not see the rigs at all.
+- A player using a shader pack (Iris, OptiFine) does not see the rigs.
+- The outer skin layer (hats, jackets) sits a fraction of a pixel closer to
+  the body than on a baked rig.
+- A skin that is not served by Mojang, such as one set by a skin plugin from
+  another host, is baked into the pack as before.
+- Capes are still in the pack, one per design. A design the server has not
+  seen before shows after the next rebuild.
 
 ## Vanilla recipes
 
