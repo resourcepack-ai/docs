@@ -755,6 +755,21 @@ the next dialog takes this one's place without closing it first, carries its
 values over, and `[back]` returns. Running `/de open` from a button instead
 closes the dialog and opens a new one, so the world flashes in between.
 
+### Pages that turn instantly
+
+A drawn dialog with pages turns them without waiting for the server (0.9.2+),
+the way RP Engine does. Dialog Engine writes each page with nothing per-player
+on it to a datapack, `world/datapacks/dialogengine_pages`, and after the next
+restart the game has those pages itself, so a click on a page link opens the
+next page at once. A page that shows a placeholder, the player's items, a
+sorted box, a list, a live bar or a piece only some players see is still drawn by
+the server for each player, and links to it wait for the server as before.
+
+Nothing to set up. `/de info <id>` says whether a dialog's pages turn instantly
+yet. Change a drawn dialog and its pages wait for the server again until the
+next restart. A button that runs actions on such a page can be pressed again
+without the dialog being redrawn, as in RP Engine.
+
 ### The resource pack
 
 All drawn dialogs share one small pack, which is sent alongside any pack your
