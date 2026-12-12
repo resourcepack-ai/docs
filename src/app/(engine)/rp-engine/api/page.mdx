@@ -1994,7 +1994,9 @@ otherwise.
 | `EmoteRigSpawnEvent` | A rig's displays were spawned. Carries the new entity ids. Not cancellable |
 | `DialogOpenEvent` | A dialog is about to be put on a player's screen. `dialog()`, `values()`, and `followed()`: true when they reached it from the dialog they were in (a page, a move, a changed setting). Canceling leaves their screen as it is |
 | `DialogClickEvent` | A player clicked something in a dialog that runs a command. `dialog()`, `values()` and `command()` (no leading slash). Canceling stops the command running |
-| `DialogSlotMoveEvent` | A player is about to move a stack in a dialog's item slots. `dialog()`, `from()` and `to()` (slot keys like `inv/5`, `ender/3`, `api.bank/0`), `moving()` and `onto()` (the stack already there). The only dialog event: a button click runs a command instead, see [When a player clicks a button](#when-a-player-clicks-a-button) |
+| `DialogCloseEvent` | A dialog the engine showed has left the player's screen (0.3.8+). `dialog()`, `values()`, `settings()`, `reason()` (`EXIT` for its Close or Escape, `BUTTON` when a click closed it, `REPLACED` by `next()`, `PLUGIN`, `QUIT`). A close the client makes without a command (a link, Escape with no button) never reaches the server. Not cancellable |
+| `DialogSettingChangeEvent` | A player's own click on a switch, slider or dropdown is about to change a setting (0.3.8+). `dialog()`, `name()`, `oldValue()` (null if never set), `newValue()`. Cancelling keeps the old value and draws the dialog again |
+| `DialogSlotMoveEvent` | A player is about to move a stack in a dialog's item slots. `dialog()`, `from()` and `to()` (slot keys like `inv/5`, `ender/3`, `api.bank/0`), `moving()` and `onto()` (the stack already there). A button click is `DialogClickEvent`, see [When a player clicks a button](#when-a-player-clicks-a-button) |
 
 **The engine decides whether something can physically happen, never whether it
 is allowed to.** Region protection, plot ownership and event worlds are rules

@@ -235,6 +235,10 @@ client answers by itself (a link, a copy, a plain Close) never reaches the
 server, so it fires no event. `DialogOpenEvent` fires as a dialog is put on a
 player's screen, and cancelling it keeps the screen as it is. To change what a
 dialog shows, set values from code with `dialogs().set(...)` and open it again.
+`DialogCloseEvent` (0.3.8+) says when a dialog has left the screen and why: its
+Close or Escape, a click that closed it, another dialog replacing it, a plugin,
+or the player leaving. `DialogSettingChangeEvent` (0.3.8+) fires before a
+player's own click changes a setting, and cancelling it keeps the old value.
 See [Dialogs in the API](/rp-engine/api#dialogs). Moving an item in a Studio
 dialog's slots fires `DialogSlotMoveEvent`, which you can cancel.
 
