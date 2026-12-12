@@ -642,6 +642,12 @@ about Alex. Opening a dialog this way skips its own `permission:`; only
 `dialogengine.open` (and `dialogengine.open.others` for another player) count.
 The console and command blocks always name a player.
 
+A drawn dialog opens on any of its pages (0.9.2+): put the page's name after a
+dot, `/de open server:settings.audio`. Studio's own name for the page works too,
+`/de open studio:settings.audio`, which is the id RP Engine opens the same page
+by, so one command works on either plugin. Tab completion offers the pages once
+the dialog's id is typed.
+
 From another dialog, `[open] id` carries every value over, and `[back]` returns
 to the first one as it was. The target dialog's `permission:` is still checked.
 
@@ -708,6 +714,10 @@ server restarts. Clicking the control changes it and the dialog redraws.
   (see [PlaceholderAPI](#placeholderapi)). A scoreboard, a chat format or
   another plugin's config can read it there.
 - A plugin reads it with [`setting(player, name)`](#for-developers).
+
+Staff change a player's setting with `/de var <setting> <value> [player]`
+(0.9.2+), as RP Engine's `/rp var` does. It takes only a setting a drawn dialog
+has and a value one of them offers, and redraws the dialog the player has open.
 
 Until a player clicks the control, the setting reads as the choice the dialog
 shows first, so `visible` rather than nothing. A dialog drawn before Dialog
@@ -848,7 +858,8 @@ the subcommands you can use, and tab completion only offers those.
 | Command | What it does | Permission |
 |---|---|---|
 | `/de list` | Every dialog, by namespace, with its command | `dialogengine.list` |
-| `/de open <id> [player] [key=value ...]` | Open one, with values | `dialogengine.open` |
+| `/de open <id>[.<page>] [player] [key=value ...]` | Open one, with values, on one of its pages for a drawn dialog | `dialogengine.open` |
+| `/de var <setting> <value> [player]` | Change a player's setting, as their own click on a drawn dialog would | `dialogengine.var` |
 | `/de info <id>` | What a dialog is made of: type, buttons, inputs, command, permission | `dialogengine.info` |
 | `/de edit <id>` | Draw one in the browser editor, or make a new one | `dialogengine.edit` |
 | `/de pack` | Write the drawn dialogs' resource pack to a file | `dialogengine.pack` |
@@ -868,6 +879,8 @@ Every node is op-only by default.
 | `dialogengine.list` | `/de list` |
 | `dialogengine.open` | `/de open <id>` on yourself, for any dialog, whatever its own `permission:` |
 | `dialogengine.open.others` | `/de open <id> <player>` on somebody else, on top of `dialogengine.open` |
+| `dialogengine.var` | `/de var` on yourself |
+| `dialogengine.var.others` | `/de var <setting> <value> <player>` on somebody else, on top of `dialogengine.var` |
 | `dialogengine.info` | `/de info` |
 | `dialogengine.edit` | `/de edit`. Pressing Send in the editor **writes files into your server's dialog folder**, so grant it with care |
 | `dialogengine.pack` | `/de pack` |
@@ -989,6 +1002,11 @@ dialogs.registerList(this, "myplugin_quests", (viewer, ctx) -> quests.of(viewer)
 - `set(player, key, value)` changes one value of the dialog a player has open
   without drawing it, so several changes cost one `refresh`. A null value takes
   the key away. It returns false when they have no dialog open. Since 0.8.1.
+- `open(player, id, page, values)` opens a drawn dialog on one of its pages:
+  `page` is the page's own name (`"audio"`) or Studio's (`"studio:settings.audio"`),
+  null for the first. `open(player, id, values)` takes a page in the id too
+  (`"server:settings.audio"`). `page(player)` says which page they are on, as
+  Studio names it, and `pages(id)` lists a drawn dialog's pages. Since 0.9.2.
 - Also: `current(player)`, `isOpen(player)` and `values(player)` for the dialog
   a player has open, `ids()` and `info(id)` for what is loaded, `canOpen(player, id)`,
   `textJson(...)` to render MiniMessage the way a dialog does, `unregister(plugin)`
@@ -1052,6 +1070,7 @@ cannot duplicate an item. `mayTake` and `mayPlace` refuse a move per slot, and
 | `DialogOpenEvent` | A dialog is about to be drawn: opened, refreshed, paged or returned to. Cancellable. `getValues()` can be changed, and `isReopened()` says whether it is the same dialog again |
 | `DialogClickEvent` | A button was pressed and its inputs passed, before its actions run. Cancellable. `getButtonId()`, `getInputs()` (what was typed, chosen and toggled), `getSettings()` (a drawn dialog's switches, sliders and dropdowns), `getValues()`, `getActions()` (changeable), `isDrawn()`, and `getContext()` to open, refresh or close |
 | `DialogCloseEvent` | A dialog left the player's screen. `getReason()` says how, `getButtonId()` which button closed it, `getNextDialogId()` what replaced it, and `getValues()` and `getSettings()` what it was left with. See below |
+| `DialogPageChangeEvent` | A player clicked to another page of a drawn dialog. Cancellable: they stay on the page they were on. `getDialogId()`, `getFromPage()`, `getToPage()`, pages named as Studio names them. Since 0.9.2 |
 | `DialogSettingChangeEvent` | A switch, slider or dropdown on a drawn dialog is about to change a setting. Cancellable: the setting keeps its old value. `getName()`, `getOldValue()`, `getNewValue()` |
 | `DialogSlotMoveEvent` | A stack is about to move between a drawn dialog's item slots. Cancellable: the items stay put. `getFrom()` and `getTo()` (`inv/5`, `ender/3`...), and copies of both stacks |
 | `DialogInputErrorEvent` | An input failed its check. The message can be changed |
