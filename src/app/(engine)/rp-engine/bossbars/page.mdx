@@ -1,0 +1,162 @@
+export const metadata = {
+  title: "Boss Bars",
+  description:
+    "Boss bars of your own: a line of text at the top of the screen written in YAML, with your icons and placeholders, and a bar that follows any number.",
+};
+
+# Boss Bars
+
+![Three boss bars at the top of the screen: a row of counters with icons and no bar, a purple event bar two thirds full, and a red health bar with ten notches](/images/bossbars.webp)
+
+A boss bar is a line of text at the top of the screen with a bar under it.
+Write the text in YAML, put your [icons](/rp-engine/icons) and placeholders
+in it, and point the bar at any number: health, a quest, an event's time
+left. There is no other plugin to install.
+
+```yaml
+# bossbars/main.yml
+festival:
+  text: "<gradient:#9055FF:#13E2DA>Mining Festival</gradient> &7ends in &f%festival_left%"
+  progress: "%festival_progress%"
+  color: purple
+
+health:
+  text: ":mypack:heart: &f{name} &c{health}&7/&c{health_max}"
+  progress: "{health}/{health_max}"
+  color: red
+  style: 10
+  update: 5
+```
+
+Save it, run `/rp reload`, and every player sees both.
+
+| Field | Default | What it does |
+|---|---|---|
+| `text` | none | The line above the bar. The game centers it |
+| `progress` | full | How full the bar is. See [The bar](#the-bar) |
+| `color` | `white` | `pink`, `blue`, `red`, `green`, `yellow`, `purple` or `white` |
+| `style` | `solid` | `solid`, or `6`, `10`, `12` or `20` for that many notches |
+| `bar` | `true` | `false` draws the text and no bar. See [Text with no bar](#text-with-no-bar) |
+| `update` | 20 | How often each player's is filled in again, in ticks (1 to 1200). 20 is once a second |
+| `worlds` | every world | The worlds it shows in |
+| `permission` | none | A permission a player needs to see it |
+| `priority` | 0 | Where it sits among a player's boss bars. The higher is nearer the top |
+| `auto` | `true` | `false` shows it only when a command or plugin does |
+
+## What the text can hold
+
+The text is filled in for each player, and holds everything a
+[scoreboard](/rp-engine/scoreboards#what-a-line-can-hold) line does:
+
+| Write | To get |
+|---|---|
+| `&c`, `&l`, `&#fa4943` | Colors and styles |
+| `<red>`, `<bold>`, `<gradient:#9055FF:#13E2DA>` | The same, as tags, and gradients |
+| `:mypack:coin:` | An [icon](/rp-engine/icons) or a [rank tag](/rp-engine/rank-tags) |
+| `<fx:fire>` | A [Text Effect](/rp-engine/text-effects) |
+| `{name}`, `{world}`, `{online}`, `{ping}` | The [built-in placeholders](/rp-engine/hud#live-values-in-text) |
+| `%vault_eco_balance%` | Any [PlaceholderAPI](/rp-engine/placeholderapi) placeholder, when the server has it |
+| `{coins}` | A value a plugin publishes for the player. See [From a plugin](#from-a-plugin) |
+
+## The bar
+
+`progress` says how full the bar is. It is read again every `update` ticks,
+after its placeholders are filled in, so the bar moves with whatever it names.
+Write it one of three ways:
+
+| Write | Meaning |
+|---|---|
+| `0.4` | A number from 0 (empty) to 1 (full) |
+| `75%` | A percentage |
+| `{health}/{health_max}` | A fraction: how much, out of how much |
+
+```yaml
+progress: "{health}/{health_max}"          # the player's health
+progress: "%quest_done%/%quest_total%"     # two PlaceholderAPI numbers
+progress: "%event_percent%%"               # a placeholder that is already 0 to 100
+```
+
+A number over 1 with no `%` after it is a full bar, so write the `%` for a
+percentage. While `progress` is not a number at all (a placeholder nobody has
+set yet), the bar stays where it was.
+
+## Text with no bar
+
+`bar: false` draws the text alone. Use it for a timer or a row of counters at
+the top of the screen:
+
+```yaml
+wallet:
+  text: ":mypack:coin: &e%vault_eco_balance%    :mypack:gem: &b{gems}    &a{online} online"
+  bar: false
+  priority: 10
+```
+
+- **Players need your pack loaded.** The game always draws a boss bar's bar,
+  so your pack hides it. Without the pack a player sees an empty white bar.
+- **Every white boss bar loses its bar** for players with your pack, another
+  plugin's included. Give those another color.
+- **It needs Minecraft 1.20.2 or newer.** On an older server the bar is
+  drawn, white and empty.
+
+For a picture behind the text, or text placed anywhere on the screen, draw a
+[HUD](/rp-engine/hud) in Studio instead.
+
+## Who sees which
+
+A player can see several boss bars at once, stacked. They see:
+
+1. Every boss bar that shows in their world and whose `permission` they hold.
+2. Plus the ones a command or plugin showed them.
+3. Less the ones a command or plugin hid.
+
+The highest `priority` sits at the top. A tie goes to the id that sorts first.
+
+Each one is the player's own boss bar. A mob's boss bar and other plugins'
+boss bars are left as they were, and sit in the same stack.
+
+## Commands
+
+```
+/rp bossbar                          every boss bar, and the ones you are shown
+/rp bossbar show mypack:festival     show yourself one, wherever you are
+/rp bossbar show mypack:festival Steve
+/rp bossbar hide mypack:festival     hide one
+/rp bossbar hide all                 hide every one
+/rp bossbar auto                     back to the usual ones
+/rp bossbar toggle                   hide yours, or bring them back
+```
+
+Boss bars hidden with `toggle` or `hide all` stay hidden across worlds and
+restarts until they are shown again.
+
+| Permission | Allows | Default |
+|---|---|---|
+| `rpengine.bossbar` | `/rp bossbar`, and the four verbs below | op |
+| `rpengine.bossbar.show` | Showing a boss bar of your choosing | op |
+| `rpengine.bossbar.hide` | Hiding one, or all of them | op |
+| `rpengine.bossbar.auto` | Going back to the usual ones | op |
+| `rpengine.bossbar.toggle` | Hiding your own, or bringing them back | everyone |
+| `rpengine.bossbar.others` | Any of those for somebody else | op |
+
+## From a plugin
+
+```java
+BossBars bossBars = engine.bossBars();
+ContentId wave = ContentId.parse("mypack:wave").orElseThrow();
+bossBars.show(player, wave);
+bossBars.hide(player, wave);
+bossBars.reset(player);               // back to the usual ones
+
+// Move a bar written with progress: "{wave_progress}"
+engine.overlays().set(player, "wave_progress", "0.4");
+```
+
+## Versions
+
+| Server | What players see |
+|---|---|
+| Minecraft 1.20.2 or newer | Everything on this page |
+| 1.19.4 to 1.20.1 | Everything except `bar: false`, which keeps an empty white bar |
+
+Works on Spigot, Paper and Folia. Needs RP Engine 0.3.9 or newer.

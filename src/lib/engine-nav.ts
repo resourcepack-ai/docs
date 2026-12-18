@@ -218,6 +218,12 @@ export const engineNav: EngineGroup[] = [
           "logo", "nine-slice", "toggle"],
       },
       {
+        title: "Boss Bars",
+        href: "/rp-engine/bossbars",
+        description: "Text at the top of the screen, with a bar that follows any number.",
+        keywords: ["boss bar", "bossbar", "bar", "progress", "timer", "top", "placeholder", "health", "toggle"],
+      },
+      {
         title: "Dialogs",
         href: "/rp-engine/dialogs",
         description: "Menus the game draws itself: buttons, pages, a command of their own, per-player settings.",

@@ -74,6 +74,7 @@ engine.cosmetics();     // hats, backpacks, wings, worn over armor
 engine.sounds();        // custom sounds
 engine.music();         // background music: playlists, one per player
 engine.scoreboards();   // scoreboards: show one, hide one
+engine.bossBars();      // boss bars: text at the top of the screen, with a bar you move
 engine.icons();         // icons, and putting one into text
 engine.textEffects();   // Text Effects, and writing text in one
 engine.vfx();           // VFX: play one where somebody stands
@@ -103,6 +104,7 @@ engine.cosmetics()      // hats, backpacks, wings, worn over armor
 engine.sounds()         // custom sounds
 engine.music()          // background music: playlists, one per player
 engine.scoreboards()    // scoreboards: show one, hide one
+engine.bossBars()       // boss bars: text at the top of the screen, with a bar you move
 engine.icons()          // icons, and putting one into text
 engine.textEffects()    // Text Effects, and writing text in one
 engine.vfx()            // VFX: play one where somebody stands
@@ -715,6 +717,47 @@ music.track(player)              // and the track
 when the boss dies. `play` returns false for an unknown id, `skip` when nothing
 is playing. Calling `stop` with nothing started silences the place's music
 until they leave that place. Main thread only, except `ids()` and `info()`.
+
+## Boss bars
+
+A [boss bar](/rp-engine/bossbars) is a line of text at the top of the screen
+that a pack declares in `bossbars/`. A player can have several: the ones for
+where they are, plus what your plugin showed them, less what it hid. Needs
+RP Engine 0.3.9.
+
+<CodeTabs labels={["Java", "Kotlin"]}>
+
+```java
+BossBars bossBars = engine.bossBars();
+bossBars.show(player, waveBar);       // this one too, wherever they are, until hide or reset
+bossBars.hide(player, waveBar);       // take one away, even one that shows itself
+bossBars.reset(player);               // back to the boss bars of where they are
+bossBars.setHidden(player, true);     // none at all, until shown again
+bossBars.showing(player);             // the ones they are being shown, top to bottom
+
+// Move a bar written with progress: "{wave_progress}"
+engine.overlays().set(player, "wave_progress", "0.4");
+```
+
+```kotlin
+val bossBars = engine.bossBars()
+bossBars.show(player, waveBar)        // this one too, wherever they are, until hide or reset
+bossBars.hide(player, waveBar)        // take one away, even one that shows itself
+bossBars.reset(player)                // back to the boss bars of where they are
+bossBars.setHidden(player, true)      // none at all, until shown again
+bossBars.showing(player)              // the ones they are being shown, top to bottom
+
+// Move a bar written with progress: "{wave_progress}"
+engine.overlays().set(player, "wave_progress", "0.4")
+```
+
+</CodeTabs>
+
+The text and the `progress:` print the values you publish with
+`overlays().set`, so that is how a plugin moves a bar: it follows the value the
+next time it is filled in (its `update`, a second by default). `show` and
+`hide` return false for an unknown id. Main thread only, except `ids()` and
+`info()`.
 
 ## Scoreboards
 
