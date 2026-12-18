@@ -225,6 +225,24 @@ returns empty when the server is older than Minecraft 1.21.5, when no Studio
 pack the server holds has that Tooltip, or when the server refuses the item.
 Main thread only. RP Engine 0.2.93 or newer.
 
+### A tooltip's values
+
+A Tooltip with [placeholders](/tooltips#placeholders) in its words shows each
+stack's own values. Set them when a player upgrades the item:
+
+```java
+ItemStack sword = player.getInventory().getItemInMainHand();
+engine.items().withTooltipValues(sword, Map.of("damage", "14", "level", "3"))
+        .ifPresent(player.getInventory()::setItemInMainHand);
+```
+
+It returns a changed copy. Values the stack already carried are kept, and a
+`null` value takes one off again, back to the item's `tooltip-values:` or the
+value typed in Studio. It works on a custom item whose YAML names a Tooltip and
+on any stack you dressed with `withTooltip`, and returns empty when the stack
+wears no Tooltip the server holds. `tooltipValues(stack)` reads back what that
+stack carries. Main thread only. RP Engine 0.3.11 or newer.
+
 ## Models
 
 <CodeTabs labels={["Java", "Kotlin"]}>

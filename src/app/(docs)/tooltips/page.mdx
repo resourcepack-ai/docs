@@ -62,6 +62,21 @@ ready-made style and keeps your blocks and words.
 dagger", "add a set bonus card"). It costs 5 AI Credits; the change lands in
 the editor unsaved, so you can keep it with **Save** or undo it.
 
+### Placeholders
+
+Write a name between braces anywhere in a tooltip's words, `Damage: {damage}`
+or `Level {level} Sword`, and that value can differ on every item: a sword a
+player upgrades shows its new numbers. The **Placeholders** panel lists every
+one you have written, with a box for the value the editor shows. Type one of a
+typical length, since the line is laid out around it.
+
+`{tier?epic:Epic|rare:Rare|Common}` picks words by value: Epic when `tier` is
+`epic`, Rare when it is `rare`, and the last entry otherwise.
+
+Setting a value on an item needs [RP Engine](/rp-engine) on the server: see
+[Values that change](/rp-engine/items#values-that-change). Without it, an item
+shows the values typed in the editor. Bars and gems do not follow a value.
+
 ### Animation
 
 The header's icon and name can each **shimmer**, **pulse**, **twinkle**, cycle

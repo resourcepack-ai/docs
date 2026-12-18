@@ -312,6 +312,44 @@ Needs Minecraft 1.21.5 or newer and RP Engine 0.2.78 or newer. On an older
 server `tooltip:` is ignored with a console warning, and the item shows its own
 name and lore. Works on Spigot and Paper.
 
+### Values that change
+
+A Tooltip's words can hold [placeholders](/tooltips#placeholders): `Damage:
+{damage}`, `Level {level} Sword`. Each item shows its own value, so an item a
+player upgrades shows its new stats.
+
+```yaml
+legend_blade:
+  material: DIAMOND_SWORD
+  tooltip: legendary
+  tooltip-values:                 # what a fresh one says
+    damage: "10"
+    level: "1"
+    owner: nobody
+```
+
+Change them on an item that already exists:
+
+- `/rp tooltip damage 14` on the item you hold. `/rp tooltip damage` takes the
+  value off again, and `/rp tooltip` lists what the item says.
+- `/rp tooltip for Steve damage 14` for the item Steve holds. This is the form
+  to run from the console, a command block or another plugin's command (a
+  shop, a quest reward, an upgrade station).
+- From a plugin of your own, with
+  [`withTooltipValues`](/rp-engine/api#a-tooltips-values).
+
+A placeholder shows the value set on that item, else the item's
+`tooltip-values:`, else the value typed beside it in Studio's Tooltip editor.
+
+- A value is plain text in the Tooltip's own color. Color codes in it are
+  dropped, and a value too long for its line is cut short with "…" so it never
+  runs out of the box.
+- The values belong to the item, not to whoever looks at it, so PlaceholderAPI
+  placeholders are not filled in here.
+- Bars and gems are part of the picture and do not follow a value.
+
+Needs RP Engine 0.3.11 or newer.
+
 ## Borrowing another item's model
 
 ```yaml
