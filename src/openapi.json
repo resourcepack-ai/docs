@@ -15750,8 +15750,8 @@
                   "minVersionReason": "the pale oak log block",
                   "availableVersions": [
                     {
-                      "version": "26.3",
-                      "label": "26.3 (latest)"
+                      "version": "26.4",
+                      "label": "26.4 - 26.4.1 (latest)"
                     },
                     {
                       "version": "1.21.11",
@@ -16077,8 +16077,8 @@
                   "minVersionReason": "the pale oak log block",
                   "availableVersions": [
                     {
-                      "version": "26.3",
-                      "label": "26.3 (latest)"
+                      "version": "26.4",
+                      "label": "26.4 - 26.4.1 (latest)"
                     },
                     {
                       "version": "1.21.11",
