@@ -88,7 +88,7 @@ export const pluginsNav: NavGroup[] = [
         keywords: [
           "3d engine", "3dengine", "/3d", "3d model", "mesh", "gltf", "glb", "obj", "sketchfab", "blender",
           "furniture", "statue", "prop", "creature", "animation", "seat", "sit", "hitbox", "state", "quality",
-          "triangles", "shader", "effect", "26.3", "spigot", "paper", "api", "addon",
+          "triangles", "shader", "effect", "26.3", "26.4", "spigot", "paper", "api", "addon",
         ],
       },
       {
@@ -97,7 +97,7 @@ export const pluginsNav: NavGroup[] = [
         description: "A 3D dog that follows you, sits when told and plays fetch, built on 3D Engine.",
         keywords: [
           "3d pets", "3dpets", "/pet", "pet", "dog", "labrador", "companion", "follow", "sit", "fetch",
-          "tennis ball", "3d engine", "addon", "26.3",
+          "tennis ball", "3d engine", "addon", "26.3", "26.4",
         ],
       },
     ],
