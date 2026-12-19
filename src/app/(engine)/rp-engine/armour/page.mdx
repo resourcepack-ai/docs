@@ -192,8 +192,7 @@ helmet at all.
 - **The helmet** is drawn by the game, as an item on the head. It follows the
   head exactly, on every client. With `shader-helmet: true` the shaders draw it
   instead.
-- **On Minecraft 26.1 to 26.4.1** (26.1 to 26.3 for a set from a Studio pack),
-  the pack's shaders draw the rest of the set as
+- **On Minecraft 26.1 to 26.4.1**, the pack's shaders draw the rest of the set as
   part of the player's body, so it never lags and also shows on armor stands.
   RP Engine checks each viewer's version (through ViaVersion when it is
   installed) and spawns nothing extra for these players.
@@ -247,9 +246,9 @@ A player gets display entities when:
   added because the pack failed to load with "Resource reload failed" on an AMD
   graphics card on 26.3, which RP Engine 0.2.59 fixed. On 0.2.59 or newer,
   remove the line and check the pack still loads for your players.
-- **The player is not on a version the shaders cover**: 26.1 to 26.4.1 for a
-  set in your content folder (RP Engine 0.3.10 or newer; 26.3 before it), 26.1
-  to 26.3 for a set from a Studio pack. Older versions joining through
+- **The player is not on a version the shaders cover**: 26.1 to 26.4.1 (RP
+  Engine 0.3.10 or newer for a set in your content folder; 26.3 before it).
+  Older versions joining through
   ViaVersion, and any version newer than those, always get display entities.
 - **The set cannot be drawn by the shaders.** The console says so when the
   content loads ("This set cannot be drawn by the client's own shaders"), with
@@ -260,9 +259,9 @@ A player gets display entities when:
   player on another version can get the wrong one: a second suit trailing the
   one on their body, or no body pieces at all. Install ViaVersion on the server
   too.
-- **The Studio pack is from before 26.3 support.** A pack pushed or published
-  before Studio supported 26.3 carries no shaders for it. Push or publish it
-  again.
+- **The Studio pack is from before support for that version.** A pack pushed
+  or published before Studio supported 26.3 (or 26.4) carries no shaders for
+  it. Push or publish it again.
 - **RP Engine is out of date.** Before 0.2.44 there were no shaders for 26.3.
   Before 0.2.85, on Spigot without ViaVersion, every player got display
   entities, and a player whose game also draws the shaders saw two suits: one
