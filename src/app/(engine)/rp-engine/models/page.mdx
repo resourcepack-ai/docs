@@ -36,7 +36,7 @@ chair:
   place:
     facing: cardinal     # cardinal | diagonal | free | fixed
     scale: 1.0
-    solid: false         # true gives it something to walk into
+    solid: false         # shape: solid through the whole model. true: its own block only
     vehicle-collision: true  # false lets vehicles drive through it
     seat: 0.5            # sit on it, this far above its base. 0 is no seat
     light: 0             # 0-15, what it gives off
@@ -125,9 +125,23 @@ statue can be hit anywhere you can see it. `width:` and `height:`, in blocks,
 override it.
 
 A display entity has no collision, so players walk straight through a placed
-model. `solid: true` puts an invisible barrier block in the model's own block
-space and removes it when the model is broken. That suits a bench, not a rug.
-The barrier is one block, whatever shape the model is.
+model. There are two ways to change that:
+
+- `solid: shape` (RP Engine 0.3.13 or newer) makes the whole model solid. An
+  invisible barrier goes in every block its cubes fill, worked out from the
+  model as it is turned, sized and moved, so a bench is solid along its whole
+  length and a statue all the way up. Thin parts (anything under about a
+  quarter of a block thick, like a rug, a painting or a rail) don't get one,
+  because a barrier is a whole block.
+- `solid: true` puts one barrier in the model's own block space, whatever
+  shape the model is. That suits a one-block piece.
+
+Either way the barriers are removed when the model is broken, only go into
+air (a block somebody built there is left alone), and never go into a block a
+player or mob is standing in. Clicking a barrier is the same as clicking the
+model: punch it to break it, right-click to use it. A [state](/rp-engine/furniture)
+that turns or moves the model (a door swinging open) moves its barriers with
+it.
 
 ## Whether vehicles drive through it
 

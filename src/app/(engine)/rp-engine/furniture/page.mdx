@@ -241,7 +241,7 @@ says `light: 15` keeps its model, its collision and its angle.
 |---|---|
 | `model` | An item whose model it wears, or a model ID with no item of its own |
 | `light` | 0-15. `0` is dark |
-| `solid` | Whether a barrier stands in it, like the piece's own `solid:` |
+| `solid` | Whether it is solid in this state, `true` or `false`. On a `solid: shape` piece `true` is the whole shape, moved with the state, so an open door's barriers swing open with it |
 | `turn` | Degrees added to the way it faces. A hinged door |
 | `offset` | `[right, up, forward]` in blocks, the same directions as a [seat's](/rp-engine/placement-options#sitting) `x`, `y` and `z`. A sliding door |
 | `sound` | Played on arriving in this state |
