@@ -117,8 +117,24 @@ model there. The item shows the model as its icon and is not used up. Placed
 models are saved with the world.
 
 To change a placed model, look at it (within eight blocks) and use `/3d remove`,
-`/3d scale <n>`, `/3d rotate <degrees>`, `/3d state <state>` or
-`/3d sit [seat]`.
+`/3d scale <n>`, `/3d rotate <degrees>`, `/3d move <x> <y> <z>`,
+`/3d state <state>` or `/3d sit [seat]`. `/3d near` lists the ones around you.
+
+**Without looking at it** (since 0.2.0). Name a model with `/3d name door`, then
+end any of those commands with `#door`. That works from the console and command
+blocks too: `3d state open #door`. Models can share a name, and the command then
+changes all of them. `#nearest` is the closest model within 16 blocks. The model
+has to be in a loaded chunk.
+
+### Playing and stopping animations
+
+- `/3d state <state>` switches to a state and stays there.
+- `/3d state rest` stands the model still, in the file's own pose (since 0.2.0).
+- `/3d play <state>` plays one once, then goes back to what it was doing.
+- `/3d pause` stops it on the frame showing, and `/3d pause 1.5` at that many
+  seconds into its animation. `/3d resume` carries on.
+
+A model keeps its state, or its paused frame, through a restart.
 
 **Sitting down.** Right-click a model with seats to sit in the nearest free one
 (everyone has `3dengine.ride` by default). Sneak to get off. Right-clicking
@@ -128,8 +144,8 @@ while sneaking never sits you down.
 
 Any model file can have a `.yml` of the same name beside it: `armchair.glb` and
 `armchair.yml`. **Every key is optional.** Without one, a model comes in at its
-own size with one looping state per animation in the file (or a single still
-one).
+own size with one looping state per animation in the file, plus `rest`, which
+stands still (or a single still one, if the file has no animations).
 
 Positions in blocks (seats, hitboxes) are measured from the middle of the
 model's base: `x` to its right, `y` up, `z` forward.
@@ -155,7 +171,14 @@ backdrop, a camera. Everything under a hidden node goes with it.
 
 A **state** is an animation the model loops: idle, walk, open. Without a
 `states:` block every clip in the file becomes one, named after the clip in
-lower case.
+lower case, and there is one more, `rest`, that stands still in the file's own
+pose. To have a model stand still from the start, this is the whole `.yml`:
+
+```yaml
+default-state: rest
+```
+
+States you list yourself are the only ones, so add `rest: {}` if you want it too.
 
 ```yaml
 default-state: idle
@@ -164,6 +187,9 @@ states:
   walk: {clip: Walk, fps: 20, wait: true}
   sit:  {clip: Idle, pose: {Body: {rotate: [-40, 0, 0], translate: [0, -0.3, 0]}}}
   shuffle: {clip: Walk, blend: {clip: Idle, weight: 0.45}}
+  open: {clip: Open, loop: false, sound: block.wooden_door.open}
+  close: {clip: Open, reverse: true, loop: false}
+  wave: {clip: Wave, then: idle}
 transition-frames: 6
 transitions:
   - idle <-> walk
@@ -174,11 +200,20 @@ transitions:
 |---|---|---|
 | `clip` | | The animation in the file. A state with no clip is a still pose |
 | `fps` | `10` | Frames baked per second. More is smoother and makes a bigger pack |
+| `speed` | `1` | How fast the clip plays. `2` is twice as fast |
+| `reverse` | `false` | Plays it backwards, so one Open clip can also close |
+| `loop` | `true` | `false` plays it once and holds the last frame |
+| `then` | | Plays it once, then goes to this state |
+| `freeze` | | A still: the clip held this many seconds in |
+| `sound` | | A sound as the state starts: `block.chest.open`, or `{name, volume, pitch}` |
 | `syncs` | `1` | How many evenly spaced points in the loop it can leave from |
 | `sync-at` | | Or the exact ticks it can leave from |
 | `wait` | `false` | Wait for a sync point before leaving, rather than cutting at the nearest |
 | `pose` | | Bones turned (degrees) or moved on top of the clip |
 | `blend` | | Mix in another clip: `clip`, `weight` (0 to 1) and `at` (seconds into it) |
+
+`speed` to `sound` are since 0.2.0. A state that plays once is baked at a frame
+a tick, whatever its `fps`, so it takes more of the pack than a loop.
 
 `default-state` is where a model starts: `idle` if there is one, otherwise the
 first state.
@@ -269,6 +304,33 @@ through it. Barriers only go in empty blocks, never where a rider sits, and are
 removed when the model is removed, moved or resized. A model that moves is
 never solid.
 
+### Clicking
+
+Since 0.2.0 a right-click can work the model without another plugin:
+
+```yaml
+click: [open, close]   # each click moves to the next state
+# click: {play: wave}  # or: plays one once
+```
+
+A click while something is still playing once is ignored. A model with seats is
+sat in with a click, so there it takes a sneaking one.
+
+To run commands, use `click-commands` in `config.yml`, under a model's name (from
+`/3d name`) or under the model for every one of it:
+
+```yaml
+click-commands:
+  "#shop": ["warp shop"]
+  furniture/chest:
+    - "[console] give {player} bread 1"
+```
+
+A command runs as the player, or as the console with `[console]` in front.
+`{player}`, `{uuid}`, `{model}`, `{name}`, `{world}`, `{x}`, `{y}` and `{z}` are
+filled in. Commands live in `config.yml` rather than the model's `.yml` because a
+`.yml` can arrive inside a downloaded zip.
+
 ### Held as an item
 
 `item: true` lets the model be held. To set how it sits in each view, give a
@@ -357,12 +419,18 @@ console, a player's name at the end runs a command as that player:
 | Command | What it does | Permission |
 |---|---|---|
 | `/3d list` | Every model, its height and states, and any that failed to bake | `3dengine.list` |
+| `/3d near [blocks]` | The placed models around you and where they are | `3dengine.near` |
 | `/3d place <model> [scale]` | Places a model on the block you look at | `3dengine.place.command` |
 | `/3d give <model> [player]` | A model item that places the model where it is used | `3dengine.give` (`.give.others` for another player) |
 | `/3d remove` | Removes the model you look at | `3dengine.remove` |
 | `/3d scale <n>` | Resizes it. `1` is normal size | `3dengine.scale` |
 | `/3d rotate <degrees>` | Turns it | `3dengine.rotate` |
-| `/3d state <state>` | Plays one of its states | `3dengine.state` |
+| `/3d move <x> <y> <z>` | Moves it that many blocks. `/3d move here #name` brings it to the block you look at | `3dengine.move` |
+| `/3d name <name\|none>` | Names it, for `#name` at the end of a command | `3dengine.name` |
+| `/3d state <state>` | Switches it to one of its states | `3dengine.state` |
+| `/3d play <state>` | Plays one once, then goes back | `3dengine.play` |
+| `/3d pause [seconds]` | Stops it on the frame showing, or that far in | `3dengine.pause` |
+| `/3d resume` | Carries on | `3dengine.resume` |
 | `/3d sit [seat]` | Sits you in it, in a named seat or the nearest free one | `3dengine.sit` |
 | `/3d info [model]` | Size, states, points, seats, hitboxes and client cost | `3dengine.info` |
 | `/3d quality [model] [triangles\|reset] [texture width]` | Shows detail settings, or sets one model's and re-bakes it | `3dengine.quality` |
@@ -372,7 +440,7 @@ console, a player's name at the end runs a command as that player:
 
 ## Permissions
 
-All op-only by default except `3dengine.ride`. Somebody without a command's
+All op-only by default except `3dengine.ride` and `3dengine.click`. Somebody without a command's
 node is told which one they need.
 
 | Node | What it allows |
@@ -380,8 +448,9 @@ node is told which one they need.
 | The command nodes above | That command |
 | `3dengine.place` | Placing models with a model item from `/3d give`. A player without it can hold the item, but using it places nothing |
 | `3dengine.ride` | Sitting in a model's seats by right-clicking it. Everyone by default |
+| `3dengine.click` | Setting off what a model's click does. Everyone by default |
 | `3dengine.update` | Being told on joining that a newer 3D Engine is out |
-| `3dengine.admin` | Every command node and `3dengine.place`, but not `ride` or `update` |
+| `3dengine.admin` | Every command node and `3dengine.place`, but not `ride`, `click` or `update` |
 
 `3dengine.place.command` (any model, anywhere) is separate from
 `3dengine.place` (using an item you were given) so you can hand out model items
@@ -417,6 +486,7 @@ settings it had, and `/3d quality` refuses to save over it.
 | `quality.max-texture-width` | `2048` | The widest any texture may be |
 | `quality.models` | `{}` | Per-model settings, written by `/3d quality` |
 | `seats.height-offset` | `0.0` | Raise (or, negative, lower) every seated rider, in blocks |
+| `click-commands` | `{}` | Commands a right-click runs. See [Clicking](#clicking) |
 | `update-check` | `true` | Ask SpigotMC as the server starts for a newer version, and tell the console and anyone with `3dengine.update` |
 | `telemetry` | `true` | An anonymous usage count sent to resourcepack.ai every 30 minutes: a random id, the number of players online and the names of plugins that depend on 3D Engine. No addresses, server names, player names or content |
 
@@ -451,7 +521,7 @@ first bake waits for the first tick.
 |---|---|
 | `Engine3D` | Models and instances: `spawn` (not saved), `place` (saved), `mover`, `item(model, state)` for an item that looks like the model, `effect`, `particle` and their variants, and `packFolder()` for files your plugin adds to the pack |
 | `Model` | A baked model: its states, points, seats, height, and the extra keys from its `.yml` |
-| `ModelInstance` | One model in the world: change state, find where a point is on any frame, scale, seat riders, look at things, turn hitboxes on and off |
+| `ModelInstance` | One model in the world: change state, `play` one once, `pause` and `resume`, name it, find where a point is on any frame, scale, seat riders, look at things, turn hitboxes on and off |
 | `Mover` | Legs for a model: an invisible mob that follows, goes to a place, faces, and plays walk, run and turn to match its speed |
 | `EffectInstance`, `Particle` | Shader effects placed in the world, and ones the engine moves |
 
@@ -459,6 +529,8 @@ first bake waits for the first tick.
 display, head, a hitbox, a seat or its brain. `Engine3D.near(location, radius)`
 lists the models around a place, nearest first, and `ModelInstance.mover()` is
 the mover walking a model about, if it has one (both since 0.1.6).
+`Engine3D.named(name)` finds models by the name `/3d name` gave them (since
+0.2.0).
 
 ### Events
 
@@ -466,7 +538,7 @@ All in `ai.resourcepack.engine3d.api.event`:
 
 | Event | When | Cancel to |
 |---|---|---|
-| `ModelInteractEvent` | A player right-clicks a model | Stop the default (sitting down) |
+| `ModelInteractEvent` | A player right-clicks a model | Stop the default (sitting down, `click:` and `click-commands`) |
 | `ModelDamageEvent` | A player punches it, or a projectile or mob hits it | Tell later listeners |
 | `ModelMountEvent` | Something is about to sit in a seat | Keep them off |
 | `ModelDismountEvent` | A rider is getting off | Keep them on, when `isCancellable()` |
