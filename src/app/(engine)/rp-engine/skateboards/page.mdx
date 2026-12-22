@@ -96,12 +96,9 @@ addon off for a group.
 
 ## Configuration
 
-`plugins/RPESkateboards/config.yml` holds every message the plugin sends, and
-these switches:
+`plugins/RPESkateboards/config.yml` holds these switches:
 
 ```yaml
-prefix: "&b[Skateboards] &7"
-
 # Land sideways and the rider comes off. Off means a bad landing simply
 # carries on.
 bail: true
@@ -124,4 +121,8 @@ spawn-limits:
   max-per-player: 2
 ```
 
-`/skateboard reload` rereads it, including for somebody already on a board.
+Everything the plugin says is in `messages.yml` beside it, to translate or
+reword, with `&` color codes. An update adds its new messages there and
+leaves every line you changed as it is.
+
+`/skateboard reload` rereads both, including for somebody already on a board.

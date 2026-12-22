@@ -587,13 +587,14 @@ update-check: true
 `modes.<mode>` values apply to that mode's matches only, and an arena's own
 settings apply on top of both (`/pb arena set <arena> modes.ctf.respawn-seconds 6`).
 
-**Every word a player reads** is under `messages:` in the same file, in
+**Everything Paintball says** is in `plugins/RPEPaintball/messages.yml`, in
 [MiniMessage](https://docs.advntr.dev/minimessage/format.html): the HUD's, the
 scoreboard's (its headings and its Close button), the player list's, and the
 names of the teams, the paint colors and the markers (`team-red`,
 `colour-purple`, `marker-ember`...). The big words in the middle of the HUD
 (GO!, SPLATTED BY, VICTORY...) can use only A to Z, digits, `!`, `-`, `'` and
-spaces.
+spaces. Change it and run `/pb reload`. An update adds its new messages there and
+leaves every line you changed as it is.
 
 **To replace the HUD or a scoreboard** with your own RP Engine HUD or Dialog,
 point `ui.hud`, `ui.hud-ffa`, `ui.scoreboard`, `ui.scoreboard-ffa` or
@@ -633,7 +634,7 @@ A `<stat>` is `kills`, `deaths`, `wins` (or `won`), `losses` (or `lost`),
 `matches` (or `played`), `shots`, `hits`, `captures`, `accuracy` or `kd`. A
 win in a free for all is coming first.
 
-The status words are under `messages:` (`status-maintenance` ... `status-ending`).
+The status words are in `messages.yml` (`status-maintenance` ... `status-ending`).
 
 ## Update check
 

@@ -215,6 +215,11 @@ Every subtitle and title can also have its words in other languages, and each
 viewer sees the one for their game's language. Add them by hand in the
 inspector, or have the AI translate the whole scene at once.
 
+Everything the plugin itself says (command replies, the help, the recorder's
+prompts, the console) is in `plugins/RPECutscenes/messages.yml`. Change it and run
+`/cutscene reload`. An update adds its new messages there and
+leaves every line you changed as it is.
+
 ## Recording in game
 
 You can act a part out instead of keying it:
@@ -257,7 +262,7 @@ too long.
 | `cutscenes.stats`, `cutscenes.stats.reset` | op | Seeing a scene's watch counts, and forgetting them |
 | `cutscenes.stop`, `cutscenes.stop.others` | op | Stopping your own scene, or somebody else's |
 | `cutscenes.jump.any` | op | Jumping to any marker, not only one a dialog offered |
-| `cutscenes.reload` | op | Re-reading `config.yml` and every scene |
+| `cutscenes.reload` | op | Re-reading `config.yml`, `messages.yml` and every scene |
 | `cutscenes.update` | op | Being told in chat when a newer version is out (`update-check: false` in `config.yml` turns the check off) |
 
 ## What it cannot do

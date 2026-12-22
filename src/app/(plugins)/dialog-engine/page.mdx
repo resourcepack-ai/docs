@@ -616,7 +616,7 @@ there are two modes:
   they are or their health are empty, and a button with a `permission:` is left
   out. `DialogOpenEvent` is not fired: the server does not know it opened.
 - **launcher**. G opens a small screen with an **Open** button (its words are
-  `messages.quick-open` in config.yml), and the button has the server open the
+  `players.quick-open` in messages.yml), and the button has the server open the
   dialog, drawn fresh like any other: every check, placeholder and event as
   usual. One extra click, and nothing is out of date.
 
@@ -928,8 +928,6 @@ Give them out with your permissions plugin as usual:
 | `default-after` | `seamless` | What a dialog does when a button is pressed, if it has no `after:`. See [After a click](#after-a-click) |
 | `close-delay-ticks` | `10` | Under `wait`, how long the waiting screen is held for a plugin to answer before it closes |
 | `click-sound` | `ui.button.click` | The sound a click on a drawn dialog makes. Blank for none. A dialog drawn in Studio can set [its own](/dialogs#click-sounds) |
-| `validation-format` | `<red>⚠ {error}` | How a failed input check is shown when the dialog does not print `{error}` itself |
-| `messages.*` | | Everything the plugin says to players, in MiniMessage |
 | `edit.url` | `https://studio.resourcepack.ai` | Where the dialog editor is. Must be `https://` |
 | `pack.send` | `true` | Send the drawn dialogs' pack to players as they join |
 | `pack.required` | `false` | Kick players who decline it |
@@ -941,6 +939,12 @@ Give them out with your permissions plugin as usual:
 | `pack.prompt` | | The line shown when the pack is offered |
 | `pack.item-pictures` | `true` | Draw other plugins' custom items in a drawn dialog's item slots. See [Other plugins' items](#other-plugins-items) |
 | `pack.item-pictures-server-pack` | `true` | Also download the pack `server.properties` sends, to draw its items |
+
+Everything Dialog Engine says, in chat and in the console, is in
+`plugins/DialogEngine/messages.yml`, in MiniMessage. `/de reload` reads it again. An update adds its new messages there and
+leaves every line you changed as it is.
+`players.validation-format` there is how a failed input check is shown when the
+dialog does not print `{error}` itself.
 
 ## How clicks are kept safe
 

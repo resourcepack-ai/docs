@@ -367,7 +367,7 @@ console, a player's name at the end runs a command as that player:
 | `/3d info [model]` | Size, states, points, seats, hitboxes and client cost | `3dengine.info` |
 | `/3d quality [model] [triangles\|reset] [texture width]` | Shows detail settings, or sets one model's and re-bakes it | `3dengine.quality` |
 | `/3d effect <name> [size]` | Puts down a shader effect. `/3d effect clear` removes them | `3dengine.effect` |
-| `/3d reload` | Re-reads `config.yml`, re-bakes the models folder and re-sends the pack | `3dengine.reload` |
+| `/3d reload` | Re-reads `config.yml` and `messages.yml`, re-bakes the models folder and re-sends the pack | `3dengine.reload` |
 | `/3d pack` | Sends you the pack again | `3dengine.pack` |
 
 ## Permissions
@@ -419,6 +419,10 @@ settings it had, and `/3d quality` refuses to save over it.
 | `seats.height-offset` | `0.0` | Raise (or, negative, lower) every seated rider, in blocks |
 | `update-check` | `true` | Ask SpigotMC as the server starts for a newer version, and tell the console and anyone with `3dengine.update` |
 | `telemetry` | `true` | An anonymous usage count sent to resourcepack.ai every 30 minutes: a random id, the number of players online and the names of plugins that depend on 3D Engine. No addresses, server names, player names or content |
+
+Everything 3D Engine says is in `messages.yml` beside it, to translate or
+reword. An update adds its new messages there and
+leaves every line you changed as it is.
 
 ## Developer API
 

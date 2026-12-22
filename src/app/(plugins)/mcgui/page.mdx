@@ -754,6 +754,12 @@ explained in the file itself.
 `/mcgui reload` reads the config again, except the resource pack, screens and
 threads, which need a restart.
 
+Everything MC GUI says, in chat and in the console, is in
+`plugins/MCGUI/messages.yml`, to translate or reword. `/mcgui reload` reads it
+again. An update adds its new messages there and
+leaves every line you changed as it is. The colors and the word in
+`[MCGUI]` are under `chat:` in `config.yml`.
+
 ## For developers
 
 Add `depend: [MCGUI]` to your `plugin.yml` and compile against MC GUI, never
