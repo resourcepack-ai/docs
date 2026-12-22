@@ -748,6 +748,8 @@ RP Engine 0.3.9.
 ```java
 BossBars bossBars = engine.bossBars();
 bossBars.show(player, waveBar);       // this one too, wherever they are, until hide or reset
+bossBars.show(player, waveBar, 600);  // for 600 ticks (0.3.17+)
+bossBars.announce(waveBar, 600);      // to everybody, whoever joins included
 bossBars.hide(player, waveBar);       // take one away, even one that shows itself
 bossBars.reset(player);               // back to the boss bars of where they are
 bossBars.setHidden(player, true);     // none at all, until shown again
@@ -760,6 +762,8 @@ engine.overlays().set(player, "wave_progress", "0.4");
 ```kotlin
 val bossBars = engine.bossBars()
 bossBars.show(player, waveBar)        // this one too, wherever they are, until hide or reset
+bossBars.show(player, waveBar, 600)   // for 600 ticks (0.3.17+)
+bossBars.announce(waveBar, 600)       // to everybody, whoever joins included
 bossBars.hide(player, waveBar)        // take one away, even one that shows itself
 bossBars.reset(player)                // back to the boss bars of where they are
 bossBars.setHidden(player, true)      // none at all, until shown again

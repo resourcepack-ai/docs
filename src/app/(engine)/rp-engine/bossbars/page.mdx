@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Boss Bars",
   description:
-    "Boss bars of your own: a line of text at the top of the screen written in YAML, with your icons and placeholders, and a bar that follows any number.",
+    "Boss bars of your own: a line of text at the top of the screen written in YAML, with your icons and placeholders in boxes that fit the words, and a bar that follows any number.",
 };
 
 # Boss Bars
@@ -33,6 +33,12 @@ Save it, run `/rp reload`, and every player sees both.
 | Field | Default | What it does |
 |---|---|---|
 | `text` | none | The line above the bar. The game centers it |
+| `background` | none | A box behind the text. See [Backgrounds](#backgrounds) |
+| `boxes` | none | Several boxes side by side, in place of `text`. See [Boxes side by side](#boxes-side-by-side) |
+| `gap` | 4 | How far apart the boxes are, in pixels |
+| `rotate` | none | Several texts that take turns, in place of `text`. See [Texts that take turns](#texts-that-take-turns) |
+| `rotate-every` | 100 | How long each of them is up, in ticks |
+| `if` | none | Shown only while this holds. See [Conditions](#conditions) |
 | `progress` | full | How full the bar is. See [The bar](#the-bar) |
 | `color` | `white` | `pink`, `blue`, `red`, `green`, `yellow`, `purple` or `white` |
 | `style` | `solid` | `solid`, or `6`, `10`, `12` or `20` for that many notches |
@@ -57,6 +63,96 @@ The text is filled in for each player, and holds everything a
 | `{name}`, `{world}`, `{online}`, `{ping}` | The [built-in placeholders](/rp-engine/hud#live-values-in-text) |
 | `%vault_eco_balance%` | Any [PlaceholderAPI](/rp-engine/placeholderapi) placeholder, when the server has it |
 | `{coins}` | A value a plugin publishes for the player. See [From a plugin](#from-a-plugin) |
+
+## Backgrounds
+
+![A row of three dark boxes with icons at the top of the screen, a timer in a box of its own over a yellow bar, and a line of text in a box with a teal stripe](/images/bossbar-boxes.webp)
+
+`background` draws a box behind the words. It is as wide as they are for each
+player, and changes with them:
+
+```yaml
+market:
+  text: "&fSell your gems at the &#5ff0e0surface market"
+  bar: false
+  background: "#141019"
+```
+
+A color on its own is enough. For more, write the same fields a
+[scoreboard's background](/rp-engine/scoreboards#the-background) has:
+
+```yaml
+background:
+  color: "#1d2b33"
+  opacity: 78              # percent
+  radius: 2                # rounded corners
+  padding: [3, 5, 3, 5]    # top, right, bottom, left
+  border: "#3b82f6"
+  stripe: "#1fa7b8"        # a stripe down the left edge
+```
+
+`texture` and `slice` draw your own picture there instead, its corners kept
+and its middle stretched. `header` is a scoreboard's only.
+
+- **Players need your pack loaded**, as they do for an icon. The box is part
+  of it.
+- **The top boss bar has three pixels above its letters.** More top `padding`
+  than that runs off the screen.
+- **A bar starts two pixels under the letters**, so `padding` is 2 above and
+  below when the bar is drawn, and 3 with `bar: false`.
+
+## Boxes side by side
+
+`boxes` puts several in one row, in place of `text`:
+
+```yaml
+mine:
+  bar: false
+  background: "#141019"
+  boxes:
+    - ":mypack:pick: &fDepth &#ffd45e{y}"
+    - ":mypack:gem: &#5ff0e0{level} &7gems"
+    - text: ":mypack:lamp: &#ff6b5eLamp low"
+      if: "%mine_lamp% < 20"
+      background: { color: "#3a1016", border: "#b52f45" }
+```
+
+Each box is text, or `text` with a `background` and an `if` of its own. One
+with no `background` wears the boss bar's, and `background: false` gives it
+none. The row stays in the middle of the screen as boxes come and go. A box
+whose text comes out empty is left out.
+
+For a second row, write a second boss bar.
+
+## Texts that take turns
+
+```yaml
+tips:
+  bar: false
+  background: true
+  rotate-every: 100          # ticks, so five seconds each
+  rotate:
+    - "&7Lamps burn out. Carry a spare"
+    - { text: "&7Sell gems with &f/sell", ticks: 60 }
+    - { text: "&7You can enter the &fDeep", if: "{level} >= 30" }
+    - { boxes: ["&fmine.example.com", "&7Season 3"] }
+```
+
+`ticks` is how long that one is up. One whose `if` does not hold is skipped.
+
+## Conditions
+
+`if` works on a boss bar, on a box and on a text that takes turns:
+
+| Write | True when |
+|---|---|
+| `{level} >= 30` | The number compares. `<`, `<=`, `>`, `>=`, `==` and `!=` |
+| `%region% == mine` | The text is the same |
+| `perm:myserver.vip` | The player has the permission |
+| `{level} >= 30 && {world} != lobby` | Both hold. `||` is either, and `!` turns one around |
+
+It is checked every `update` ticks. A boss bar's own `if` counts for one shown
+by a command too, where `worlds` and `permission` do not.
 
 ## The bar
 
@@ -99,8 +195,9 @@ wallet:
 - **It needs Minecraft 1.20.2 or newer.** On an older server the bar is
   drawn, white and empty.
 
-For a picture behind the text, or text placed anywhere on the screen, draw a
-[HUD](/rp-engine/hud) in Studio instead.
+For text or pictures placed anywhere on the screen, draw a
+[HUD](/rp-engine/hud) in Studio instead. One on the boss bar sits above your
+boss bars, which move down a row while it is up.
 
 ## Who sees which
 
@@ -115,12 +212,43 @@ The highest `priority` sits at the top. A tie goes to the id that sorts first.
 Each one is the player's own boss bar. A mob's boss bar and other plugins'
 boss bars are left as they were, and sit in the same stack.
 
+## For a time
+
+Show one for a number of seconds, to one player or to everybody:
+
+```
+/rp bossbar show mypack:cavein Steve 45
+/rp bossbar announce mypack:cavein 300
+```
+
+Its text and its bar can count the time down:
+
+```yaml
+cavein:
+  text: ":mypack:glass: &fThe tunnel closes in &#ffd45e{time_clock}"
+  progress: "{time_progress}"
+  color: yellow
+  update: 2                  # a smooth bar
+  auto: false                # only when it is shown
+```
+
+| Write | To get |
+|---|---|
+| `{time_left}` | The seconds left, `90` |
+| `{time_clock}` | The same as a clock, `1:30` |
+| `{time_progress}` | How much is left, from 1 down to 0 |
+
+Somebody who joins during an announcement sees it too, with the time that is
+left. `/rp bossbar announce mypack:cavein stop` ends it early.
+
 ## Commands
 
 ```
 /rp bossbar                          every boss bar, and the ones you are shown
 /rp bossbar show mypack:festival     show yourself one, wherever you are
 /rp bossbar show mypack:festival Steve
+/rp bossbar show mypack:festival Steve 30      for 30 seconds
+/rp bossbar announce mypack:festival 30        for everybody
 /rp bossbar hide mypack:festival     hide one
 /rp bossbar hide all                 hide every one
 /rp bossbar auto                     back to the usual ones
@@ -132,8 +260,9 @@ restarts until they are shown again.
 
 | Permission | Allows | Default |
 |---|---|---|
-| `rpengine.bossbar` | `/rp bossbar`, and the four verbs below | op |
+| `rpengine.bossbar` | `/rp bossbar`, and the five verbs below | op |
 | `rpengine.bossbar.show` | Showing a boss bar of your choosing | op |
+| `rpengine.bossbar.announce` | Showing one to everybody for a time | op |
 | `rpengine.bossbar.hide` | Hiding one, or all of them | op |
 | `rpengine.bossbar.auto` | Going back to the usual ones | op |
 | `rpengine.bossbar.toggle` | Hiding your own, or bringing them back | everyone |
@@ -145,6 +274,8 @@ restarts until they are shown again.
 BossBars bossBars = engine.bossBars();
 ContentId wave = ContentId.parse("mypack:wave").orElseThrow();
 bossBars.show(player, wave);
+bossBars.show(player, wave, 600);     // for 600 ticks, 30 seconds
+bossBars.announce(wave, 600);         // to everybody
 bossBars.hide(player, wave);
 bossBars.reset(player);               // back to the usual ones
 
@@ -159,4 +290,8 @@ engine.overlays().set(player, "wave_progress", "0.4");
 | Minecraft 1.20.2 or newer | Everything on this page |
 | 1.19.4 to 1.20.1 | Everything except `bar: false`, which keeps an empty white bar |
 
-Works on Spigot, Paper and Folia. Needs RP Engine 0.3.9 or newer.
+Works on Spigot, Paper and Folia. Backgrounds, boxes, texts that take turns,
+conditions and `announce` need RP Engine 0.3.17 or newer, and the rest 0.3.9.
+On Spigot, and before Minecraft 1.21.4, a background has a soft edge a pixel
+wide: the game draws a shadow under it that only newer Paper servers can turn
+off.
