@@ -47,6 +47,7 @@ These do not change with your version at all:
 | Models that glide when they move | 1.20.2 | A model that moves (a walking emote, a bound model following its entity) jumps between positions instead of gliding. Models that stay put are identical. |
 | Per-item stack size, food and durability | 1.20.5 | Those options are reported at load and not applied. The item is otherwise itself. |
 | Any item wearable as armor | 1.21.2 | Only materials that are already armor can be worn. |
+| Tooltip styles on items | 1.21.2 | An item's [`tooltip-style:`](/rp-engine/items#a-tooltip-style) is ignored and its tooltip is drawn in the game's own box. |
 | Per-item armor artwork | 1.21.4 | Worn armor draws with vanilla artwork. |
 | Item models addressed by name | 1.21.4 | Items are addressed by an allocated number instead. See below. |
 | Emotes from the content folder | 1.21.4 | No emote rigs (the copy of a player's skin an emote plays on) are built from players' skins, so a hand-written emote plays on nobody and `/emote` says so. Emotes pushed from Studio still work. |
@@ -102,7 +103,7 @@ On a current server, nothing. On an older one, it names each reduced feature,
 the version it needs, and what you get instead:
 
 ```
-[RPEngine] Running on Minecraft 1.20.1, so 14 features are reduced:
+[RPEngine] Running on Minecraft 1.20.1, so 15 features are reduced:
 [RPEngine]   - Multiple resource packs per player (needs 1.20.3). Players hold one
              pack at a time, so a player due more than one bundle gets only the last
              of them and the rest do not arrive. Swapping bundles still works and

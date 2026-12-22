@@ -350,6 +350,52 @@ A placeholder shows the value set on that item, else the item's
 
 Needs RP Engine 0.3.11 or newer.
 
+## A tooltip style
+
+A tooltip style keeps the item's own name and lore and draws them in a box of
+your own: your frame and background in place of the game's purple one. Many
+items can share one style.
+
+```yaml
+ruby_blade:
+  material: DIAMOND_SWORD
+  name: "&cRuby Blade"
+  lore:
+    - "&7Forged in the deep mines"
+  tooltip-style: ruby             # or mypack:ruby
+```
+
+Put two pictures in your pack:
+
+```
+mypack/assets/textures/tooltip/ruby_background.png
+mypack/assets/textures/tooltip/ruby_frame.png
+```
+
+- Each picture is drawn like the game's own box: start from a copy of
+  Minecraft's `textures/gui/sprites/tooltip/background.png` and `frame.png`
+  (100×100). The background is drawn first and the frame over it.
+- The box grows with the text. The outer 9 pixels of the background and the
+  outer 10 of the frame keep their size, and the middle stretches, so keep
+  corner details inside that border.
+- A picture with no `.mcmeta` gets that stretch rule for you. To use a
+  different border, or to animate the box, add your own
+  `ruby_frame.png.mcmeta` with a `gui` section (and an `animation` one if it
+  moves).
+- A bare name is in your pack's namespace. `othermod:gold` uses another pack's
+  box, and `minecraft:...` a box from a vanilla resource pack.
+- If a picture is missing, the box draws as the missing texture and the
+  console says which file it wanted.
+- An item that also has [`tooltip:`](#a-designed-tooltip) shows the Tooltip,
+  which is a box of its own.
+
+ItemsAdder's `tooltip_style`, and its pictures in `textures/tooltip/`, work
+as they are (see [ItemsAdder packs](/rp-engine/itemsadder)).
+
+Needs Minecraft 1.21.2 or newer and RP Engine 0.3.16 or newer. On an older
+server the item is drawn in the game's own box, with a console warning. Works on
+Spigot and Paper.
+
 ## Borrowing another item's model
 
 ```yaml
