@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Bundles",
   description:
-    "The resource packs RP Engine builds, which one players get, and why a rebuild that changes nothing costs nobody a download.",
+    "The resource packs RP Engine builds: one everybody shares, extra ones per world, server or permission, and why a rebuild that changes nothing costs nobody a download.",
 };
 
 # Bundles
@@ -32,18 +32,75 @@ how a shared base pack gets into each of them without being copied.
 default-bundle: main     # what every joining player is sent; empty sends nothing
 ```
 
-Every player is sent the default bundle. Other bundles are still built (into
-`output/`) and served, so you can hand their link to another plugin, but RP
-Engine has no command or API that sends a player a different one.
+Every player is sent the default bundle. Other bundles are built (into
+`output/`) and served, and sent only to the players you choose, below.
 
-On top of the default bundle, a player can be sent small extra packs: their
+On top of their bundles, a player can be sent small extra packs: their
 [emote rigs](/rp-engine/config#emotes), and a pack they are testing from Studio
 with [`/rp sync`](/rp-engine/commands#studio). From Minecraft 1.20.3 these are
-stacked on the bundle. Below 1.20.3 a player holds one pack at a time, so the
+stacked on the bundles. Below 1.20.3 a player holds one pack at a time, so the
 last one sent is the one they have.
 
 Set `default-bundle: ""` if another plugin sends your players their resource
 pack and you only want RP Engine to build it.
+
+## Extra packs by world or permission
+
+Stack more bundles on the default one with `bundles` in `config.yml`. Everybody
+shares `main`, and only the players you name get the rest:
+
+```yaml
+# in config.yml
+default-bundle: main
+
+bundles:
+  dungeon:
+    worlds: [dungeon, "dungeon_*"]     # in these worlds
+  vip:
+    permission: myserver.pack.vip      # with this permission
+  arena_vip:
+    worlds: [arena]                    # both have to be true
+    permission: myserver.pack.vip
+  survival: {}                         # everybody on this server
+```
+
+Then put content into a bundle from its `pack.yml`, with `bundles: [dungeon]`,
+and run `/rp reload`.
+
+- **Only the difference is sent.** When a player changes world, or is given or
+  loses the permission, the packs they no longer need come off and the new ones
+  go on. The shared pack stays loaded, and a pack they already downloaded is not
+  downloaded again. The game still shows its short loading screen for a change.
+- **They stack in the order you write them**, the last on top. Where two of a
+  player's packs replace the same texture, the upper one wins, so a world can
+  have its own look for something in the shared pack.
+- **World names** ignore capitals, and `*` stands for anything. The nether and
+  the end are usually `world_nether` and `world_the_end`.
+- **Permissions** are given to nobody by default, operators included, so
+  give them with your permissions plugin. A change shows within a second.
+- An item, block or icon from a bundle a player does not have shows as missing
+  to them. Keep anything that travels between worlds in the shared pack.
+- Two bundles that both carry a Studio HUD or shader cannot both draw for one
+  player, because the game runs one text shader. The console says so when it
+  builds them. RP Engine's own [text effects](/rp-engine/text-effects) are fine
+  in any number of bundles.
+
+This needs Minecraft 1.20.3 or newer. Bedrock players are sent the default
+bundle only.
+
+### On a network
+
+Give every server the same shared content pack, and each its own extra one:
+
+```yaml
+# config.yml on the survival server
+default-bundle: main
+bundles:
+  survival: {}
+```
+
+With [RPE Proxy](/rp-engine/proxy) on the proxy, a player switching servers
+keeps the shared pack and only swaps the server's own.
 
 ## Rebuilding changes nothing unless the content did
 

@@ -73,10 +73,17 @@ translate or reword. Restart the proxy after a change.
   [PackSquash](/rp-engine/config#squashing-the-pack) on, so moving between them
   is free. A server with different content (another bundle, say) sends its own,
   and the pack it no longer needs is taken off.
+- **Share one pack and add to it per server.** Put what every server uses in
+  `main`, and each server's own content in a bundle stacked on it
+  ([how](/rp-engine/bundles#on-a-network)). Switching servers then swaps only
+  the server's own pack and leaves the shared one loaded. Worlds and permissions
+  work through the proxy too.
 - **Copy RP Engine's data files between servers.** Custom blocks are given
   block states in the order a server first saw them, kept in
   `plugins/RPEngine/blocks.json` and `model-numbers.json`. Give every server the
-  same copies, or their packs differ and switching sends a new one.
+  same copies, or their packs differ and switching sends a new one. Content in
+  a stacked bundle is numbered apart from the shared pack, so servers that
+  started with the same shared content don't need this for their extras.
 - **Without RPE Proxy, nothing breaks.** A player whose connection does not run
   through RPE Proxy is sent the pack by the server, as before, and the console
   says so once.

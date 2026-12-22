@@ -125,6 +125,7 @@ pack:
   description: "RP Engine"
   # format: 46
 default-bundle: "main"
+bundles: {}
 prompt:
   message: ""
   force: false
@@ -136,6 +137,7 @@ prompt:
 | `pack.format` | not set | Leave it unset; the plugin picks the right number for your version. Set it only when the startup log says your Minecraft is newer than this RP Engine, then update the plugin and remove it. See [Minecraft versions](/rp-engine/versions#the-pack-format) |
 | `pack.packsquash.enabled` | `false` | Runs each pack through [PackSquash](https://packsquash.aylas.org/) before players are sent it, for a smaller download. See [Squashing the pack](#squashing-the-pack) |
 | `default-bundle` | `main` | The [bundle](/rp-engine/bundles) every joining player is sent. Empty sends nothing, for a server that sends packs itself |
+| `bundles` | `{}` | Extra bundles stacked on the default one for players in some worlds or with a permission. See [Extra packs by world or permission](/rp-engine/bundles#extra-packs-by-world-or-permission) |
 | `prompt.message` | empty | Text shown when the client asks the player to accept the pack. Empty uses the game's own wording. MiniMessage (`<red>`, `<#fa4943>`, `<bold>`, `<gradient:#9055FF:#13E2DA>`, `<rainbow>`) and `&` codes (`&c`, `&l`, `&#fa4943`) both work |
 | `prompt.force` | `false` | `true` disconnects a player who declines the pack |
 
