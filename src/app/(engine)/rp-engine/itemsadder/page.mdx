@@ -39,6 +39,27 @@ The folder's name becomes the **namespace**: the first half of every item's
 ID, as in `my_content:ruby`. Keep the folder name ItemsAdder used and your
 existing IDs keep working.
 
+## Items players already have
+
+Items your players got from ItemsAdder turn into the RP Engine ones by
+themselves, once ItemsAdder is off the server and its packs are in `content/`:
+
+- what a player carries, and their ender chest, when they join
+- a chest or any other container, when somebody opens it
+- an item on the ground, when it is picked up
+
+The amount, enchantments, wear, contents and any name given on an anvil are
+kept. An item that no pack in `content/` has is left as it is.
+
+**Back up your world first**, `playerdata` included: a converted item cannot be
+turned back. `/rp convert` converts everybody online right away, and
+`items.convert-old-items: false` in `config.yml` turns the automatic part off.
+This needs Minecraft 1.20.5 or newer.
+
+Blocks and furniture already placed in the world are not converted, so place
+those again. Neither is ItemsAdder's own custom durability count: those items
+start unworn.
+
 ## What comes across
 
 | ItemsAdder | RP Engine |

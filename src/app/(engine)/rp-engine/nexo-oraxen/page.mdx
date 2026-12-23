@@ -47,6 +47,22 @@ needed: each file is recognized by its shape. So one of their files also works
 Both plugins' current formats are read (Nexo 1.28, Oraxen 1.220), and Oraxen's
 older capitalized sections too.
 
+## Items players already have
+
+Items your players got from Nexo or Oraxen turn into the RP Engine ones by
+themselves, once the old plugin is off the server: when a player joins, when a
+chest is opened, and when an item is picked up. The amount, enchantments, wear,
+contents and any name given on an anvil are kept. Blocks and furniture already
+placed in the world are not converted.
+
+**Back up your world first**, `playerdata` included: a converted item cannot be
+turned back. `/rp convert` converts everybody online right away, and
+`items.convert-old-items: false` in `config.yml` turns the automatic part off.
+This needs Minecraft 1.20.5 or newer.
+
+Nexo and Oraxen IDs have no namespace, so an ID that two of your packs both use
+is left alone.
+
 ## What comes across
 
 | Nexo / Oraxen | RP Engine |

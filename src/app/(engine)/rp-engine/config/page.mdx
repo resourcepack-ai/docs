@@ -323,6 +323,7 @@ the pack, which sets its limits:
 ```yaml
 items:
   vanilla-recipes: false
+  convert-old-items: true
 ```
 
 Whether custom items count as the vanilla item they are made from in the
@@ -331,6 +332,10 @@ a book, cook in a furnace, go through a stonecutter or repair a tool on an
 anvil. Your own [recipes](/rp-engine/recipes) and other plugins' recipes work
 either way. Set it to `true` to let every item in, or let in just one with
 [`vanilla-recipes: true`](/rp-engine/recipes#vanilla-recipes) on the item.
+
+`convert-old-items` turns the [ItemsAdder](/rp-engine/itemsadder#items-players-already-have),
+[Nexo and Oraxen](/rp-engine/nexo-oraxen#items-players-already-have) items players already own into
+the ones loaded in `content/`.
 
 ## Seats
 
