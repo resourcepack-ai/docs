@@ -16,7 +16,7 @@ Java server. If that's you, read the first two rows.
 
 | Where they play | What to use | What they get |
 | --- | --- | --- |
-| A Java server running Geyser and [RP Engine](/rp-engine), our plugin | Nothing extra. [Test in game](/testing/plugin) (sends a pack to you while testing) or [Hosting](/distribution) (sends it to every player) | Everything below, plus placed models with their animations and 3D Armor |
+| A Java server running Geyser and [RP Engine](/rp-engine), our plugin | Nothing extra. [Test in game](/testing/plugin) (sends a pack to you while testing) or [Hosting](/distribution) (sends it to every player) | Everything below, plus placed models with their animations, Mobs and 3D Armor |
 | A Java server running Geyser, without RP Engine | **Export › Bedrock players on a Java server** | Custom items with their icons, reskins, Sounds, Armor and chat Icons |
 | A Bedrock world or Realm | **Export › Bedrock Edition** | Reskins, Sounds, Armor and chat Icons |
 
@@ -40,7 +40,7 @@ for exactly what crosses over.
 
 ### Without RP Engine
 
-Press **Export** on the pack and choose **Bedrock players on a Java server**.
+Press **Export…** on the pack and choose **Bedrock players on a Java server**.
 You get one zip laid out like Geyser's own folder:
 
 ```
@@ -56,7 +56,7 @@ README.txt
    set in `server.properties`).
 
 That's it. A custom item is the same item for both editions: the give command
-on its page works for everyone, and Bedrock players see it with its own icon
+under **Commands** in its panel works for everyone, and Bedrock players see it with its own icon
 and name instead of a piece of paper.
 
 <Callout type="warning" title="Not with RP Engine">
@@ -84,14 +84,16 @@ or place models, so a world shows the reskins, Sounds, Armor and chat Icons.
 | Block and item reskins | Under Bedrock's own texture names |
 | Custom items | Their sprite, or a picture of the model, as the item's icon |
 | Models | Bedrock entities with native animations, placed by RP Engine |
+| Mobs | Their model and animations, with RP Engine |
 | Armor | The same sheets, under Bedrock's names |
 | 3D Armor | Drawn on the body, with RP Engine |
 | Sounds | Under your event names |
 | Icons | Bedrock's glyph sheets, so they work in chat |
 
 These have no Bedrock equivalent and are left out: GUI screens, the HUD,
-Shaders, Text Effects, Dialogs, Emotes, Vehicles, models placed as blocks,
-per-face block textures and item variants.
+Shaders, Text Effects, VFX, Transitions, Loading Screens, Tooltips, Dialogs,
+Emotes, Vehicles, models placed as blocks, per-face block textures and item
+variants.
 
 ### If a reskin doesn't show on Bedrock
 

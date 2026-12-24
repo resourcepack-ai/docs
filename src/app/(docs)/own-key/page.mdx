@@ -10,26 +10,27 @@ Add your own OpenAI or Anthropic key, and **3D models (generating, editing and
 animating them) bill to that account instead of your AI Credits**. Everything
 else still uses AI Credits.
 
-It's on every paid plan. Starter, the free plan, doesn't include it.
+It comes with the **Creator** and **Studio** plans. Starter and Hobby don't
+include it.
 
 ## Set it up
 
 1. Make an API key in your OpenAI account or in the Claude Console.
-2. In Studio, open **Account** and find **Bring Your Own Key (BYOK)**.
-3. Paste the key and save it. Studio tells the two apart by the key itself.
-4. Optionally, pick the **Orchestrator model** that runs on it, to balance
-   price against quality.
+2. In Studio, open **Account** and find **Your own AI keys (BYOK)**. It's there
+   once you're on a plan that includes it.
+3. Paste the key and press **Save key**. Studio tells the two apart by the key
+   itself.
 
 From then on, 3D model actions cost 0 AI Credits and show up on that
 provider's bill instead. To go back to AI Credits, remove the key.
 
 You can keep one key at a time. Saving an Anthropic key replaces an OpenAI one,
-and the other way round. An Anthropic key runs on Claude Opus 5.5 unless you
-choose another model.
+and the other way round.
 
-For a Team, an admin sets the key in the Team's settings. One key covers the
-whole Team, and Team packs always use the Team's key, never a member's own.
-See [Teams](/teams).
+For a Team, the Owner or an Admin sets the key on the Team's **Settings** page.
+One key covers the whole Team, and Team packs always use the Team's key, never
+anybody's own. It works while the Team's Owner is on Creator or Studio. See
+[Teams](/teams#api-keys-and-your-own-provider-key).
 
 ## What your key actually pays for
 
@@ -56,5 +57,5 @@ listed here.
 Your key is encrypted before it's stored, and it's only read at the moment a
 3D model action runs on it. If a key stops working (revoked, out of funds, or
 your plan ends), Studio stops using it and those actions go back to AI Credits.
-If your plan ends, a key you stored is kept but isn't used until you're on a
-paid plan again.
+If your plan ends, a key you stored is kept but isn't used until you're on
+Creator or Studio again.

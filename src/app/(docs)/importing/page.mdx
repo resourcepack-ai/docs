@@ -19,24 +19,32 @@ have. To get pieces of it into another pack afterwards, see
 
 <Steps>
   <Step title="Press Import and pick the zip">
-    **Import** is next to **New pack** on the dashboard. The zip is read
-    **in your browser** and nothing is uploaded yet, so even a large pack is
-    quick.
+    **Import** is next to **New pack** on the Resource Packs page. Drop the zip
+    on the window or press **Choose a file**. It can be up to 512 MB, and it
+    needs a `pack.mcmeta` and an `assets` folder in it: a world or a mod `.jar`
+    won't import. Type a name for the new pack, or leave it empty to use the
+    zip's.
   </Step>
-  <Step title="Review what was found">
-    The review screen lists what will come in and what won't, file by file,
-    with the reason for each file left out.
+  <Step title="Press Import again">
+    The zip uploads, and Studio reads it. Keep the tab open until the upload is
+    done. After that the import carries on by itself, and the new pack is
+    already in your list.
   </Step>
-  <Step title="Approve it">
-    Only now does anything upload. The pack is created and fills in. If you
-    cancel partway, Studio asks whether to keep or delete what has already
-    arrived.
+  <Step title="See what came in">
+    The window lists how many Textures, Models, Icons, GUI screens and Sounds
+    are coming in, and how many files were left out and why. When it finishes,
+    press **Open the pack**.
   </Step>
 </Steps>
 
+If your plan's limit on assets is reached partway, the import stops there and
+says so. What came in before that stays in the pack.
+
 ## What comes in
 
-- **Block and item textures**, for anything the game has a texture for.
+- **Block and item textures**, for anything the game has a texture for. They
+  need to be square, 16, 32, 64, 128 or 256 pixels a side. An animated texture comes in as
+  its first frame.
 - **Block models**, with their textures, including faces that use vanilla
   textures.
 - **Icons**, when the pack's font files say where each one is on its sheet.
@@ -44,21 +52,26 @@ have. To get pieces of it into another pack afterwards, see
 - **GUI sheets** for the screens Studio knows (chests, furnaces, the inventory
   and so on).
 - **Sounds**, when the pack's `sounds.json` names them, since the name decides
-  whether a sound replaces a vanilla one or is new. Up to 64 per import.
+  whether a sound replaces a vanilla one or is new. Up to 64 per import, 30
+  seconds each.
 
 **Packs with versions inside them** (`overlays` folders for several Minecraft
 versions) come in as the version the pack itself declares. The other versions'
-files are set aside and listed.
+files are left out.
 
 ## What can't come in
 
-Reported, never silently dropped:
+Listed under **Not imported**, with the reason, never silently dropped:
 
 - **Entity, painting and particle sheets.** Nothing in the pack says how to
   cut them up.
 - **Core shaders.**
 - **Blockstate and item definition files.** Studio writes those itself when
   it exports.
+- **Armor.** Add the set in Studio and [upload its art](/armor) there.
+- **Language files.**
+- **Textures nothing uses**: ones that replace nothing in the game and that no
+  model in the pack points at.
 - **Audio Minecraft can't play properly.** Anything that isn't mono Ogg
   Vorbis: Ogg *Opus* files (same `.ogg` extension, but silent in game),
   stereo `.ogg` files (which don't sound like they come from a place), and
@@ -67,7 +80,12 @@ Reported, never silently dropped:
 
 ## Importing a pack you exported from Studio
 
-Most of it comes back: shapes, textures and sounds. What doesn't, yet: a model's animations, bones and
-display settings come back as plain geometry, and per-face block textures
-return as ordinary model textures. Keep the original pack around rather than
-treating export-import as a backup loop.
+Most of it comes back: shapes, textures and sounds. What doesn't, yet:
+
+- A model's animations, bones and display settings. It comes back as plain
+  geometry.
+- Per-face block textures, which return as ordinary model textures.
+- Dialogs, Shaders, Emotes, and the settings behind Vehicles and Mobs.
+
+Keep the original pack around rather than treating export and import as a
+backup.

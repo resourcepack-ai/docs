@@ -24,8 +24,8 @@ You need [RP Engine](/testing/plugin), our free plugin, on the server.
   <Step title="Open the pack's Hosting page">
     In Studio, open the pack and choose **Hosting** in the sidebar, under the
     pack's name. (**Put it on your own server** under **Next steps** on the
-    pack's page goes to the same place.) Only the pack's owner sees it, or a
-    collaborator given **Hosting**.
+    pack's page goes to the same place.) Only the pack's owner sees it. On a
+    [Team](/teams) pack, that's the Team's owner and admins.
   </Step>
   <Step title="Release the pack">
     Press **Release** in the bar at the top, tick the Minecraft versions your
@@ -81,9 +81,10 @@ players are really on, so you can tick any you missed and release again.
 
 ## Seeing who got it
 
-The Hosting page shows serves per day for the last 30 days, which versions
-your players are on, recent serves, every player who got it (**Players**) and
-each connected server with the last time it served somebody (**Servers**).
+The Hosting page has three tabs. **Overview** shows serves per day for the last
+30 days, which versions your players are on and the last 10 serves. **Players**
+lists everybody who joined and whether their game took the pack. **Servers**
+lists each connected server and the last time it served somebody.
 The **Hosting** page in Studio's main sidebar, outside any pack, adds it all
 up across your packs.
 
@@ -140,15 +141,31 @@ didn't tick is then sent nothing, and shows up in the version breakdown.
 and a release made on or after 29 October 2026. Press **New release** if
 yours is older.
 
+## When a server won't connect
+
+- **"That code isn't valid any more."** A code works once, for 30 minutes. Press
+  **Connect a server** for a new one.
+- **The command isn't found.** RP Engine isn't running. Check it's in `plugins/`,
+  restart the server, and look for its errors in the console.
+- **You're told you don't have permission.** In game, `/rp distribute` needs
+  `rpengine.distribute`, which operators have. The console can always run it.
+- **"Couldn't reach the studio."** The server has to be able to open
+  `https://studio.resourcepack.ai`. Some hosts block outgoing connections; ask
+  yours to allow it.
+- **It connected, but players don't get the pack.** Press **Release** if you
+  haven't: a connected server has nothing to hand out until then. Then check that
+  the player's Minecraft version is one you ticked, and that hosting isn't paused.
+
 ## Who can release
 
-On your own packs, you. A [collaborator](/collaborators) can connect servers
-and release only with the **Hosting** permission, which you grant by name
-with a Custom role. On a [team](/teams), owners and admins can release;
-members can't.
+You, on your own packs. On a [Team](/teams) pack, the Team's owner and admins;
+editors and viewers can't. The **Hosting** permission you can give a
+[collaborator](/collaborators#what-a-collaborator-can-do) covers the API, not
+this page.
 
 ## Limits
 
 Every plan can host. Starter, the free plan, serves up to 50 different players a month,
-counted across all the packs you own. Hobby, Creator, Studio and Team are unlimited.
-Your current usage is under **Delivery** on the Hosting page.
+counted across all the packs you own. Hobby, Creator, Studio and Teams are
+unlimited. **Players this month**, on the **Hosting** page in the main sidebar,
+shows where you are.

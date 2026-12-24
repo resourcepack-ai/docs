@@ -8,25 +8,31 @@ export const metadata = {
 
 You can copy or move anything you've made into another pack, one asset at a
 time or many at once, without generating it again. **Copy** leaves the
-original where it is. **Move** takes it out of this pack.
+original where it is. **Move** takes it out of this pack. Only the pack's owner
+can do either (on a [Team](/teams) pack, the Team's owner and admins).
 
 ## Copying or moving
 
 <Steps>
   <Step title="Choose what to send">
-    For **one asset**, press **Move to pack** on its page, or right-click it
-    in the pack grid. For **several**, tick them in the grid (the checkbox
-    appears top-left when you hover a card) and press **Move to pack** in the
-    bar that comes up. **Select all** ticks everything on the tab you're on.
+    For **one asset**, right-click it in the pack, or open the **···** menu on
+    its panel, and choose **Move to pack** or **Copy to pack**. For
+    **several**, press **Select** at the top of the pack, click the ones you
+    want, and press **Move or copy** in the bar. **Select all** picks everything
+    shown on the tab you're on.
   </Step>
-  <Step title="Pick the pack">
-    Choose an existing pack, or type a name to make a **new** one on the
-    spot.
-  </Step>
-  <Step title="Choose Move or Copy">
-    Then confirm.
+  <Step title="Choose where it goes">
+    For one asset, choose the pack and confirm. For several, choose **Move** or
+    **Copy**, then the pack. **New pack…** makes a new one for them on the spot.
   </Step>
 </Steps>
+
+## What can't go to another pack
+
+These stay in the pack they were made in: Armor, 3D Armor, Shaders, Text
+Effects, VFX, Transitions, Loading Screens, Custom GUIs, Tooltips and Emotes.
+To use them in another pack, [duplicate the whole pack](/packs#copying-renaming-and-deleting)
+and delete what you don't need. Anything still generating can't go either.
 
 ## What changes on the way
 
@@ -36,13 +42,14 @@ pack, so they're reassigned in the new one:
 | What | What happens |
 | --- | --- |
 | A model's **carrier** (the vanilla item or block the game draws as your model) | Reassigned in the new pack. Same kind where one is free, otherwise the item carrier |
-| A GUI overlay's **characters** | New ones, so the title text that opens the GUI changes. Copy it again from the GUI's page |
+| A GUI overlay's **characters** | New ones, so the title text that opens the GUI changes. [Get it again](/guis#opening-it-from-your-own-plugin) from the new pack |
 | An icon's **character** | Kept, unless another icon in the target pack already uses it |
-| The textures a model **uses** | Copied along with it, so it doesn't arrive as a black-and-magenta checkerboard |
+| The textures a model **uses** | Copied along with it, so it doesn't arrive as a black-and-magenta checkerboard. After a move the originals stay behind, in case another model uses them |
 
 <Callout type="note" title="Reskins can't sit side by side">
   A block or item reskin is named after the vanilla thing it replaces, so a
   pack can only hold one of each. If the target already has that block
-  reskinned, yours is left behind and you're told so. Tick **Overwrite** in the
-  sheet if you meant to replace it.
+  reskinned, yours is left behind and you're told so. Tick the **Overwrite** box
+  if you meant to replace it. A HUD or a reskinned screen the target already
+  has is left behind too, with no overwrite.
 </Callout>

@@ -1,183 +1,206 @@
 export const metadata = {
   title: "Teams",
   description:
-    "A free shared workspace: every pack it owns and one balance of AI Credits that anyone on it can top up, with roles and an audit log.",
+    "A free shared workspace: every pack it owns and one balance of AI Credits that anyone on it can top up, with roles and a history of who did what.",
 };
 
 # Teams
 
-A **team** is a free shared workspace for a group that makes packs together,
-such as a server's build team or a small studio. Every pack the team owns
-belongs to everybody on it, and generating in those packs uses the team's AI
-Credits (the app's currency for generating), which anyone on the team can top
+A **Team** is a free shared workspace for a group that makes packs together,
+such as a server's build team or a small studio. Every pack the Team owns
+belongs to everybody on it, and generating in those packs uses the Team's AI
+Credits (the app's currency for generating), which anyone on the Team can top
 up.
 
-If you only want to let someone into **one pack**, you don't need a team:
+If you only want to let someone into **one pack**, you don't need a Team:
 invite them as a [collaborator](/collaborators) instead.
 
 <Callout type="note">
-  The two work together. Everyone **on** the team gets every team pack
-  automatically. Someone **outside** it can still be invited to a single team
+  The two work together. Everyone **on** the Team gets every Team pack
+  automatically. Someone **outside** it can still be invited to a single Team
   pack as a collaborator.
 </Callout>
 
 ## What it costs
 
-**Nothing.** Creating a team is free, and there are no seats or monthly price.
-A team can hold up to 50 people, counting pending invitations.
+**Nothing.** Creating a Team is free, and there are no seats or monthly price.
+A Team can hold up to 50 people, counting pending invitations.
 
-| | Per team |
+| | Per Team |
 | --- | --- |
 | Packs | 50 |
 | Hosting players | Unlimited |
 
-A team starts with no AI Credits. See [Team credits](#team-credits) for how it
-gets them.
+A Team starts with no AI Credits. See [AI Credits](#ai-credits) for how it gets
+them.
 
 <Callout type="note">
-  **A team doesn't replace your own plan.** You can be on a team and have your
-  own plan. Your own packs use your credits, and the team's packs use the
-  team's.
+  **A Team doesn't replace your own plan.** You can be on a Team and have your
+  own plan. Your own packs use your AI Credits, and the Team's packs use the
+  Team's.
 </Callout>
 
-## Starting a team
+## Starting a Team
 
 <Steps>
   <Step title="Open Create a Team">
-    Click your name and credit balance at the bottom left of the sidebar,
+    Click your name and AI Credit balance at the bottom left of the sidebar,
     then **Create a Team**.
   </Step>
   <Step title="Name it">
-    Press **Create Team**. The team is selected and its Members page opens.
+    Press **Create Team**. You're switched to it, and its Members page opens.
   </Step>
   <Step title="Invite people">
     Press **Invite** on the Members page (see [below](#inviting-somebody)).
   </Step>
 </Steps>
 
-## Switching between your packs and the team's
+## Switching between your packs and the Team's
 
-Click your name and credit balance at the bottom left of the sidebar. The list
-shows **Personal** and every team you're on.
+Click your name and AI Credit balance at the bottom left of the sidebar. The
+list shows **Personal** and every Team you're on.
 
-Whatever you pick decides what the rest of the app shows: the pack list, the
-**New pack** button, the credit balance and the limits all follow it.
+Whatever you pick decides what the rest of Studio shows: the pack list, the
+**New pack** button, the balance and the limits all follow it. With a Team
+picked, the sidebar has the Team's own pages: **Members**, **Billing**,
+**Activity** and **Settings**.
 
-**A pack belongs to the context it was made in.** Make one while the team is
-selected and it's the team's, visible to everybody on it. Make one in Personal
+**A pack belongs to the context it was made in.** Make one while the Team is
+picked and it's the Team's, visible to everybody on it. Make one in Personal
 and it's yours.
 
-To move a pack between your own packs and a team, right-click it on the
-Resource Packs page and choose **Move to Team…**. Anyone can move a pack they
-made into a team they're a member of. Taking a pack out of a team needs an
-admin or the owner, and only the person who made it can move it back to their
-own packs.
+To move a pack between your own packs and a Team, right-click it on the
+Resource Packs page and choose **Move to Team…**. You can move a pack you made
+into any Team where you're at least an Editor. Taking a pack out of a Team
+needs an Admin or the Owner, and only the person who made it can move it back to
+their own packs.
 
 ## Roles
 
 | Role | Can |
 | --- | --- |
-| **Owner** | Everything an admin can, plus handing the team over and deleting it. One per team |
+| **Owner** | Everything an Admin can, plus handing the Team over and deleting it. One per Team |
 | **Admin** | Invite and remove people, change roles, set limits, release and delete packs, manage keys and webhooks, see Activity |
-| **Member** | Edit, generate, send to game and export in every team pack, and top up the team's credits |
-| **Viewer** | Open every team pack and change nothing: no editing, generating, sending to game or exporting. For clients and contractors |
+| **Editor** | Edit, generate, test in game and export in every Team pack, and top up the Team's AI Credits |
+| **Viewer** | Open every Team pack and change nothing: no editing, generating, testing in game or exporting. For clients and contractors |
 
-Being on the team is the access: there's nothing to set up per person. Admins
-keep the two actions that are hard to undo: **releasing** a pack to a live
-server's players with [Hosting](/distribution), and **deleting** a pack.
+Being on the Team is the access: there's nothing to set up per person. The
+Owner and Admins keep the actions that are hard to undo: **releasing** a pack
+to a live server's players with [Hosting](/distribution), **deleting** a pack,
+and moving assets out to other packs.
 
-## Team credits
+To change someone's role, click it on their row on the **Members** page.
 
-Every generation in a team pack uses the **team's credits**, whoever presses
-Generate. The balance is on the team's **Credits** page, which everyone except
-viewers can open.
+## AI Credits
 
-**Anyone on the team can top it up** from that page. You pay with your own
-card, at your own plan's rate: if your plan gives you 30% off top-ups, you get
-30% off topping up the team too. The audit log records who added what.
+Every generation in a Team pack is paid for in this order, whoever presses
+Generate:
+
+1. **The Team's AI Credits.**
+2. **AI Credits people on the Team [share](#sharing-your-ai-credits)**, once the
+   Team's own have run out.
+
+When both are empty, generating stops until somebody tops up, or people pay with
+their own. The Team's **Billing** page shows how much is left at each step.
+Everyone except Viewers can use it.
+
+**Anyone on the Team can top it up** from that page. You pay with your own
+card, at your own plan's rate: if your plan gives you a discount on top-ups, you
+get it when topping up the Team too. Activity records who added what.
 
 <Callout type="note">
-  Credits you add to a team stay with the team. If you leave, they don't come
+  AI Credits you add to a Team stay with the Team. If you leave, they don't come
   with you.
 </Callout>
 
-## Using your own credits
+### Using your own AI Credits
 
-You can choose to pay for your own generations in a team's packs instead of
-using the team's credits. Open the team's **Credits** page and press **Use my
-own credits**.
+You can pay for your own generations in a Team's packs instead. On the Team's
+**Billing** page, under **Your AI Credits here**, set **When you generate here,
+pay with** to **My own**. (**You pay with** on the Members page does the same.)
 
-- It applies to every generation you make in that team's packs until you
-  switch back on the same page.
-- What you make still belongs to the team.
+- It applies to every generation you make in that Team's packs until you
+  switch back.
+- What you make still belongs to the Team.
 - It only changes who pays for **your** generations. Everyone else keeps using
-  the team's credits.
-- Spend limits don't apply to you while it's on, because you're not spending
-  the team's credits.
-- The team's admins see when you switch, in the audit log.
+  the Team's AI Credits.
+- [Spend limits](#spend-limits) don't apply to you while it's on, because you're
+  not spending the Team's AI Credits.
+- The Team's Owner and Admins see when you switch, in Activity.
 
-If the team runs out while you're generating, the out-of-credits window offers
-both: top up the team, or switch to your own credits there and then.
+### Sharing your AI Credits
+
+Turn on **Share mine with the Team** on the same page and the rest of the Team
+can spend yours once the Team's have run out.
+
+- You choose the most they can use each month, from 50 AI Credits up. There's no
+  "unlimited", and the count starts again on the first of the month.
+- Only AI Credits from a paid plan or a top-up can be shared, never the free
+  ones.
+- One person pays for each generation, so somebody sharing has to have enough
+  left for the whole price.
+- Turning it off stops it straight away. Leaving the Team turns it off too.
+
+Viewers can't share.
 
 ## Inviting somebody
 
-On the team's **Members** page, invite them by email. Invitations last **seven
-days** and can be withdrawn at any time. A team can hold 50 people, and an
-outstanding invitation counts towards that.
+On the Team's **Members** page, invite them by email and choose their role.
+Invitations last **seven days**. Pending ones are under **Invited**, where
+**Revoke** withdraws one. An invitation that hasn't been answered counts towards
+the 50 people.
 
 ## Limiting someone to certain packs
 
-An admin can restrict a member or viewer to chosen packs from the members list.
-Nobody is restricted by default.
+Click **All packs** on an Editor's or Viewer's row on the Members page and tick
+the packs they can open. Nobody is limited by default.
 
-It's an allowlist: a pack made **after** you set it isn't included, so a
-contractor doesn't quietly gain next month's project. Admins and the owner
-can't be restricted.
+A pack made **after** you set it isn't included, so a contractor doesn't quietly
+gain next month's project. The Owner and Admins always see every pack.
 
 ## Spend limits
 
-An admin can cap how many of the team's credits one person uses in a calendar
-month, from the members list. Blank means no limit, which is the default.
-Everyone can see their own limit and how much of it they've used. The owner
-can't be limited, and the limit doesn't apply to anyone
-[using their own credits](#using-your-own-credits).
+The Owner and Admins can cap how many of the Team's AI Credits one person uses
+in a calendar month: click **No spend limit** on their row. Leave it empty for
+no limit, which is the default. Everyone can see their own limit. The Owner
+can't be limited, and a limit doesn't apply to anyone
+[using their own AI Credits](#using-your-own-ai-credits).
 
 ## API keys and your own provider key
 
-Skip this unless you use the API or bring your own key. Both follow whichever
-context (Personal or the team) is selected.
+Skip this unless you use the API or bring your own key.
 
-- **API and MCP keys** made on the Developers page while the team is selected
-  belong to the team: they spend the team's credits and reach the team's packs. Only
-  admins can create and revoke them. If someone leaves, every team key they
-  held stops working. A key made in Personal never reaches a team's packs.
-  See the [API reference](/api-reference).
-- **Your own OpenAI or Anthropic key**: an admin can store one for the team, and 3D model
-  generation and edits in team packs then run on it instead of the team's
-  credits. A
-  team pack always uses the team's key, never a member's personal one See
-  [Bring your own key](/own-key).
+- **API and MCP keys** made on the **Developers** page while the Team is picked
+  belong to the Team: they spend the Team's AI Credits and reach the Team's
+  packs. Only the Owner and Admins see that page for a Team, and can make and
+  delete its keys. A key made in Personal never reaches a Team's packs. See the
+  [API reference](/api-reference).
+- **The Team's own OpenAI or Anthropic key**: an Admin can store one on the
+  Team's **Settings** page, and 3D Models in Team packs then run on it instead of
+  the Team's AI Credits. It works while the Team's **Owner** is on the Creator or
+  Studio plan. A Team pack always uses the Team's key, never anybody's personal
+  one. See [Bring your own key](/own-key).
 
 ## Activity
 
-The team's **Activity** page, for admins and the owner, has two tabs:
+The Team's **Activity** page, for the Owner and Admins, has two tabs:
 
-- **Audit log**: invitations, joins and removals, role changes, ownership
-  transfers, limits and pack restrictions, top-ups, switches to and from
-  people's own credits, keys, packs created, published or deleted, and team
-  renames.
-- **Spend**: the team's credits each person has used this month, how many
-  actions that was, and what they spent of their own credits in team packs.
+- **History**: invitations, joins and removals, role changes, handovers, limits
+  and pack access, top-ups, people switching to their own AI Credits or sharing
+  them, keys, packs made, published, moved or deleted, and changes to the Team's
+  name and picture.
+- **Spending**: what each person spent this month from the Team's AI Credits,
+  how many generations that was, and what they spent of their own in Team packs.
 
-**Export CSV** downloads either, for all time or a date range you choose, and
-the audit log can be filtered by kind of action.
+**Export** downloads either as a CSV, for all time or a date range you choose,
+and History can be narrowed to certain kinds of action.
 
 ## Webhooks
 
-This is for developers. Admins can send everything the audit log records to a URL, as JSON, to get it
-into Discord, Slack or your own tools. Add up to five on the
-**Developers** page, with the team selected. Each has its own signing secret, shown once when you add it,
-and every event goes to all of them.
+This is for developers. The Owner and Admins can send everything **History**
+records to a URL, as JSON, to pass on to your own tools. Add up to five on the
+**Developers** page, with the Team picked. Each has its own signing secret,
+shown once when you add it, and every event goes to all of them.
 
 ### The request
 
@@ -195,7 +218,7 @@ X-RPAI-Signature: sha256=<hex>
   "team": "a1b2c3d4",
   "actor": "user_9f8e7d",
   "target": "ruined_kingdom",
-  "detail": { "version": 3 },
+  "detail": { "releaseId": "k3m9x2pq" },
   "id": "b7c1e0f2-…",
   "at": "2026-08-23T14:02:11.904Z"
 }
@@ -203,7 +226,7 @@ X-RPAI-Signature: sha256=<hex>
 
 | Field | Meaning |
 | --- | --- |
-| `type` | The action, using the audit log's names (`member.joined`, `member.role_changed`, `credits.topped_up`, `pack.published` and so on) |
+| `type` | The action (`member.joined`, `member.role_changed`, `credits.topped_up`, `pack.published` and so on) |
 | `actor` | The account id that did it, or `null` |
 | `target` | What it happened to, such as a pack or a person |
 | `detail` | Extra fields for that type, or `null` |
@@ -229,16 +252,36 @@ function verify(rawBody, header, secret) {
 
 ### Delivery
 
-HTTPS only, never to loopback or private-network addresses, and redirects
-aren't followed. Each attempt times out after five seconds and **is not
+HTTPS only, to a hostname rather than an IP address, never to a private
+network, and redirects aren't followed. Each attempt times out after five seconds and **is not
 retried**: if your endpoint is down, that event is lost. The CSV export is the
 complete record. The **Developers** page shows the last delivery's status.
 
-## Leaving
+### Event types
 
-Anyone except the owner can leave from the team's page, and an admin can remove
-anyone except the owner. To leave as the owner, first press **Make owner** on
-someone in the members list: they become the owner and you become an admin.
+| Group | Types |
+| --- | --- |
+| Team | `team.created`, `team.renamed`, `team.image_changed`, `team.owner_transferred` |
+| Members | `member.invited`, `member.invite_revoked`, `member.joined`, `member.role_changed`, `member.removed`, `member.left` |
+| Limits | `member.limit_changed`, `member.limit_cleared`, `member.scope_changed`, `member.scope_cleared` |
+| AI Credits | `credits.topped_up`, `member.own_credits_on`, `member.own_credits_off`, `member.credit_share_on`, `member.credit_share_changed`, `member.credit_share_off` |
+| Keys | `byok.key_saved`, `byok.key_removed`, `apikey.created`, `apikey.revoked` |
+| Packs | `pack.created`, `pack.published`, `pack.deleted`, `pack.moved_in`, `pack.moved_out` |
 
-**Packs and credits stay with the team.** Nobody takes a pack or the team's
-credits with them when they leave.
+In `member.role_changed`, an Editor is called `member`.
+
+## Leaving, handing over and deleting
+
+Anyone except the Owner can leave, from the **···** menu on their own row on the
+Members page. The Owner and Admins can remove anyone except the Owner, from the
+same menu.
+
+The Owner has to hand the Team over before leaving: on **Settings**, press
+**Hand over…** and pick somebody. They become the Owner and you become an Admin.
+
+**Packs and AI Credits stay with the Team.** Nobody takes a pack or the Team's
+AI Credits with them when they leave.
+
+**Delete Team**, also on Settings, is the Owner's. Everyone loses access, its
+packs go back to whoever made them, and the AI Credits it has left go to the
+Owner. It can't be undone.

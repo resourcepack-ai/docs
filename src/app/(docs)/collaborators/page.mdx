@@ -12,7 +12,7 @@ watching without touching anything. You choose how much each one can do.
 
 Collaborators belong to **one pack**. Adding somebody to your castle pack gives
 them nothing in your other packs. If you want several people sharing every
-pack and one balance of credits, use [Teams](/teams) instead (they are free).
+pack and one balance of AI Credits, use a [Team](/teams) instead (they are free).
 
 A pack can have **five collaborators** besides you. A pending invitation holds
 one of those places until it's accepted, declined, withdrawn or expires.
@@ -56,26 +56,26 @@ With **Custom** you make two separate choices: which parts of the pack they
 see, and what they can do there. So "can generate but can't touch my
 Models" is possible.
 
-**Parts of the pack**, matching the tabs on the pack page: Models, Vehicles,
-Mobs, Blocks, Items, Armor, GUIs, HUD, Dialogs, Icons, Sounds, Emotes and
-Shaders. A part they aren't given simply isn't there for them.
+**Parts of the pack**: Models, Vehicles, Mobs, Blocks, Items, Armor, GUIs, HUD,
+Dialogs, Icons, Sounds, Emotes and Shaders. A part they aren't given simply
+isn't there for them.
 
-**What they can do in those sections:**
+**What they can do** in those parts:
 
 | Capability | Lets them |
 | --- | --- |
 | **Edit** | Change and delete assets by hand |
 | **Generate** | Make new assets and changes with AI, which spend AI Credits (see below) |
-| **Send to game** | Send the pack to their own game with **Test in game** |
+| **Test in game** | Put the pack in their own game to try it |
 | **Export** | Export the pack |
-| **Hosting** | Connect servers and release the pack your live server hands its players ([Hosting](/distribution)) |
+| **Hosting** | Connect servers and release the pack through the [API](/api-reference), with every part of the pack ticked. The [Hosting](/distribution) page in Studio opens only for you |
 
-**Hosting** is never part of Editor. Give it by name with Custom when you want
-someone to be able to update a live server.
+**Hosting** is never part of Editor. Give it by name with Custom.
 
 Some things stay yours whatever you grant: renaming, deleting or duplicating
-the pack, changing its icon, moving assets to or from other packs, choosing
-whose credits it spends, and managing collaborators.
+the pack, changing its icon, its Style Guide, moving assets to or from other
+packs, the Hosting page, choosing whose AI Credits it spends, and managing
+collaborators.
 
 ## Whose credits get spent
 
@@ -87,9 +87,10 @@ it under **Who pays for collaborators** on the pack's **Collaborators** page:
 | **You, the pack's owner** (default) | Anything a collaborator generates comes out of your AI Credits |
 | **Whoever generates** | Collaborators spend their own AI Credits. Yours stay untouched |
 
-Either way your billing history records who ran each action. On a team pack
-this setting doesn't apply to team members, who spend the team's credits unless they have
-chosen to [use their own](/teams#using-your-own-credits).
+Either way your AI Credit history records who ran each action. On a Team's pack
+this setting doesn't apply to people on the Team, who spend the Team's AI
+Credits unless they have chosen to
+[use their own](/teams#using-your-own-ai-credits).
 
 ## Testing as a collaborator
 
@@ -112,7 +113,7 @@ where, by email, Discord message or in-game chat (the same channels as
 | Changes an asset | |
 | Deletes an asset | Yes |
 | Generates with AI | Yes |
-| Sends the pack to a game | |
+| Tests the pack in a game | |
 | Exports the pack | |
 | Accepts an invitation | Yes |
 
@@ -121,6 +122,6 @@ collaborator means a message per save.
 
 ## Changing or removing access
 
-The **···** menu on a collaborator's row lets you change what they reach.
-**Remove from pack** ends their access straight away, and the game they linked
-for it stops getting the pack. Anything they made stays in the pack.
+Click a collaborator's role on their row to change it. **Remove from pack**, in
+the **···** menu, ends their access straight away, and the game they linked for
+it stops getting the pack. Anything they made stays in the pack.

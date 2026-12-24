@@ -10,18 +10,26 @@ A pack is one project: everything for one server or one look. It becomes one
 resource pack in Minecraft. Each thing in it (one Block texture, one 3D Model,
 one Sound) is an **asset**. You test, share and export a whole pack at once.
 
-The pack page has a tab for each kind of asset: Models, Vehicles, Mobs, Blocks,
-Items, Armor, GUIs, HUD, Dialogs, Icons, Sounds, Emotes and Shaders. 2D and 3D
-Items share Items, 2D and 3D Armor share Armor, Rank Tags sit under Icons, and
-Text Effects and VFX under Shaders.
+The pack page starts on **All**, with a tab beside it for each kind the pack has
+something in, fullest first: Models, Vehicles, Mobs, Blocks, Items, Armor,
+Menus, HUD, Icons, Sounds, Emotes and Shaders. When there are more than fit, the
+rest are under **More**. A few kinds share a tab:
+
+| Tab | Holds |
+| --- | --- |
+| **Items** | 2D and 3D Items |
+| **Armor** | 2D and 3D Armor |
+| **Menus** | GUIs, Custom GUIs, Tooltips and Dialogs |
+| **Icons** | Icons and Rank Tags |
+| **Shaders** | Shaders, Text Effects, VFX, Transitions and Loading Screens |
 
 ## Making a pack
 
 Open **Resource Packs** in Studio's sidebar and press **New pack**. Give it a
 name, and optionally a picture (also its icon in Minecraft) and a
-description. If you fill in **What should it have?**, AI Chat plans the pack
-with you and shows the price before anything is made. All of it can be
-changed any time.
+description. All three can be changed later. If you fill in **What should it
+have?**, [AI Chat](/chat) plans the pack with you and shows the price before
+anything is made.
 
 Already have a resource pack as a `.zip`? Press [Import](/importing) beside
 it instead, which makes a new pack from the file.
@@ -30,12 +38,14 @@ it instead, which makes a new pack from the file.
 
 Right-click a pack in **Resource Packs** (or open its **···** menu) for
 **Open**, **Rename**, **Duplicate**, **Move to Team**, **Export** and
-**Delete**. Duplicate copies the whole pack, assets and all, so you can
-experiment without risking the original.
+**Delete**. Duplicate copies the whole pack with every asset, its icon and its
+description, but not its collaborators, so you can experiment without risking
+the original.
 
 The pack's **Settings** page (in the sidebar, under the pack's name) changes
 its icon, name and description, and has the same Duplicate, Move to Team and
-Delete. Whose AI Credits collaborators spend is set on the
+Delete. Only the pack's owner sees it (on a [Team](/teams) pack, the Team's
+owner and admins). Whose AI Credits collaborators spend is set on the
 [Collaborators](/collaborators#whose-credits-get-spent) page.
 
 ## Sorting a pack into folders
@@ -44,8 +54,8 @@ A pack is organized one of two ways, and the pack's owner picks which under
 **Organize assets by** on the pack's **Settings** page (in the sidebar, under
 the pack's name):
 
-- **Tabs** (the default for a new pack): a tab for each kind along the top,
-  as described above.
+- **Tabs** (the default for a new pack): a tab for each kind, as described
+  above.
 - **Folders**: your own folders, each holding any kind of asset. The kind tabs
   go away, and the pack page shows your folders as tiles first, then
   everything that isn't in a folder.
@@ -64,7 +74,8 @@ To put things in a folder:
 
 - **Drag** an asset onto the folder. Drag one you've ticked and the whole
   selection comes with it.
-- **Select** several and press **Move to folder** in the bar that comes up.
+- Press **Select** at the top of the pack, pick several and press **Folder** in
+  the bar.
 - **Right-click** an asset and choose **Move to folder**. The same window can
   make a **New folder…** and put the asset straight into it.
 
@@ -87,8 +98,11 @@ pack right now.
 
 ## Which Minecraft versions it works on
 
-You don't set this. Studio works it out from what's in the pack, and the pack
-card shows the oldest version that will load it, for example "1.21.4+".
+You don't set this. Studio works it out from what's in the pack, and **Pack
+details** on the right of the pack's page shows the oldest version it works on,
+for example "Java 1.21.4 and newer". When you [export](/exporting) or
+[host](/distribution) the pack, you choose which of those versions to build it
+for.
 
 A pack with nothing special in it works on **1.19.4** and newer. Some assets
 need a newer game:
@@ -96,14 +110,18 @@ need a newer game:
 | Asset | Needs |
 | --- | --- |
 | A reskin of a block or item added in a later update (pale oak, say) | The update that added it |
-| An Item variant (a second look for an item, handed out by command) | 1.21.4+ |
 | A 3D Model with glowing parts (light emission) | 1.21.3+ |
 | A 3D Model with its own position for shelves | 1.21.9+ |
-| A Dialog | 1.21.6+ |
+| A 3D Model using a vanilla block texture added in a later update | The update that added it |
 
-Each asset shows its own minimum as a chip on its page, with the reason; for a
-model, it names the cubes responsible. Delete or change that asset and the
-pack works on older versions again.
+Each asset shows its own minimum under **Works on** in its panel; hover it for
+the reason. Delete or change that asset and the pack works on older versions
+again.
+
+Some assets don't raise the pack's minimum, because the pack still loads
+without them; they just do nothing for players on an older game. Item variants
+and VFX need 1.21.4, Tooltips 1.21.5 and Dialogs 1.21.6. Each asset's page in
+these docs says what it needs.
 
 ## How many packs you can have
 
