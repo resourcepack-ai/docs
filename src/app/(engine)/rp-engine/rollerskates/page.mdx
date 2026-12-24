@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Rollerskates",
+  description:
+    "An addon for RP Engine: rollerskates players wear on their feet, with crossovers, backwards skating, jumps, flips and tricks that combine.",
+};
+
+# Rollerskates
+
+An **addon** for [RP Engine](/rp-engine): a plugin that installs into the
+engine and adds one thing, rather than a pack you author yourself. Drop it in
+beside the engine and it brings its own content with it.
+
+This one is a pair of rollerskates your players wear. They stride, skate
+backwards, shoot the duck and jump, with flips and tricks to land in the air.
+
+## Installing
+
+Download it from [resourcepack.ai/rp-engine/addons/rollerskates](https://resourcepack.ai/rp-engine/addons/rollerskates),
+drop `RPE-rollerskates.jar` in `plugins/` beside `RPEngine.jar` and start the server.
+The skates and their animations install themselves into `plugins/RPEngine/content/rollerskates/` (RP Engine's
+content folder, which the engine builds its resource pack from), and the engine
+reloads once to pick them up. That folder is yours to edit.
+
+Skaters are drawn with RP Engine's [emote rigs](/rp-engine/emotes#every-player-needs-a-rig),
+which need Minecraft 1.21.4 or newer.
+
+## Putting them on
+
+`/rollerskates on` puts a pair on you where you stand. Or `/rollerskates` gives
+you a pair as an item: right-click the ground and you're wearing them. Tap
+**Shift** to take them off. The pair stays on the ground: right-click it to step
+back in, or sneak and right-click to pick it up.
+
+| Command | What it does |
+|---|---|
+| `/rollerskates` | Gives you a pair. `/skates` works too |
+| `/rollerskates on` | Puts a pair on your feet |
+| `/rollerskates controls` | Lists the keys in chat |
+| `/rollerskates score` | Your points this session, and your best landing |
+| `/rollerskates here` | Puts a pair down in front of you (staff) |
+| `/rollerskates reload` | Rereads `config.yml` and `messages.yml` |
+
+## Skating
+
+The keys need Paper 1.21.4 or newer, as for every
+[vehicle](/rp-engine/vehicles#driving-one).
+
+| Key | What it does |
+|---|---|
+| **W** | Stride |
+| **Sprint** (hold) | Skate flat out |
+| **A/D** | Steer. At speed, crossovers |
+| **S** | Brake on the toe stop. Once stopped, skate backwards |
+| **Shift** (hold) | Shoot the duck: crouch on one leg, scored by how far you go |
+| **Shift** (tap) | Take them off |
+| **Space** | Jump |
+
+## Tricks
+
+In the air, one of each per jump, each a fresh press of its key. They combine,
+and many combinations have a name of their own: a front flip with a 360 in it is
+a **front full**.
+
+| Key in the air | Trick | Points |
+|---|---|---|
+| **A/D** | 360 | 100 |
+| **Sprint + Space** | Front flip | 150 |
+| **Sprint + S** | Back flip | 150 |
+| **W** | Split | 80 |
+| **Shift** | Cannonball | 60 |
+| **Space** | Star | 50 |
+
+A set of tricks is worth more than its parts, and landing another soon after
+chains them. Land with a flip still going round and it scores nothing.
+
+## Permissions
+
+| Node | What it allows | Default |
+|---|---|---|
+| `rollerskates.use` | `/rollerskates`, `/rollerskates on`, and the item | Everyone |
+| `rollerskates.ride` | Stepping into a pair that is already down | Everyone |
+| `rollerskates.here` | `/rollerskates here`, a pair with no item | Operators |
+| `rollerskates.here.unlimited` | No cooldown or cap on pairs made by command | Operators |
+| `rollerskates.pickup.others` | Picking up a pair somebody else put down | Operators |
+| `rollerskates.reload` | `/rollerskates reload` | Operators |
+
+Every way of putting one down respects protection: a WorldGuard region with
+`rpengine-place` denied keeps them out too. Only the player who put a pair down can
+pick it up, unless they have `rollerskates.pickup.others`.
+
+## Configuration
+
+`plugins/RPERollerskates/config.yml` holds these switches:
+
+```yaml
+# On, a sideways landing is a fall that hurts a little. Off, it simply
+# carries on.
+bail: false
+
+# Whether the skates name the trick you landed and how far you shot the duck.
+trick-messages: true
+
+# Hand every player one when they join (needs rollerskates.use).
+# first-join-only makes it a one-off welcome gift.
+give-on-join: false
+first-join-only: true
+
+# /rollerskates here and on: seconds between pairs, and how many one player may have
+# standing at once (-1 for no cap). rollerskates.here.unlimited skips both.
+spawn-limits:
+  cooldown-seconds: 10
+  max-per-player: 2
+```
+
+Everything the plugin says is in `messages.yml` beside it, to translate or
+reword. An update adds its new messages there and leaves every line you
+changed as it is. `/rollerskates reload` rereads both.

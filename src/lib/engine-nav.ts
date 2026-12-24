@@ -448,19 +448,28 @@ export const engineNav: EngineGroup[] = [
       {
         title: "Skateboards",
         href: "/rp-engine/skateboards",
-        description: "Push, tuck, ollie, grind and wall ride, with a skatepark to build - and the worked example for the plugin API.",
+        description: "Push, tuck, ollie, grind and wall ride, with a skatepark to build.",
         keywords: ["addon", "skateboard", "skatepark", "vehicle", "trick", "grind", "wall ride", "ollie", "example"],
       },
-      // BMX is hidden until it has a published release; its page is at
-      // (engine)/rp-engine/_bmx, which the underscore keeps off the router.
-      // Restore by renaming the folder and uncommenting this.
-      // {
-      //   title: "BMX",
-      //   href: "/rp-engine/bmx",
-      //   description: "Pedal, manual and bunnyhop, with barspins, tailwhips and 360s that combine, and dirt jumps to ride at.",
-      //   keywords: ["addon", "bmx", "bike", "bicycle", "trails", "dirt jump", "vehicle", "trick", "manual",
-      //     "wheelie", "barspin", "tailwhip", "truck driver", "bunnyhop", "perform"],
-      // },
+      {
+        title: "BMX",
+        href: "/rp-engine/bmx",
+        description: "Pedal, manual and bunnyhop, with six air tricks that combine, and dirt jumps to ride at.",
+        keywords: ["addon", "bmx", "bike", "bicycle", "trails", "dirt jump", "vehicle", "trick", "manual",
+          "wheelie", "barspin", "tailwhip", "truck driver", "bunnyhop"],
+      },
+      {
+        title: "Rollerskates",
+        href: "/rp-engine/rollerskates",
+        description: "Skates players wear: strides, crossovers, skating backwards, jumps and flips that combine.",
+        keywords: ["addon", "rollerskates", "skates", "skating", "roller", "vehicle", "trick", "flip", "/skates"],
+      },
+      {
+        title: "Surfing",
+        href: "/rp-engine/surfing",
+        description: "A surfboard, and wave pools with real moving water you build with one command.",
+        keywords: ["addon", "surfing", "surfboard", "surf", "wave", "wave pool", "/wavepool", "water", "vehicle", "trick"],
+      },
       {
         title: "Portals",
         href: "/rp-engine/portals",
