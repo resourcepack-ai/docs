@@ -156,13 +156,14 @@ items. To run the command yourself, first send the pack to your game with
 ### Opening it from your own plugin
 
 Without RP Engine, your plugin opens the inventory with the GUI's **title**, in
-white. The title is two characters that look blank but draw your art.
-[Export](/exporting) the pack and open `studio-content.json` at the top of the
+white. The title is two characters that look blank but draw your art. Copy it
+from **Title for your own plugin** on the GUI's panel in Studio. For every GUI at
+once, [export](/exporting) the pack and open `studio-content.json` at the top of the
 `.zip`: each GUI is listed under `screens` with its `id`, its `title` and the
 kind of window it opens as (`container`).
 
 ```java
-// The "title" of this GUI in the exported zip's studio-content.json.
+// This GUI's title, copied from its panel in Studio.
 Inventory inv = Bukkit.createInventory(null, 54,
     Component.text("\uE012\uE013").color(NamedTextColor.WHITE));
 player.openInventory(inv);
@@ -173,7 +174,7 @@ screen.
 
 <Callout type="note" title="Moving a GUI to another pack changes its title">
   The title's characters are given out per pack, so a GUI copied into another
-  pack gets new ones. Export that pack and copy the title again. A Player Inventory or
+  pack gets new ones. Copy the title again from the new pack. A Player Inventory or
   Escape Menu won't copy into a pack that already has one.
 </Callout>
 
