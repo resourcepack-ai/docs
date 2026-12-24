@@ -19,16 +19,17 @@ ability, a boss attack, a rank's arrival or a minigame moment. It needs
 
 Press **Generate**, open **More** and pick **VFX**. Then either:
 
-- **Describe it** ("a meteor shower that leaves glowing craters"). It costs 30
-  credits and takes a minute or two.
-- **Pick one of the 10 free presets**, ready at once: Void Slash, Frost Nova,
+- **Describe it** ("a meteor shower that leaves glowing craters"). It takes one to
+  three minutes, and the price is beside the button (see
+  [what it costs](/generating#what-it-costs)).
+- **Pick one of the 10 free presets**, under **Or start blank**, ready at once: Void Slash, Frost Nova,
   Thunderstorm, Pillar of Light, Black Hole, Starfall, Sanctuary Bloom, Rift
   Eye, Tornado and Aegis Dome.
 
 ## The VFX's panel
 
-Click a VFX in your pack and it plays in the middle of the page, the way it
-looks in game. Drag to look around it, scroll to zoom, and use **Play**,
+Click a VFX in your pack, then click its preview to open it big, playing the way
+it looks in game. Drag to look around it, scroll to zoom, and use **Play**,
 **Pause**, **From the start** and the time bar to stop on a moment.
 
 - **Change with AI**: say what to change ("make it blue", "twice as big",
@@ -50,8 +51,8 @@ middle repeats for as long as it is wanted, and its fade plays when it stops.
 Without one, the whole effect plays again from the start.
 
 Describe one that should go on ("a burning aura that lasts until I stop it")
-and Studio gives it a loop section, or ask an existing one with **Edit with AI**
-("make the middle loop"). The page previews the loop going round twice.
+and Studio gives it a loop section, or ask an existing one with **Change with
+AI** ("make the middle loop"). The preview shows the loop going round twice.
 
 ## Playing it in game
 
@@ -61,9 +62,10 @@ server.
 1. Press **Test in game** on the VFX's panel. The first time, Studio asks you
    to **Link your game**: run the `/rp sync <code>` it shows, in game. Studio
    sends your pack, VFX included, to you on that server and plays the effect.
-2. To play it again, press **Test in game** again or run `/rp cast studio:<id>`. The id is the last
-   part of the VFX page's address. `/rp cast studio:<id> at <x> <y> <z>`
-   plays it at a place instead. `/rp cast stop` ends every effect playing.
+2. To play it again, press **Test in game** again or run `/rp cast studio:<id>`.
+   The **ID** is under **Details** on its panel.
+   `/rp cast studio:<id> at <x> <y> <z>` plays it at a place instead.
+   `/rp cast stop` ends every effect playing.
 
 For every player, not just you, serve the pack with
 [Hosting](/distribution). A player whose pack doesn't have the VFX sees

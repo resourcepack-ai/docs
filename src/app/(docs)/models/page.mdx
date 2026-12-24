@@ -18,10 +18,13 @@ hold it, or wear it, and it can [animate](/animations).
 On the pack page, press **Generate** and pick the **3D Model** tab. Then:
 
 - **Generate**: describe it. The AI plans the object, builds it cube by
-  cube, paints it, and checks its own work. This takes a few minutes and
-  costs about 75 credits; you can close the tab while it runs. See
-  [Generating with AI](/generating) for writing a good prompt.
-- **Blank**: under **Or start blank** in the same window (free), start from a template (a stone cube, a cross like a flower, a flat item, or nothing) and build it yourself.
+  cube, paints it, and checks its own work. This takes three to six minutes,
+  and you can close the tab while it runs. The price is beside the button. See
+  [Generating with AI](/generating) for writing a good prompt and
+  [what it costs](/generating#what-it-costs).
+- **Blank**: under **Or start blank** in the same window (free), start from a
+  single stone cube, or from a copy of a model already in the pack, and build it
+  yourself.
 - **Upload**: press **Upload** beside **Generate** on the pack's page and bring a Blockbench `.bbmodel` or a vanilla model `.json`. See
   [Importing a model](#importing-a-model).
 
@@ -29,14 +32,14 @@ Generated models look like Minecraft: a few big cubes with the detail painted
 onto the faces, rather than hundreds of tiny cubes. A barrel is one cube with a
 rim painted on it.
 
-Once you have a model, **Edit with AI** on its page changes it from a sentence
-("make the roof red", "add a chimney"), and **Animate with AI** in the editor
-writes animations for it. Editing with AI repaints the model in the same
+Once you have a model, **Change with AI** on its panel changes it from a
+sentence ("make the roof red", "add a chimney"), and **Animate with AI** in the
+editor writes animations for it. Changing with AI repaints the model in the same
 generated style, even if you uploaded it.
 
 **Versions of one model** (a Christmas chair beside the plain one, or several
 textures): right-click the model on the pack page, **Duplicate**, and change the
-copy with **Edit with AI** or in the editor. Each copy is its own model with its
+copy with **Change with AI** or in the editor. Each copy is its own model with its
 own give command. To use another model's texture, see [Copying a
 texture](#copying-a-texture-to-another-model).
 
@@ -51,7 +54,10 @@ A resource pack can't add new items or blocks to Minecraft, only change how
 existing ones look. So every model rides on a piece of vanilla **paper**: the
 pack tells the game to draw that paper as your model. The item a model rides
 on is its **carrier**. Under **Advanced** in the **Generate** window,
-**How it's placed** calls this one **Display entity**.
+**How it's placed** calls this one **Display entity**. The other choice,
+**Block**, has the model take over the look of a vanilla block instead (a slab,
+say), so it's a real block anybody can place without a plugin. Only a few
+models fit in a pack that way, and a Block model can't animate or be scaled.
 
 Placing the model in the world needs [RP Engine](/testing/plugin), our free
 server plugin. [Our test server](/testing/test-server) has it.
@@ -59,9 +65,9 @@ server plugin. [Our test server](/testing/test-server) has it.
 1. Press **Test in game** on the model's panel, choose a **Size** and press
    **Give**. Studio sends the pack straight to you in game and puts the model
    in your hand. (Or copy the give command from the **Get in-game** card.)
-3. **Right-click a block** to place it. It appears on the block you clicked,
+2. **Right-click a block** to place it. It appears on the block you clicked,
    facing the way you were looking.
-4. **Punch it** to pick it back up. A model with an "On left click" animation
+3. **Punch it** to pick it back up. A model with an "On left click" animation
    can't be punched up; see [Animations](/animations).
 
 **If it sits off to one side** of its block, its cubes weren't built in the
@@ -140,18 +146,19 @@ restarts. Copies placed by a plugin aren't varied. It saves as you type and
 reaches the server the next time you press **Test in game**, and needs RP
 Engine 0.2.57 or newer.
 
-## The editor's five modes
+## The editor's modes
 
-Click a model to open the model editor. It works like Blockbench, with five
-modes chosen along the top:
+Press **Open in editor** on a model's panel to open the model editor. It works
+like Blockbench, with four modes chosen along the top, and a **Render** button
+beside them:
 
 | Mode | For |
 | --- | --- |
 | **Edit** | Building the shape: add, move, resize and rotate cubes, and group them into bones |
 | **Paint** | Painting straight onto the model in 3D |
-| **Display** | How it looks in a hand, in the inventory, on the ground, in an item frame, on a head |
-| **Render** | Capturing a PNG of the model on a backdrop |
+| **Display** | How it looks in a hand, in the inventory, on the ground, in an item frame, on a shelf, on a head |
 | **Animate** | Keyframes and when they play; see [Animations](/animations) |
+| **Render** (a button) | Capturing a PNG of the model on a backdrop |
 
 ## Edit mode
 
@@ -276,9 +283,7 @@ Two formats upload:
 - **`.json`** (a vanilla block model) comes in as geometry. A `.json` only
   names its textures and doesn't carry them, so drop the PNGs in with it:
   each one is matched to the texture of the same file name. The model's row
-  lists every texture it names with its file, or **missing**: **Add
-  texture** fills a missing one, and **Replace texture** swaps one you
-  already added.
+  says how many pictures it matched, and names any it still has no picture for.
 
 **"Model has no valid geometry"** means the file has no cubes in it. A vanilla
 flat item model such as `wheat_seeds.json` (`"parent": "item/generated"`) only

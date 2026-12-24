@@ -53,10 +53,9 @@ scrollbars and the tinted background behind in-world menus, so pressing
 Options keeps the look. A pack holds one. Because the button face is shared,
 the title screen, options screens and world list get the same look. Buttons
 still light up under the cursor. The words are written into every language
-the game has, so players see them whatever language their game is in. The
-asset's page shows the menu as the pause screen it becomes, in singleplayer
-and multiplayer. It opens in the pixel editor, with a guide box round each
-sprite.
+the game has, so players see them whatever language their game is in. Its
+preview shows the pause screen it becomes, in singleplayer and multiplayer. It
+opens in the pixel editor, with a guide box round each sprite.
 
 Besides the **Generate** window, you can ask [Chat](/chat) for one ("a frozen pause menu
 headed FROSTHOLD"), or make one from your own code or an AI agent with the
@@ -85,13 +84,13 @@ under **More**, is a different thing: see [below](#custom-guis).)
 For the Player Inventory you choose whether to draw the slot cells and color
 them from your panel; vanilla owns the rest of the layout.
 
-**Blank** (**Or start blank → An empty menu** in the same window, free) starts
-from the real vanilla art for the screen, centered on the sheet. **Upload**,
-beside **Generate** on the pack's page, takes a 256×256 sheet.
+**Blank** (**Or start blank** in the same window, free) starts from the real
+vanilla art for the screen, centered on the sheet. **Upload**, beside
+**Generate** on the pack's page, takes a 256×256 sheet.
 
 On a chest GUI's panel, **Change with AI** rebuilds the screen with one change
-made ("make the frame gold", "add a sell button"). It costs about the same as
-generating one, and a failed edit leaves the screen as it was.
+made ("make the frame gold", "add a sell button"). A failed change leaves the
+screen as it was.
 
 ## The editor
 
@@ -156,14 +155,16 @@ items. To run the command yourself, first send the pack to your game with
 
 ### Opening it from your own plugin
 
-Without RP Engine, your plugin opens the inventory with the GUI's title, shown
-on its page, in white. The title looks blank but holds the characters that draw
-your art:
+Without RP Engine, your plugin opens the inventory with the GUI's **title**, in
+white. The title is two characters that look blank but draw your art.
+[Export](/exporting) the pack and open `studio-content.json` at the top of the
+`.zip`: each GUI is listed under `screens` with its `id`, its `title` and the
+kind of window it opens as (`container`).
 
 ```java
-// Copy the title from the GUI's page in Studio.
+// The "title" of this GUI in the exported zip's studio-content.json.
 Inventory inv = Bukkit.createInventory(null, 54,
-    Component.text("").color(NamedTextColor.WHITE));
+    Component.text("\uE012\uE013").color(NamedTextColor.WHITE));
 player.openInventory(inv);
 ```
 
@@ -172,7 +173,7 @@ screen.
 
 <Callout type="note" title="Moving a GUI to another pack changes its title">
   The title's characters are given out per pack, so a GUI copied into another
-  pack gets new ones. Copy the title from its page again. A Player Inventory or
+  pack gets new ones. Export that pack and copy the title again. A Player Inventory or
   Escape Menu won't copy into a pack that already has one.
 </Callout>
 
@@ -205,12 +206,11 @@ your pack.
     guide).
   </Step>
   <Step title="Change it">
-    The editor shows the page as a player will see it, and you can click
-    through it like the game. Type a change into the AI bar under the preview
-    ("add a Back button", "make it a dark theme"), or switch views along the
-    top: **Map** shows every page and how buttons link them, **Page** lets you
-    click any part of a page to make it a link, and **Code** is the HTML and CSS
-    itself. Changes save as you go.
+    Type a change into the AI bar ("add a Back button", "make it a dark
+    theme"), or change it by hand. Three views along the top: **Map** shows
+    every page and how buttons link them, **Design** is one page to build by
+    dragging pieces onto it (**Try it** lets you click through it like the
+    game), and **Code** is the HTML and CSS itself. Changes save as you go.
   </Step>
   <Step title="Send it to your server">
     Press **Send to server**. You get a command like `/mcgui import abcd1234`.
@@ -220,8 +220,8 @@ your pack.
   </Step>
 </Steps>
 
-Each AI request (a new page or a change) costs **10 AI Credits**. Editing by
-hand is free.
+Each AI request (a new page or a change) costs the same, and the price is on the
+button. Editing by hand is free.
 
 Custom GUIs are listed on the pack's **GUIs** tab beside your other screens. They
 aren't part of an exported resource pack or what Test in game sends: MC GUI builds the pack its

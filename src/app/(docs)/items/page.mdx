@@ -26,9 +26,9 @@ attached to an item that already exists. How it's attached decides who sees it:
 
 | Kind | What changes | Trade-off |
 | --- | --- | --- |
-| **Reskin** (Applies to: **Base Item**) | Every copy of that vanilla item, for everyone with the pack | The vanilla look is gone. One reskin per item, per pack |
-| **Variant** (Applies to: **Custom**) | Only copies handed out with this variant's tag. Ordinary ones look normal | Needs Minecraft 1.21.4 or newer, and a command to hand one out |
-| **Custom item** (item: **Custom**) | Nothing vanilla. A new-looking item carried on paper | Needs a give command, like any carried model |
+| **Reskin** (Applies to: **Every copy**) | Every copy of that vanilla item, for everyone with the pack | The vanilla look is gone. One reskin per item, per pack |
+| **Variant** (Applies to: **Only copies given from this pack**) | Only copies handed out with this variant's tag. Ordinary ones look normal | Needs Minecraft 1.21.4 or newer, and a command to hand one out |
+| **Custom item** (no vanilla item chosen) | Nothing vanilla. A new-looking item carried on paper | Needs a give command, like any carried model |
 
 Use a reskin for a texture pack: every iron sword in the world looks like
 yours. Use a variant or a custom item on a server: your quest item looks
@@ -41,9 +41,9 @@ for you and puts it in the give command.
 ## Making one
 
 Open a pack, press **Generate** and pick the **Item** tab. Open **Advanced**
-under the description: type the **Vanilla item to replace** (leave it empty
-for a custom item), choose what it **Applies to**, and keep **Shape** on
-**2D**.
+under the description: keep **Shape** on **2D**, pick a **Size**, and type the
+**Vanilla item to replace** (leave it empty for a custom item). Once you've
+named one, choose what it **Applies to**.
 
 Then either:
 
@@ -54,19 +54,19 @@ Then either:
 - **Upload**: press **Upload** beside **Generate** on the pack's page, and
   bring a PNG you already have, or a model (`.json` or
   `.bbmodel`) for a 3D item. Once Studio knows which vanilla item a file is
-  for, its row asks whether it changes **Every one** of that item (a reskin)
-  or **Custom model data only** (a variant), the same choice as **Applies
-  to**.
+  for, its row's **Applies to** asks whether it changes every one of that item
+  (a reskin) or only copies with its model data (a variant).
 
 | Size | Notes |
 | --- | --- |
-| **16×16** | Vanilla's resolution |
+| **14×14** | No outline: edged in the item's own colors, with a pixel of room all round |
+| **16×16** | Vanilla's resolution. **Outline** chooses **Black outline** or **No outline** |
 | **32×32** | The default for a generated sprite |
 | **64×64** | Higher-resolution packs |
 | **128×128** | HD packs: the most detail, still with the pixel-art outline |
 | **Custom** | Blank only: any size up to 256 |
 
-A generated sprite comes in those four sizes only. For any other size, draw it
+A generated sprite comes in those five sizes only. For any other size, draw it
 from blank or upload it.
 
 On the item's panel, **Regenerate** (in its **···** menu) tries the same
@@ -76,11 +76,11 @@ want when only a detail is wrong.
 ### Choosing from 4 versions
 
 Every 2D Item you generate is drawn 4 times, and Studio
-picks the best one to start you off. On Creator, Studio or a Team, the **Takes** card on
-its panel shows all 4: hover over one to preview it, and click it to use it
-instead. Switching is free, and the one it replaces stays in the 2D Item's AI
-history, so you can always switch back. On Starter, the free plan, the card
-shows that 4 were drawn.
+picks the best one to start you off. On Creator, Studio or a Team, **Takes** on
+its panel shows all 4: click one to use it
+instead. Switching is free, and the one it replaces stays in its
+**History**, so you can always switch back. On Starter, the free plan, it only
+says that 4 were drawn.
 
 With a reference picture of the thing itself, 2 of the 4 are redrawn from
 your picture and 2 are drawn from a description of it, in no particular
@@ -89,8 +89,8 @@ order, so you can pick whichever came out best.
 ### How it's held
 
 A flat item is held like paper unless you say otherwise: flat and upright.
-That's wrong for a staff, a wand or a flag. A variant or a custom item has a
-**Held like** card on its page:
+That's wrong for a staff, a wand or a flag. A variant or a custom item has
+**Held like** on its panel:
 
 | Choice | Held like |
 | --- | --- |
@@ -100,12 +100,13 @@ That's wrong for a staff, a wand or a flag. A variant or a custom item has a
 
 For **Tool**, draw the handle in the bottom left and the tip in the top right,
 as vanilla's swords are. Press **Test in game** to see the change in game; it's in every export
-too. A reskin is held the way its vanilla item is, so it has no card.
+too. A reskin is held the way its vanilla item is, so it has no such setting.
 
 ### Drawing a good sprite
 
-Click a sprite to open it in the [pixel editor](/blocks#the-pixel-editor),
-the same one Blocks use. Two habits help:
+**Open in editor** on a sprite's panel opens it in the
+[pixel editor](/blocks#the-pixel-editor), the same one Blocks use. Two habits
+help:
 
 - **Keep the outline dark and unbroken.** An item is seen small, against both
   a light inventory and a dark hotbar, and the outline stops it disappearing
@@ -145,7 +146,7 @@ again after you next press **Test in game**.
 
 A variant is the vanilla item underneath, so a variant of a bow shoots like a
 bow and a variant of a shield blocks like one. What you give it is how it
-looks while it does: the item's page has a **States** card for every item the
+looks while it does: the item's panel has **Item states** for every item the
 game draws in more than one way.
 
 | Variant of | States |
@@ -164,7 +165,7 @@ item each state is a picture you upload, fitted to the item's size; on a 3D
 item each state is another model in the pack. States need Minecraft 1.21.4 or
 newer, like the variant itself.
 
-A reskin (**Base Item**) has states too. A 3D reskin works like a variant. A
+A reskin has states too. A 3D reskin works like a variant. A
 2D reskin of a bow, crossbow or fishing rod replaces vanilla's own drawing
 pictures, so it works on every version, and an empty state shows vanilla's
 picture. A 2D reskin of a trident, shield, goat horn or brush has no pictures
@@ -175,18 +176,17 @@ make a variant of a bow.
 
 **A crossbow (or bow) from another pack.** Importing a pack whose crossbow has
 several models gives you each model as a separate 3D Model on paper, which
-can't be turned into a crossbow afterwards. Instead, add the main look as an
-**Item**: **Item to reskin** set to **Crossbow**, **Shape** **3D**, and
-**Upload** its model (`.json` or `.bbmodel`), as a **Custom** variant or a
-reskin. Its page then has the **States** card, where each state picks another
-model in the pack: the pulling and loaded models you imported. Needs Minecraft
-1.21.4 or newer.
+can't be turned into a crossbow afterwards. Instead, press **Upload**, add the
+main look's model (`.json` or `.bbmodel`), choose **3D Item** for what it is,
+and type `crossbow` under **Replaces**, as a variant or a reskin. Its panel
+then has **Item states**, where each state picks another model in the pack: the
+pulling and loaded models you imported. Needs Minecraft 1.21.4 or newer.
 
 ## Several versions of one item
 
 There's no variant switch on a single item. Make each version its own Item:
 right-click it on the pack page, **Duplicate**, then change the copy with
-**Edit with AI** (a Christmas version, another color) or in the editor. Each
+**Change with AI** (a Christmas version, another color) or in the editor. Each
 copy has its own custom_model_data and give command. A reskin is one per item,
 so extra versions of a reskinned item have to be variants.
 

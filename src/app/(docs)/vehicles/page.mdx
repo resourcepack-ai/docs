@@ -22,10 +22,10 @@ what makes them drivable. Our [test server](/testing/test-server) has it.
 1. **Make the model.** Generate, upload or build it, as on the
    [Models](/models) page. Build it facing **+Z** (the front of the block),
    because that's the way it drives and the way the driver looks.
-2. **Convert it.** On the model's page, press **Vehicle** in the header, or
-   right-click the model's card and choose **Convert to…**. The vehicle
-   editor opens straight away. From then on it's on the pack's **Vehicles**
-   tab rather than under Models.
+2. **Convert it.** Right-click the model in the pack (or press **···** on its
+   panel), choose **Convert to vehicle** and confirm. The vehicle editor opens
+   straight away. From then on it's on the pack's **Vehicles** tab rather than
+   under Models.
 3. **Add a driver seat**, then as much of the rest as it needs. A vehicle
    without a driver does nothing in game.
 
@@ -115,8 +115,9 @@ the next.
 
 ### Animate with AI
 
-**Animate with AI** (15 credits) does all of this for you. It groups the model's cubes into
-bones (wheels, steering, rotor, paddle), puts a rider in every seat, and
+**Animate with AI** does all of this for you, with its price on the button. It
+groups the model's cubes into bones (wheels, steering, rotor, paddle), puts a
+rider in every seat, and
 writes a looping animation for each state, bodywork and people together:
 wheels rolling, hands on the wheel, a passenger holding on. A part a rider
 uses, like a paddle, follows their hands.
@@ -186,7 +187,9 @@ parts, makes it handle worse, and a destroyed vehicle stops responding.
 ## Exports
 
 The vehicle settings reach RP Engine when you send the pack with **Test in
-game** or serve it with
-[Hosting](/distribution). The plain Java and Bedrock downloads and the
-Model Engine export carry the model, but not the vehicle. The ItemsAdder, Nexo, Oraxen and CraftEngine exports
-turn it into furniture you can sit in, but those plugins can't drive it.
+game** or serve it with [Hosting](/distribution). An exported Java `.zip`
+carries them too (in its `studio-content.json`), and RP Engine reads them when
+the zip is dropped into its `content/` folder. The Bedrock and Model Engine
+exports carry the model, but not the vehicle. The ItemsAdder, Nexo, Oraxen and
+CraftEngine exports turn it into furniture you can sit in, but those plugins
+can't drive it.

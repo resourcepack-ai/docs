@@ -23,9 +23,9 @@ Open a pack, press **Generate** and pick the **Block** tab. There are three
 ways in:
 
 - **Generate**: describe it and the AI draws it.
-- **Blank**: in the same window, **Or start blank → An empty block** opens the
-  editor with an empty canvas, or a copy of the vanilla block to repaint.
-  Free.
+- **Blank**: under **Or start blank** in the same window, start from a plain
+  gray canvas, or from a copy of a Block already in the pack, and paint it
+  yourself. Free.
 - **Upload**: the **Upload** button beside **Generate** on the pack's page
   takes a PNG you already have.
 
@@ -45,17 +45,18 @@ itself, it shows no seams.
 For an "HD" texture with more room for detail, start from **Blank** (16×16,
 32×32, 64×64 or any square size up to 256) or **Upload** one.
 
-Once you have a draft, the block's page has **Regenerate** (same prompt, new
-attempt) and **Edit with AI** (describe one change, keep the rest).
+Once you have a draft, **Change with AI** on the Block's panel changes one
+thing and keeps the rest, and **Regenerate** (in its **···** menu) makes a whole
+new one from the same words.
 
 ### Choosing from 4 versions
 
 Every Block you generate is drawn 4 times, and Studio
-picks the best one to start you off. On Creator, Studio or a Team, the **Takes** card on
-its panel shows all 4: hover over one to preview it, and click it to use it
-instead. Switching is free, and the one it replaces stays in the Block's AI
-history, so you can always switch back. On Starter, the free plan, the card
-shows that 4 were drawn.
+picks the best one to start you off. On Creator, Studio or a Team, **Takes** on
+its panel shows all 4: click one to use it
+instead. Switching is free, and the one it replaces stays in its
+**History**, so you can always switch back. On Starter, the free plan, it only
+says that 4 were drawn.
 
 With a reference picture of the thing itself, 2 of the 4 are redrawn from
 your picture and 2 are drawn from a description of it, in no particular
@@ -83,20 +84,21 @@ looks great zoomed in can turn into noise in a wall of itself.
 
 ## Giving each side its own texture
 
-A full-cube block doesn't have to look the same on every side. On the block's
-page, the **Faces** card shows each face, and each can have its own texture.
-Click a face to generate it, edit it, or reset it to the base texture.
+A full-cube block doesn't have to look the same on every side. Press **Open in
+editor** on the Block's panel to open the block editor: a **Block** tab with the
+block in 3D, plus one tab per face (**Top**, **Bottom**, **North**, **South**,
+**East**, **West**) and **Base**, the texture any face without its own shows.
+
+On the Block tab you paint directly on the cube (drag to paint, drag empty
+space to orbit). Double-click a face, or click its tab, to open it in the pixel
+editor. A face gets its own texture the first time you change it. Right-click a
+face in the **Faces** list for **Apply to all faces**, which copies it onto every
+side, or **Reset to base**. The block editor saves as you go.
 
 Blocks that vanilla already textures in parts (logs, sandstone, deepslate)
-show their own parts instead, such as **Top**, **Bottom** and **Sides**.
-Blocks that aren't simple cubes (stairs, flowers, doors) don't have a Faces
-card; retexture them as a single texture.
-
-**Edit** on a block opens the block editor: a **Block** tab with the block in
-3D, plus one tab per face. On the Block tab you paint directly on the cube
-(drag to paint, drag empty space to orbit). Double-click a face, or click its
-tab, to open it in the pixel editor. A face's menu has **Apply to all faces**,
-which copies it onto every side. The block editor saves as you go.
+show those parts instead, such as **Top**, **Bottom** and **Sides**. Blocks that
+aren't simple cubes (stairs, flowers, doors) open straight in the pixel editor,
+as a single texture.
 
 <Callout type="warning" title="Some blocks rotate randomly when placed">
   Stone, dirt, sand, netherrack and a few other natural blocks are given a
@@ -154,7 +156,8 @@ rotate a layer's contents with the arrows under the list.
 A good habit: keep the AI's draft on the bottom layer and paint your fixes on a
 layer above it, so you can always go back.
 
-The editor saves when you press **Save**. **Export PNG** downloads the image.
+The editor saves when you press **Save**. **Export** downloads the image as a
+PNG.
 
 ## What's in the exported pack
 
@@ -164,7 +167,7 @@ replaces. Minecraft already looks there, so a plain reskin needs no other
 files.
 
 A per-face block also gets a block model under `assets/minecraft/models/block/`
-that maps each face to its texture. Studio writes it from the Faces card.
+that maps each face to its texture. Studio writes it for you.
 
 The size you worked at is the size in the file. A 64×64 pack installs the same
 way as a 16×16 one.

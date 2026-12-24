@@ -87,12 +87,13 @@ result as a player would and fixes cut-off labels and screens that are too
 tall before saving. Kits, banners, motion and the rest of the
 [textures](#textures) are yours to add in the editor.
 
-- A dialog costs **30 AI Credits**.
-- **Variations** makes up to three dialogs from one prompt, each with a
-  different look, at 30 credits each.
-- Tick **Multi page** for a sidebar or tabs with a page behind each button,
-  every page written for its name. Name the pages you want in the prompt, up to
-  ten. It costs 30 credits for the first page and 5 for each one after.
+- A dialog has one fixed price, shown beside the button (see
+  [what it costs](/generating#what-it-costs)).
+- **Variations**, under **Advanced**, makes up to three dialogs from one prompt,
+  each with a different look, at that price each.
+- Choose **Multi page** there for a sidebar or tabs with a page behind each
+  button, every page written for its name. Name the pages you want in the
+  prompt, up to ten. Each page after the first adds a little to the price.
 - Ask for a form ("the player types a reason and picks a length") and it adds
   [inputs](#inputs).
 - Numbers on a generated dialog (balances, prices, player counts) are samples
@@ -278,8 +279,8 @@ dialog with [motion](#motion), a [floating piece](#floating) or an
 [animated picture](#animated-pictures), as an **Animated GIF** for a store page
 or a post.
 
-**Edit with AI**, on the page strip, changes what is on a page. It costs 15
-AI Credits and `Ctrl+Z` takes it back.
+**Edit with AI**, on the page strip, changes what is on a page. Its price is on
+the button, and `Ctrl+Z` takes it back.
 
 **Export as PNG**, on a piece's right-click menu, saves that piece as images for
 dialog plugins that build screens from pictures: the art without words, a lit
@@ -299,7 +300,7 @@ game scrolls it. These are the pieces you can add:
 | **Text**, **Heading**, **Big title** | Words in the game's font, or [one of your own](#your-own-fonts). Color codes work: `&a` green, `&c` red, `&6` gold, `&e` yellow, `&b` aqua, `&7` gray, `&l` bold, `&r` reset, `&#55ff55` any color. |
 | **Page of text** | `# Title`, `## Heading`, `### Heading` (gold), `- bullets`, `> notes`, `**gold words**`, `---` for a rule. |
 | **Icon** | Any vanilla item, a player head, your pack's own sprites and textures, one of more than a hundred drawn icons (the **Small** shelf of the picker has nine-pixel ones for labels), or one of your own pictures (the **Pictures** shelf). Bare or in a slot. |
-| **Image** | A PNG, JPG, GIF or WebP up to 512 pixels a side. Add it from **Add component** or drop the file on the screen. An animated GIF, or several pictures chosen at once, [plays in game](#animated-pictures). It is kept with the pack for its other dialogs. To put a picture *behind* other pieces, give their box a [Picture](#a-boxs-own-look). |
+| **Image** | A PNG, JPG, GIF or WebP up to 512 pixels a side. Add it from **Add component** or drop the file on the screen. An animated GIF, or several pictures chosen at once, [plays in game](#animated-pictures). It is kept with the pack for its other dialogs. To put a picture *behind* other pieces, give their box a [Picture](#a-pieces-own-texture). |
 | **Drawing** | A picture you draw in the editor. See [Drawing a picture](#drawing-a-picture). |
 | **Chip**, **Badge**, **Check line**, **Label and value** | A balance or tag; a small solid tag such as NEW; a ✔ or ✘ line; a label left and a value right. |
 | **Progress bar** | A label, a count and a bar, in its own **Bar color** and **Track color** if you like. **Icon before the label** puts a small icon at the start of its line. It can [follow the player](#bars-that-follow-the-player). |
@@ -379,7 +380,7 @@ the button grows to hold it. A sidebar of picture buttons is a
 
 For a picture *beside* the buttons, such as a logo at the left of a top bar, drop
 an **Image** into the bar's row. For one *behind* a whole bar, give the bar a
-[Picture](#a-boxs-own-look).
+[Picture](#a-pieces-own-texture).
 
 ### Your own fonts
 
@@ -675,7 +676,8 @@ the rest:
 - **Picture**: an image behind the box's content, cropped to fill it, with
   **Darken for words** so a title reads over it. Choose one of your images, one
   of the **Starter banners** (free), or **Draw it with AI**: describe a scene
-  and the image model paints it at exactly the box's size (10 AI Credits).
+  and the image model paints it at exactly the box's size, for the price on the
+  button.
 - **Made of**: planks, parchment, stone, bricks, velvet, glass, frost, magma,
   leaves, metal, stars or grid.
 - **Corners**, **Border** (thin or thick), **Bevel**, **Drop shadow**, **Glow**,
@@ -1043,7 +1045,7 @@ gone too.
 A PlaceholderAPI placeholder whose name has a dash or a colon in it, such as
 `redprotect_region_flag_value_allow-home`, is kept with its percent signs:
 `{%redprotect_region_flag_value_allow-home%}`. Compare it with exactly what the
-placeholder gives, `&` colour codes included: a value of `&atrue` is not `true`.
+placeholder gives, `&` color codes included: a value of `&atrue` is not `true`.
 
 **Show something else instead…** puts a stand-in in its place for everyone else,
 such as a grayed **VIP only** button. The two share a **Show one of** box

@@ -33,21 +33,24 @@ Sets your pack already has are grayed out when you pick one in the
 
 ## Making a 2D set
 
-This section is 2D Armor; for 3D, see [3D Armor](#3d-armor). Open **Add
-asset**, choose **Armor**, keep **Shape** on **2D** and pick the set.
+This section is 2D Armor; for 3D, see [3D Armor](#3d-armor). Open a pack, press
+**Generate**, pick the **Armor** tab, keep **Shape** on **2D** and pick the set.
 
 **Generate**: describe it, for example "weathered bronze scale armor, green
 patina in the seams". One generation draws the whole set (helmet, chestplate,
 leggings and boots), so you never make the pieces one at a time. You can attach a **reference image**; the AI uses it to
 decide where colors and details go on the body (the faceplate, the emblem on
-the chest). A set takes a few minutes and costs about 45 AI Credits,
-but it's one charge however many sheets it has. No two runs are alike, so a
-set that comes back wrong is worth another try.
+the chest). A set takes a few minutes, and it's one charge however many sheets
+it has. The price is beside the button (see
+[what it costs](/generating#what-it-costs)). No two runs are alike, so a set
+that comes back wrong is worth another try.
 
-**Blank**: start from **Vanilla art** (the real set, ready to recolor, often
-the fastest way in) or **Empty**.
+**Blank**: under **Or start blank**, start from **Vanilla art** (the real set,
+ready to recolor, often the fastest way in) or **Empty**. Free.
 
-**Upload**: bring an image. What you get depends on what it is:
+**Upload**: press **Upload** beside **Generate** on the pack's page, bring an
+image, choose **Armor sheet** for what it is and type the set (`diamond`). What
+you get depends on the image:
 
 | You upload | You get |
 | --- | --- |
@@ -88,7 +91,7 @@ Minecraft moved armor textures in 1.21.2. You don't have to think about it:
 
 ## The editor
 
-Click a set to open the editor. The flat sheet is on one side and a player
+Press **Open in editor** on a set's panel. The flat sheet is on one side and a player
 wearing it is on the other, and you can paint either. The plain Steve underneath is only there for preview; he never
 ships with your pack.
 
@@ -140,9 +143,10 @@ You get a new set built from cubes: a helmet, chestplate, leggings and boots,
 each shaped round the body and painted. It has its own name, and a pack can
 hold as many as you like. You can attach pictures to build one like them.
 
-A set takes 15 to 25 minutes and costs about 150 AI Credits, charged for what
-it actually cost, like a model. Its page lets you orbit it, walk it and raise its arms, which is where a
-chestplate that's too wide shows up.
+A set takes 12 to 26 minutes and is charged for what it actually cost, like a
+model (see [what it costs](/generating#what-it-costs)). Open its preview big to
+orbit it, walk it and raise its arms, which is where a chestplate that's too
+wide shows up.
 
 ### Wearing one in game
 
@@ -151,7 +155,7 @@ the player's version:
 
 | Version | How it's drawn | Needs |
 | --- | --- | --- |
-| **26.1 to 26.4.1** | By the game itself, through shaders in your pack. Moves exactly with the body | Nothing: the set's page lists a vanilla `/give` command per piece |
+| **26.1 to 26.4.1** | By the game itself, through shaders in your pack. Moves exactly with the body | Nothing: the set's panel lists a vanilla `/give` command per piece |
 | **1.21.4 to 1.21.11** | The helmet by the game; the rest fitted to the limbs by [RP Engine](/rp-engine/armour#3d-armor-from-studio) | RP Engine 0.1.61 or newer |
 
 On a server running RP Engine you don't have to choose: press **Test in
@@ -161,8 +165,8 @@ yourself in first person; `/rp armor self` shows them in third person (F5).
 
 ### Editing a 3D set
 
-Press **Edit armor** on the set's page, or the pencil on its card, to open it
-in the model editor. Move, resize
+Press **Open in editor** on the set's panel to open it in the model editor.
+Move, resize
 and rotate cubes in **Edit** mode, and paint them in **Paint** mode, the same
 way you would a model. A player stands inside the armor so you can see what
 each piece has to clear. They're only there for reference and aren't saved
@@ -181,8 +185,8 @@ way MythicArmors expects.
 
 ### Importing from Blockbench
 
-Drop a `.bbmodel` on the Armor tab's **Upload** door and it becomes a 3D set
-(a picture still makes a 2D set). Importing is free.
+Press **Upload** on the pack's page, add a `.bbmodel` and choose **3D armor**
+for what it is (a picture still makes a 2D set). Importing is free.
 
 Each cube is worn on the piece its group is named after:
 

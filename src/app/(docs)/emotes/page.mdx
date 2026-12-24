@@ -21,9 +21,11 @@ resource pack can't play them, and they aren't in a Bedrock `.mcpack`.
 Open a pack, press **Generate**, open **More** and pick **Emote**. There are
 two ways in:
 
-- **Generate**: describe the motion and the AI animates it. It costs 25
-  credits and takes one to five minutes. An emote that uses one of your models
-  (a chair, a sword) can cost more the first time, while that model is rigged.
+- **Generate**: describe the motion and the AI animates it. It takes one to five
+  minutes, and the price is beside the button (see
+  [what it costs](/generating#what-it-costs)). An emote that uses one of your
+  models (a chair, a sword) can cost more the first time, while that model is
+  rigged.
 - **Blank**: under **Or start blank**, **An empty emote** opens the editor
   with nothing on the timeline, to key by hand. Free.
 
@@ -33,7 +35,6 @@ When generating, describe the movement, not the character:
 
 | Setting | What it does |
 | --- | --- |
-| **Type** | **Emote** (one animation) or **Group** (see [Movement groups](#movement-groups)) |
 | **People** | 1 to 5. More than one makes an emote for several players, like a handshake or a hug |
 | **Playback** | **Play once** holds the last frame at the end. **Loop** repeats until the player moves or runs `/emote stop` |
 | **Models** | Up to 4 of this pack's models for the emote to use: a chair to sit on, a sword to swing. Mention them in the description |
@@ -41,6 +42,9 @@ When generating, describe the movement, not the character:
 Add models here rather than afterwards if the emote should use them: the AI
 only animates around what it can see, so a model added later just stands
 there.
+
+Once it's made, **Change with AI** on the emote's panel changes it from a
+sentence ("slower, and wave with both hands").
 
 A pack holds up to 64 emotes.
 
@@ -163,8 +167,8 @@ other players in it, since they're held in place around the lead.
     [Hosting](/distribution).
   </Step>
   <Step title="Play it">
-    `/emote <name>`, or `/emote` and Tab to list them. Each emote's panel in
-    Studio shows its command, with a button to copy it.
+    `/emote <name>`, or `/emote` and Tab to list them. The emote's settings in
+    the editor show its full command.
   </Step>
 </Steps>
 

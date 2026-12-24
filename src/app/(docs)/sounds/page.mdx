@@ -55,24 +55,43 @@ Takes matter most: making four and keeping the best is usually the difference
 between a sound that works and one that doesn't. Each take is charged, and
 above six they run in two batches, so it takes about twice as long.
 
-You can also **Upload** audio you already have.
+You can also **Upload** audio you already have (`.ogg`, `.mp3` or `.wav`), or
+press **An empty sound** under **Or start blank** to record or build one in the
+[sound editor](#the-sound-editor). Both are free.
 
 ## Choosing a take
 
-Every take is on the sound's page as a waveform you can play. **Use this take**
-picks the one the pack ships; the rest stay for comparison until you delete
-them. **Generate another take** adds a new one to the list without replacing
-any.
+Every take is on the sound's panel with a play button. **Use** picks the one the
+pack ships; the rest stay for comparison until you delete them. **Regenerate**
+(in the **···** menu) adds a new take to the list without replacing any.
 
 - **Make this take its own sound** copies a take you also want to keep into a
   new sound on the next free event name (`custom.laser` becomes
   `custom.laser_2`), since one event plays one file.
-- **Edit with AI** describes a change ("deeper", "less echo") and generates it
+- **Change with AI** describes a change ("deeper", "less echo") and generates it
   as a new take, so the take you had stays in the list. Audio can't be changed
   in place.
 
 The event name and category can be changed later, so a sound made as a new
 event can be renamed onto a vanilla one without generating it again.
+
+## The sound editor
+
+**Open in editor** on a sound's panel opens it as tracks on a timeline, like a
+small audio program. You can:
+
+- **Add tracks**: record from your microphone, drop in an audio file, or
+  duplicate one, then slide them in time and set each one's level.
+- **Change a track, or the part of it you select**: gain and normalize, fades,
+  pitch and speed, trim silence, reverse, echo, a low or high pass filter, and
+  crush for a lo-fi sound. **Make it seamless** turns a track into a loop with no
+  click at the join.
+- **Preview** it as the game plays it: drag the sound round the listener to hear
+  its volume and direction, with the matching `/playsound` command beside it.
+
+**Save** mixes the tracks down to a new take, so the take you started from is
+still in the list. A sound can be up to 30 seconds long. **Export** downloads it
+as Ogg, WAV or MP3.
 
 ## Hearing it in game
 
