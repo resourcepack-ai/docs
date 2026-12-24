@@ -103,7 +103,7 @@ anything except the road.
   on land or water: it keeps sliding the way it was going, left and right spin
   it even standing still, and ice and blue ice make it fast. See
   [Boat handling](#boat-handling).
-- The body follows the ground: it tilts on kerbs and slopes, dips when braking,
+- The body follows the ground: it tilts on curbs and slopes, dips when braking,
   squats under power and bounces on landing. Hills slow you going up. A wall
   hit at an angle scrapes you along it; one hit square stops you.
 
@@ -148,10 +148,10 @@ ice_kart:
 | Field | Default | Range | What it does |
 |---|---|---|---|
 | `medium` | `land` | `land`, `water`, `air` | Where it drives |
-| `handling` | `car` | `car`, `boat` | How it moves along: tyres, or a Minecraft boat's sliding and spinning |
+| `handling` | `car` | `car`, `boat` | How it moves along: tires, or a Minecraft boat's sliding and spinning |
 | `speed` | 12 | 1 to 60 | Top speed, blocks per second |
 | `acceleration` | 6 | 0.5 to 40 | How quickly it reaches top speed |
-| `turn-speed` | 120 | 15 to 720 | The most it turns, degrees per second. Low is a lorry, high is a go-kart |
+| `turn-speed` | 120 | 15 to 720 | The most it turns, degrees per second. Low is a truck, high is a go-kart |
 | `weight` | 10 | 1 to 100 | Heavier is slower to start and stop, and harder to shove |
 | `scale` | 1 | 0.125 to 8 | How big the model is drawn |
 | `jump` | `false` | | Space jumps instead of braking (land and water) |
@@ -168,7 +168,7 @@ ice_kart:
 A number outside its range is clamped, with a line in the console.
 
 `coast` matters for anything without an engine: `0.15` is a skateboard on
-smooth concrete, `0.6` a bicycle, `2` a shopping trolley with a bad wheel.
+smooth concrete, `0.6` a bicycle, `2` a shopping cart with a bad wheel.
 
 ## Seats
 
@@ -448,7 +448,7 @@ every player nearby, so keep `count` and `interval` modest.
 ## Limits and server settings
 
 - **Vehicles collide with each other**, using their hitboxes and `weight`, so
-  a lorry shunts a hatchback aside. `vehicles.collide: false` turns that off.
+  a truck shunts a hatchback aside. `vehicles.collide: false` turns that off.
 - **They pass through players and push mobs.** `vehicles.push-players: true`
   makes them push players too.
 - **The hitbox isn't solid to the game.** It decides what you click, what stops

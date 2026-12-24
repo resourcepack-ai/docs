@@ -182,11 +182,12 @@ check that your pack has them.
 - An effect keeps its color for good, even after it is deleted, because items
   already named in it carry that color. Delete its line in
   `plugins/RPEngine/text-effect-ids.properties` to free it.
-- **One text shader per screen.** A player's game draws only one pack's text
-  shader. If a player has a Studio pack with its own shader objects or text
-  effects on top of the server's pack, the server's effects show as plain text
-  for them, and the other way round. Put all of a server's effects in one place.
-  Another plugin's text shader (BetterHud's, say) is
-  [merged](/rp-engine/config#other-plugins-shaders) as usual.
+- **Effects in the server's own pack all draw together**: a content folder's, a
+  Studio pack's in `content/` or [published to the server](/distribution), and
+  their HUDs and Transitions. Another plugin's text shader (BetterHud's, say) is
+  [merged](/rp-engine/config#other-plugins-shaders) too.
+- **A pack you test with `/rp sync` sits on top of the server's.** If it has
+  Text Effects, HUDs or Transitions of its own, the server's effects show as
+  plain text for you until you leave the sync.
 - 1.20.2 and newer get every version's shader. On an older server, only
   clients of the server's own version see effects.

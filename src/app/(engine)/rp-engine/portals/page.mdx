@@ -134,9 +134,12 @@ Limits worth knowing:
 
 - **Blocks only.** Players, mobs and dropped items on the far side are not
   shown.
-- **One text shader at a time.** The window is drawn by the game's text
-  shader, which only one resource pack can replace. If another plugin's pack
-  replaces it too, one of them stops working.
+- **HUDs and pages beside it.** The window is drawn by the game's text shader,
+  and a player's game keeps one copy of that. From Portals 0.1.4, RP Engine puts
+  the window, Studio's HUDs and Text Effects, [Dialog Engine](/dialog-engine) and
+  [MC GUI](/mcgui) into one shader, so they all draw. On an older Portals only
+  one of them does. For any other plugin, see
+  [Other plugins' shaders](/rp-engine/config#other-plugins-shaders).
 - **It costs frame rate up close.** A shut portal, or one seen from behind,
   draws nothing.
 
@@ -147,10 +150,20 @@ and listen for every open, toggle, removal and crossing.
 
 ```java
 PortalsApi api = PortalsApi.get();
-api.open(
+PortalPair pair = api.open(
         PortalPlace.standing(spawnGround, 180f),
         PortalPlace.standing(arenaGround, 0f),
-        PortalOptions.builder().size(9).lifetimeSeconds(60).build());
+        PortalOptions.builder().size(9).lifetimeSeconds(60).build())
+        .orElse(null);                      // null if it could not open
+
+if (pair != null) {
+    pair.shut();                            // and open(), toggle(), remove()
+    pair.travel(false);                     // look through it, but not walk through
+}
+
+api.pairNear(player.getLocation(), 8);      // the pair within 8 blocks, if any
+api.pairsOwnedBy(player.getUniqueId());     // the ones this player placed
+api.setDestination(player, arenaGround, 0f); // where their next /portals place leads
 ```
 
 Add `depend: [RPEPortals]` (or `softdepend`) to your `plugin.yml` and compile

@@ -153,8 +153,9 @@ stops everything after it. The rest of the event still comes across.
 with a spawner's or fire's entity, which RP Engine blocks do not, so it comes
 across as a full block. A [placed model](/rp-engine/models) draws any shape.
 
-**Loot by chance**, and mob and fishing loot. A block gives back one thing, so
-a table that might drop its item leaves the block dropping itself, and says so.
+**Loot by chance**, and mob and fishing loot. A table that only might drop its
+item leaves the block dropping itself, and the load says so. Write the chances
+as the block's own [`drops`](/rp-engine/blocks#drops-by-stage) instead.
 
 **Some of a sound.** A sound that picks one of several files at random keeps the
 first, because an RP Engine sound plays one file, and `weight`,
