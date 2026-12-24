@@ -245,6 +245,7 @@ grant the nodes under them.
 | `gokarts.track.undo` | `/kart track undo` | Operators |
 | `gokarts.track.delete` | `/kart track delete` | Operators |
 | `gokarts.bypass.commands` | Any command during a race | Operators |
+| `gokarts.update` | Being told in chat when a newer version is out | Operators |
 
 ## Configuration
 
@@ -259,16 +260,22 @@ and leaves yours alone. The main settings:
 | `race.finish-timeout` | `30` | Seconds the others have once the winner is home |
 | `race.max-seconds` | `600` | The longest a race can run |
 | `race.stuck-seconds` | `12` | Seconds without a checkpoint before you are put back |
+| `race.results-seconds` | `12` | How long the results stay up before everybody is back in the lobby |
+| `race.lobby-radius` | `4.8` | Blocks you may walk from the lobby point while waiting. Raise it for a bigger lobby of your own |
 | `karts.cruise-speed` | `13` | Top speed without a boost. Raise it to make karts faster |
 | `karts.offroad-speed` | `6` | Speed on the `offroad-blocks` (grass, dirt, sand...) |
 | `karts.boost-pad-block` / `jump-pad-block` | magenta / lime glazed terracotta | Which blocks are pads |
+| `karts.jump` | | How high and how far a jump pad throws a kart |
 | `karts.ice-blocks` | ice, packed ice, blue ice | Blocks the kart slides on |
+| `karts.tricks-outside-races` | `true` | Drift boosts and pads work on karts driven outside a race too |
 | `boost.*`, `drift.*` | | How strong and long each boost and drift level is |
 | `items.enabled` | `true` | Item boxes on or off |
 | `items.odds` | | How likely each item is, one row per place band from the front to the back |
+| `items.*` | | How long each item lasts and how hard it hits. Each is explained in the file |
 | `bots.names` | | Names given to bots |
 | `allowed-commands` | `msg, tell, w, r, reply, me, list` | Commands racers may use besides `/kart` |
 | `ui.hud`, `ui.results` | `gokarts:hud`, `gokarts:results` | Point at your own RP Engine HUD or Dialog to replace them. It has to show the same values |
+| `update-check` | `true` | Looks for a newer version on SpigotMC |
 
 A kart's top speed with a boost is the vehicle's `speed:` in
 `plugins/RPEngine/content/gokarts/vehicles/karts.yml`.

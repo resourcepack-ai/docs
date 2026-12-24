@@ -34,8 +34,8 @@ They reach your server with the Studio pack they are in, any of three ways:
   and run `/rp reload`.
 - **Release** it with [Hosting](/distribution), on a server bound to the pack.
 
-Each one is named `studio:<id>`, where the id is the one Studio shows under
-**Use it** on the Transition's page.
+Each one is named `studio:<id>`, where the **ID** is the one under **Details** on
+the Transition's panel in Studio. `/rp transitions` lists them too.
 
 A Transition plays only for a player whose resource pack holds it: it is drawn by
 that pack. Somebody without it sees nothing, and the command says so.
@@ -78,8 +78,29 @@ engine.transitions().cover(player, arena, () -> startLoading(player))
 ## Without RP Engine
 
 A Transition is a vanilla `/title` underneath, so it also plays from a command
-block, a datapack or any other plugin, with the pack applied. The Transition's
-page in Studio shows those commands, ready to copy.
+block, a datapack or any other plugin, with the pack applied. Export the pack
+from Studio and open `studio-content.json` at the top of the `.zip`: each entry
+under `transitions` has the character to show (`glyph`), its length in ticks
+(`inTicks`, `holdTicks`, `outTicks`) and three colors.
+
+To play the whole thing, give the title those times, then show the glyph in the
+`auto` color:
+
+```
+/title @a times 12 20 12
+/title @a title {"text":"<glyph>","color":"<auto>","shadow_color":0}
+```
+
+To do something while the screen is covered, use the `in` color to cover it and
+the `out` color to clear it:
+
+```
+/title @a times 12 200 0
+/title @a title {"text":"<glyph>","color":"<in>","shadow_color":0}
+
+/title @a times 0 0 12
+/title @a title {"text":"<glyph>","color":"<out>","shadow_color":0}
+```
 
 ## How it shows
 

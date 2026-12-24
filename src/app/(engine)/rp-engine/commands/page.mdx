@@ -79,13 +79,13 @@ somebody else needs `rpengine.egg.others`, and `rpengine.spawner` grants every
 | `/rp scoreboard show <id> [player]` | Show one, wherever the player is | `rpengine.scoreboard.show` |
 | `/rp scoreboard auto [player]` | Back to the usual one | `rpengine.scoreboard.auto` |
 | `/rp scoreboard hide [player]` | Hide it | `rpengine.scoreboard.hide` |
-| `/rp scoreboard toggle` | Hide your own, or bring it back | `rpengine.scoreboard.toggle` |
+| `/rp scoreboard toggle` | Hide your own, or bring it back | `rpengine.scoreboard.toggle` (everyone) |
 | `/rp bossbar` | Every [boss bar](/rp-engine/bossbars), and the ones you are shown | `rpengine.bossbar` |
 | `/rp bossbar show <id> [player] [seconds]` | Show one, wherever the player is, for a time or until it is hidden | `rpengine.bossbar.show` |
 | `/rp bossbar announce <id> <seconds>` | Show one to everybody for a time. `stop` in place of the seconds ends it | `rpengine.bossbar.announce` |
 | `/rp bossbar hide <id> [player]` | Hide one. `all` in place of the id hides every one | `rpengine.bossbar.hide` |
 | `/rp bossbar auto [player]` | Back to the usual ones | `rpengine.bossbar.auto` |
-| `/rp bossbar toggle` | Hide your own, or bring them back | `rpengine.bossbar.toggle` |
+| `/rp bossbar toggle` | Hide your own, or bring them back | `rpengine.bossbar.toggle` (everyone) |
 | `/rp icons` | Every icon, with the character it became | `rpengine.icons` |
 | `/rp say <text>` | Send yourself text, with `:pack:icon:` drawn as icons and `<fx:name>` as [Text Effects](/rp-engine/text-effects) | `rpengine.say` |
 | `/rp effects` | Every Text Effect, each drawn in itself, with its color | `rpengine.effects` |
@@ -112,7 +112,7 @@ Dialogs need Minecraft 1.21.6 or newer.
 |---|---|---|
 | `/rp dialogs` | Every [dialog](/dialogs), and whether you hold its pack | `rpengine.dialogs` |
 | `/rp dialog <id> [name=value...] [player]` | Open one, filling its `{placeholders}` with the values given | `rpengine.dialog` |
-| `/rp var <name> <value>` | Change one of your own dialog settings | `rpengine.var` (everyone) |
+| `/rp var <name> <value> [player]` | Change a dialog setting | `rpengine.var` (everyone) |
 | `/rp page <id>` | Turn the dialog you are looking at to another page | `rpengine.page` (everyone) |
 | `/rp page close` | Close the dialog you are looking at | `rpengine.page` (everyone) |
 | `/rp slot <slot>` | Move an item in a dialog's item slots | `rpengine.slot` (everyone) |
@@ -198,7 +198,7 @@ See [Armor](/rp-engine/armour#3d-armor-from-studio).
 
 | Command | What it does | Permission |
 |---|---|---|
-| `/rp cosmetic` | The cosmetics you may wear | `rpengine.cosmetic` |
+| `/rp cosmetic` | The cosmetics you may wear | `rpengine.cosmetic` (everyone) |
 | `/rp cosmetic wear <cosmetic> [player]` | Put one on, in its slot | `rpengine.cosmetic`, plus that cosmetic's own |
 | `/rp cosmetic remove <slot\|all> [player]` | Take one off, or all of them | `rpengine.cosmetic` |
 | `/rp cosmetic self` | See your own in F5. Run it again to hide them | `rpengine.cosmetic` |
@@ -240,7 +240,8 @@ No account needed. See [Editing in a browser](/rp-engine/editing).
 
 Each subcommand has its own node, `rpengine.<subcommand>`, and
 `rpengine.admin` grants all of them. Everything defaults to op except
-`rpengine.emote`, `rpengine.emotes`, `rpengine.chat.icons` and the six dialog
+`rpengine.emote`, `rpengine.emotes`, `rpengine.chat.icons`,
+`rpengine.cosmetic`, the scoreboard and boss bar toggles, and the six dialog
 click nodes (`var`, `page`, `slot`, `click`, `run`, `quick`), which every
 player has.
 [Permissions](/rp-engine/permissions) has the full list.

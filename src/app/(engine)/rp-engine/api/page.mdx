@@ -12,7 +12,7 @@ vehicle, spawn a custom mob, show a HUD, open a dialog with your own values on
 it, and cancel any of those when your rules say no.
 
 Every snippet is shown in Java and Kotlin; pick one and the rest of the docs
-follows your choice. This page matches **RP Engine 0.2.82**.
+follows your choice. This page matches **RP Engine 0.3.19**.
 
 ## Setting up
 
@@ -67,9 +67,10 @@ engine.models();        // models, and the ones standing in your worlds
 engine.blocks();        // custom blocks: which one stands here, placing one
 engine.liquids();       // custom liquids, and which one a player is in
 engine.emotes();        // emotes and movement sets
+engine.puppets();       // player figures with nobody behind them
 engine.vehicles();      // vehicles, and the ones standing in your worlds
 engine.shaderObjects(); // 3D shader objects: place them and drive them
-engine.armor();         // 3D armour sets, and putting them on people
+engine.armor();         // 3D armor sets, and putting them on people
 engine.cosmetics();     // hats, backpacks, wings, worn over armor
 engine.sounds();        // custom sounds
 engine.music();         // background music: playlists, one per player
@@ -97,9 +98,10 @@ engine.models()         // models, and the ones standing in your worlds
 engine.blocks()         // custom blocks: which one stands here, placing one
 engine.liquids()        // custom liquids, and which one a player is in
 engine.emotes()         // emotes and movement sets
+engine.puppets()        // player figures with nobody behind them
 engine.vehicles()       // vehicles, and the ones standing in your worlds
 engine.shaderObjects()  // 3D shader objects: place them and drive them
-engine.armor()          // 3D armour sets, and putting them on people
+engine.armor()          // 3D armor sets, and putting them on people
 engine.cosmetics()      // hats, backpacks, wings, worn over armor
 engine.sounds()         // custom sounds
 engine.music()          // background music: playlists, one per player
@@ -554,6 +556,60 @@ With `emotes.rig-skins: player` there is nothing to wait for: every client
 fetches each skin itself. `engine.rigSkinsInPack()` is `false` then, so check
 it and skip the reload.
 
+## Puppets
+
+A puppet is a player-shaped figure with nobody behind it: a statue that waves, a
+quest-giver, an actor in a cutscene. It's the same rig an emote uses, and it
+plays the same emotes, but it goes only where your plugin puts it. Needs RP
+Engine 0.2.93 or newer, Minecraft 1.21.4 or newer and `emotes.rigs` on;
+`puppets().available()` says whether this server has them.
+
+<CodeTabs labels={["Java", "Kotlin"]}>
+
+```java
+Puppets puppets = engine.puppets();
+Puppet guide = puppets.spawn(location, PuppetOptions.builder()
+        .skin(puppets.skinOf(player.getUniqueId()))   // or a key from puppets.skin(...)
+        .name("§eGuide")
+        .build()).orElse(null);                       // empty if it could not stand up
+
+if (guide != null) {
+    guide.play("wave", 0, 1, null, 5);                // from the start, at full speed, eased in over 5 ticks
+    guide.look(30f, 0f);                              // the head, relative to the body
+    guide.move(location.clone().add(0, 0, 1), 2);     // glide there over 2 ticks
+    guide.remove();
+}
+```
+
+```kotlin
+val puppets = engine.puppets()
+val guide = puppets.spawn(location, PuppetOptions.builder()
+    .skin(puppets.skinOf(player.uniqueId))            // or a key from puppets.skin(...)
+    .name("§eGuide")
+    .build()).orElse(null)                            // empty if it could not stand up
+
+if (guide != null) {
+    guide.play("wave", 0.0, 1.0, null, 5)             // from the start, at full speed, eased in over 5 ticks
+    guide.look(30f, 0f)                               // the head, relative to the body
+    guide.move(location.clone().add(0.0, 0.0, 1.0), 2) // glide there over 2 ticks
+    guide.remove()
+}
+```
+
+</CodeTabs>
+
+- **Skins are baked into the rigs pack**, so a new one shows after a rebuild.
+  Keep a skin with `skin(name, pngBytes, slim)`, which answers its key, then call
+  `bake()` once for the batch: everybody's rigs pack is sent again. Until then
+  the puppet wears the default figure. `ready(key)` says which it will be.
+- `hold(offHand, item)` puts an item in a hand, `glow(true)` outlines it, and
+  `rest(ticks)` goes back to standing still.
+- `audience(players)` on the options shows it to those players only; `show` and
+  `hide` change that later.
+- **It isn't saved with the world.** It goes a couple of seconds after its chunk
+  unloads, and `isValid()` turns false. Spawn it again when somebody comes back.
+- Call all of it on the main thread (on Folia, the region it stands in).
+
 ## 3D armor
 
 <CodeTabs labels={["Java", "Kotlin"]}>
@@ -893,13 +949,13 @@ color threshold from a value. Your plugin just sets the value:
 <CodeTabs labels={["Java", "Kotlin"]}>
 
 ```java
-engine.overlays().set(player, "status", "poisoned");  // a named colour
+engine.overlays().set(player, "status", "poisoned");  // a named color
 engine.overlays().set(player, "rank", "vip");         // Show when {rank} == "vip"
 engine.overlays().set(player, "mana_len", "120");     // a bar 120 pixels long
 ```
 
 ```kotlin
-engine.overlays().set(player, "status", "poisoned")  // a named colour
+engine.overlays().set(player, "status", "poisoned")  // a named color
 engine.overlays().set(player, "rank", "vip")         // Show when {rank} == "vip"
 engine.overlays().set(player, "mana_len", "120")     // a bar 120 pixels long
 ```
@@ -1634,7 +1690,7 @@ player.sendMessage(effects.format(config.getString("welcome"))); // "Welcome to 
 // One effect by name: a content folder's before a Studio one.
 effects.find("fire").ifPresent(fire -> {
     meta.setDisplayName(effects.apply(fire.id(), "Flame Sword"));
-    // Adventure, on Paper: the colour is all it takes.
+    // Adventure, on Paper: the color is all it takes.
     player.sendMessage(Component.text("Hot!", TextColor.color(fire.rgb())));
 });
 ```
@@ -1648,7 +1704,7 @@ player.sendMessage(effects.format(config.getString("welcome"))) // "Welcome to <
 // One effect by name: a content folder's before a Studio one.
 effects.find("fire").ifPresent { fire ->
     meta.setDisplayName(effects.apply(fire.id(), "Flame Sword"))
-    // Adventure, on Paper: the colour is all it takes.
+    // Adventure, on Paper: the color is all it takes.
     player.sendMessage(Component.text("Hot!", TextColor.color(fire.rgb())))
 }
 ```
@@ -2040,6 +2096,8 @@ otherwise.
 | `ModelAnimationEvent` | A model is about to play an animation: `getPlacement()`, `getAnimation()`, `getCause()` and `getPlayer()` (who triggered it, if anyone) |
 | `ModelAnimationEndEvent` | One ended: finished, replaced or stopped. Not cancellable |
 | `ModelSeatEvent` | Somebody is about to sit on a chair, a seat bone or a vehicle seat. `placement()` or `vehicle()` says what it belongs to |
+| `PieceCookEvent` | A placed model or custom block that works as a [furnace](/rp-engine/furniture#a-furnace) has finished cooking one item. `piece()`, `location()`, `hitbox()` (null for a custom block), `input()`, and `result()` with `setResult`. Canceling leaves the input and starts its cooking again |
+| `PieceBrewEvent` | One that works as a brewing stand has finished a brew. `reagent()` and `results()`, the three bottle slots in order: change an entry to change what comes out. Canceling leaves the bottles and the reagent |
 | `ModelBindEvent` | A model is going on, or coming off, an entity that isn't ours (a boss, an NPC) |
 | `VehicleSpawnEvent` | A vehicle is about to be put down, by `/rp vehicle spawn` or a plugin's `spawn`. `id()`, `info()` and `location()`; there is no `Vehicle` yet. Canceling means no vehicle. A parked one loading with its chunk doesn't fire it |
 | `VehicleRemoveEvent` | A vehicle is being removed for good, by `/rp vehicle remove` or `Vehicle.remove()`. Fires first, with its riders still seated and its `data()` readable. Not cancellable |
@@ -2060,7 +2118,7 @@ otherwise.
 | `DialogOpenEvent` | A dialog is about to be put on a player's screen. `dialog()`, `values()`, and `followed()`: true when they reached it from the dialog they were in (a page, a move, a changed setting). Canceling leaves their screen as it is |
 | `DialogClickEvent` | A player clicked something in a dialog that runs a command. `dialog()`, `values()` and `command()` (no leading slash). Canceling stops the command running |
 | `DialogCloseEvent` | A dialog the engine showed has left the player's screen (0.3.8+). `dialog()`, `values()`, `settings()`, `reason()` (`EXIT` for its Close or Escape, `BUTTON` when a click closed it, `REPLACED` by `next()`, `PLUGIN`, `QUIT`). A close the client makes without a command (a link, Escape with no button) never reaches the server. Not cancellable |
-| `DialogSettingChangeEvent` | A player's own click on a switch, slider or dropdown is about to change a setting (0.3.8+). `dialog()`, `name()`, `oldValue()` (null if never set), `newValue()`. Cancelling keeps the old value and draws the dialog again |
+| `DialogSettingChangeEvent` | A player's own click on a switch, slider or dropdown is about to change a setting (0.3.8+). `dialog()`, `name()`, `oldValue()` (null if never set), `newValue()`. Canceling keeps the old value and draws the dialog again |
 | `DialogSlotMoveEvent` | A player is about to move a stack in a dialog's item slots. `dialog()`, `from()` and `to()` (slot keys like `inv/5`, `ender/3`, `api.bank/0`), `moving()` and `onto()` (the stack already there). A button click is `DialogClickEvent`, see [When a player clicks a button](#when-a-player-clicks-a-button) |
 
 **The engine decides whether something can physically happen, never whether it

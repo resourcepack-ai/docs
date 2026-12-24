@@ -135,6 +135,7 @@ prompt:
 |---|---|---|
 | `pack.description` | `RP Engine` | Shown in the client's resource pack list, with the bundle name added |
 | `pack.format` | not set | Leave it unset; the plugin picks the right number for your version. Set it only when the startup log says your Minecraft is newer than this RP Engine, then update the plugin and remove it. See [Minecraft versions](/rp-engine/versions#the-pack-format) |
+| `pack.fast-fonts` | `false` | Makes a pack with many icons, HUDs or screens load faster on players' games, by seconds with a thousand icons. Nothing of yours looks different. It's off because a second resource pack underneath this one that redraws ordinary letters would lose them. Minecraft 1.20.2 and newer; older games read the font as before |
 | `pack.packsquash.enabled` | `false` | Runs each pack through [PackSquash](https://packsquash.aylas.org/) before players are sent it, for a smaller download. See [Squashing the pack](#squashing-the-pack) |
 | `default-bundle` | `main` | The [bundle](/rp-engine/bundles) every joining player is sent. Empty sends nothing, for a server that sends packs itself |
 | `bundles` | `{}` | Extra bundles stacked on the default one for players in some worlds or with a permission. See [Extra packs by world or permission](/rp-engine/bundles#extra-packs-by-world-or-permission) |
@@ -335,7 +336,8 @@ either way. Set it to `true` to let every item in, or let in just one with
 
 `convert-old-items` turns the [ItemsAdder](/rp-engine/itemsadder#items-players-already-have),
 [Nexo and Oraxen](/rp-engine/nexo-oraxen#items-players-already-have) items players already own into
-the ones loaded in `content/`.
+the ones loaded in `content/`. It needs Minecraft 1.20.5 or newer, and it can't
+be undone, so back up your world and player data first.
 
 ## Seats
 
@@ -503,8 +505,9 @@ distribution:
   mode: content
 ```
 
-Nothing connects to Studio unless somebody runs `/rp sync`, `/rp edit` or
-`/rp distribute`. Leave the URLs alone.
+Nothing of yours goes to Studio unless somebody runs `/rp sync`, `/rp edit` or
+`/rp distribute`; the only other thing sent is the [usage count](#usage-count).
+Leave the URLs alone.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -550,8 +553,27 @@ The console says what happened, and so does chat for players with
   shader is merged, so for anything else, only one of the two draws.
 
 RP Engine can merge its text shader with one other plugin's. If two other
-plugins both replace it, it says so and merges neither. `merge: false` turns
-merging off and leaves only the warnings.
+plugins both replace it, it says so and merges neither. Our own plugins don't
+count: RP Engine, [Dialog Engine](/dialog-engine) and [MC GUI](/mcgui) put their
+shaders into one copy between them, whichever of them are installed.
+`merge: false` turns merging off and leaves only the warnings.
+
+## Velocity and proxies
+
+```yaml
+proxy:
+  enabled: false
+bedrock-export:
+  enabled: false
+  packs: "bedrock-export/packs"
+  mappings: "bedrock-export/custom_mappings"
+```
+
+| Key | Default | What it does |
+|---|---|---|
+| `proxy.enabled` | `false` | Hands each player's packs to [RPE Proxy](/rp-engine/proxy) on your Velocity proxy, so they are sent once per join to the network and not again on a server switch. Read at startup |
+| `bedrock-export.enabled` | `false` | Writes the Bedrock pack and its item mappings as files on every build, for a Geyser that runs on the proxy. See [Geyser on a proxy](/rp-engine/bedrock#geyser-on-a-proxy) |
+| `bedrock-export.packs`, `bedrock-export.mappings` | `bedrock-export/packs`, `bedrock-export/custom_mappings` | The folders they are written to, inside `plugins/RPEngine/` unless the path is absolute |
 
 ## Usage count
 

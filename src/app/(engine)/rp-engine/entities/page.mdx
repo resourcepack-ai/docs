@@ -14,7 +14,7 @@ whatever it is doing, and has the stats, sounds and name you give it.
 ```yaml
 # entities/mobs.yml
 rhino:
-  type: POLAR_BEAR        # required. Chosen for behaviour: the looks are replaced
+  type: POLAR_BEAR        # required. Chosen for behavior: the looks are replaced
   model: zoo:rhino        # assets/models/rhino.bbmodel, or an item id
   name: "&7Rhino"
   health: 40
@@ -343,9 +343,9 @@ mobs](/rp-engine/mythicmobs#porting-your-mythicmobs-mobs) has the whole mapping.
 knight:
   extends: brute                 # everything brute says, then this
   type: ZOMBIE
-  armor: 12                      # armour points, 0 to 30
+  armor: 12                      # armor points, 0 to 30
   armor-toughness: 4             # 0 to 20
-  equipment:                     # worn for real: armour counts, a weapon hits harder
+  equipment:                     # worn for real: armor counts, a weapon hits harder
     head: minecraft:iron_helmet
     hand: {item: zoo:axe, drop-chance: 0.1}
   damage-modifiers: {FIRE: 0, PROJECTILE: 0.5, MELEE: 1.5}

@@ -105,7 +105,7 @@ it is not a permission problem: look at its [actions](/rp-engine/actions).
 
 ## Pointing a command at somebody else
 
-Fifteen commands can name another player. Naming yourself, or nobody, needs only
+Seventeen commands can name another player. Naming yourself, or nobody, needs only
 the command's own node. Naming somebody else also needs
 `rpengine.<command>.others`:
 
@@ -114,6 +114,7 @@ the command's own node. Naming somebody else also needs
 | `rpengine.sound.others` | Playing a custom sound to somebody else |
 | `rpengine.music.others` | Starting, stopping or skipping the music for somebody else |
 | `rpengine.scoreboard.others` | Showing, hiding or resetting the scoreboard of somebody else |
+| `rpengine.bossbar.others` | Showing, hiding or resetting the boss bars of somebody else |
 | `rpengine.screen.others` | Opening a custom screen on somebody else |
 | `rpengine.hud.others` | Drawing or clearing a HUD overlay on somebody else |
 | `rpengine.shader.others` | Showing or clearing a shader object on somebody else |
@@ -123,6 +124,7 @@ the command's own node. Naming somebody else also needs
 | `rpengine.cosmetic.others` | Putting a cosmetic on somebody else, or taking theirs off |
 | `rpengine.bind.others` | Putting a model on another player. A mob needs only `rpengine.bind` |
 | `rpengine.unbind.others` | Taking a bound model off another player |
+| `rpengine.tooltip.others` | Changing a Tooltip's values on the item somebody else holds |
 | `rpengine.egg.others` | Giving a custom mob's spawn egg to somebody else |
 | `rpengine.cast.others` | Playing a VFX where somebody else stands |
 | `rpengine.transition.others` | Playing a transition on somebody else's screen, or everybody's (`@a`) |

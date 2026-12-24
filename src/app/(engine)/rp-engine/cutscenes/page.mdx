@@ -79,12 +79,12 @@ is one step, so **Ctrl+Z** takes it back.
 
 The AI runs on your ResourcePack AI account, not on the server: sign in to
 Studio in the same browser (the editor offers the button) and it uses your AI
-Credits. A request costs what it uses, about 35 credits for most and never more
-than 100, and failed ones are given back. The same account can draw an NPC a
+Credits. A request costs what it uses: the panel shows about how much before
+you ask, and failed ones are given back. The same account can draw an NPC a
 new skin from a description (**Make a skin with AI**, under the NPC's skin),
 which is also kept in your Skins, and translate every subtitle and title into
-other languages at once (**Languages**, in the scene's settings): usually a few
-credits for a whole scene.
+other languages at once (**Languages**, in the scene's settings), usually for a
+few AI Credits a scene.
 
 ## Cameras
 
@@ -105,9 +105,9 @@ Each key also has an ease, from **Linear** to **Smoother (cinematic)**.
 | **NPC** | A player figure with any skin: a username, an uploaded skin or one the AI draws. It walks and runs on its own as it moves along its path (with **Match its stride** its legs keep pace with how fast it goes), can turn to face the way it walks, plays any emote, holds items, rides vehicles, turns its head toward an actor or a camera, and you can pose it bone by bone. Standing still it can sit, sneak, lie down or loop an emote of your choice |
 | **Viewer** | The same, wearing the skin of whoever is watching. This is how a player sees themselves in the scene. It can hold what the viewer is holding, and can be played by a stand-in skin when fewer people watch than the scene has Viewers |
 | **Custom mob, model, vehicle, item** | Your RP Engine content, moved along its path, playing its own animations, with a resting loop when no clip plays |
-| **Vanilla mob** | A real mob with its AI off. It walks because it moves, and can swing and flinch. It can be a baby, take any look the game has (a cat's coat, a villager's job, a sheep's colour, a slime's size), wear armour and hold items, sit or sleep, burn, be invisible, and make its own sounds |
+| **Vanilla mob** | A real mob with its AI off. It walks because it moves, and can swing and flinch. It can be a baby, take any look the game has (a cat's coat, a villager's job, a sheep's color, a slime's size), wear armor and hold items, sit or sleep, burn, be invisible, and make its own sounds |
 | **Camera** | A path with its own easing, a target to look at or follow, a zoom and a shake. Cut between cameras on the camera row |
-| **Screen** | Transitions, subtitles (letter by letter, with a voice sound), titles, fades in any colour, flashes, a letterbox, HUDs, and dialogs that can pause the scene |
+| **Screen** | Transitions, subtitles (letter by letter, with a voice sound), titles, fades in any color, flashes, a letterbox, HUDs, and dialogs that can pause the scene |
 | **World** | Sounds, music, VFX, particles, block changes the viewers see, doors, trapdoors and gates opening and closing, the time of day and weather they see, console commands, and events for other plugins |
 | **Set pieces** | An **explosion**, which can break the blocks around it so they fly apart (the viewers see them back afterwards), and **potion effects** on the viewers, such as darkness or nausea. Their own effects come back when the scene ends |
 
@@ -263,7 +263,22 @@ too long.
 | `cutscenes.stop`, `cutscenes.stop.others` | op | Stopping your own scene, or somebody else's |
 | `cutscenes.jump.any` | op | Jumping to any marker, not only one a dialog offered |
 | `cutscenes.reload` | op | Re-reading `config.yml`, `messages.yml` and every scene |
-| `cutscenes.update` | op | Being told in chat when a newer version is out (`update-check: false` in `config.yml` turns the check off) |
+| `cutscenes.update` | op | Being told in chat when a newer version is out |
+
+## Configuration
+
+`plugins/RPECutscenes/config.yml`. `/cutscene reload` reads it again.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `area.max-size` | 128 × 96 × 128 | The biggest area a scene may play in, in blocks. Never more than 256 × 128 × 256 |
+| `wand.item` | `blaze_rod` | The item `/cutscene wand` hands out |
+| `edit.enabled` | `true` | Off, nobody can open the editor with `/cutscene edit` |
+| `subtitle-style` | `actionbar` | Where subtitles show: `actionbar` (above the hotbar) or `title` (the small line under the middle of the screen) |
+| `typewriter.letters-per-tick` | `1.0` | How fast a typewriter subtitle reveals itself. There are 20 ticks a second |
+| `typewriter.voice-every` | `2` | A typewriter subtitle with a voice plays it on every Nth letter |
+| `dialog-pause-timeout` | `120` | Seconds a scene paused on a dialog waits for an answer before it carries on |
+| `update-check` | `true` | Looks for a newer version on SpigotMC |
 
 ## What it cannot do
 
@@ -272,7 +287,7 @@ too long.
 - **There is no camera roll.** A spectator's view only turns and tilts.
 - **A vanilla mob cannot be posed bone by bone.** Use a custom mob or a model
   for that.
-- **An NPC cannot wear armour or be made invisible** yet: it shows what it
+- **An NPC cannot wear armor or be made invisible** yet: it shows what it
   holds. A vanilla mob can do both.
 - **The editor's lighting is approximate.** It shades blocks by the way they
   face; Play on server shows the real thing.
@@ -282,6 +297,30 @@ too long.
 - A new NPC skin is added to RP Engine's rigs pack, which sends every player
   the pack again. It waits until no scene is playing.
 
-For plugin developers, the addon has an API: play a scene (here or, for a
-portable one, at any place), seek, jump to a marker, and events for start, end,
-markers and custom events.
+## For developers
+
+Another plugin can play a scene and follow it. Compile against
+`RPE-cutscenes.jar` and add `depend: [RPECutscenes]` to your `plugin.yml`.
+
+```java
+Cutscenes cutscenes = Cutscenes.get().orElseThrow();
+CutsceneRun run = cutscenes.play("intro", List.of(player)).orElse(null); // null if it could not start
+if (run != null) {
+    run.jump("the_reveal");   // to a marker; seek(tick) goes to a moment
+    run.stop();
+}
+
+cutscenes.play("ambush", List.of(player), player.getLocation()); // a portable scene, somewhere else
+cutscenes.runOf(player);      // the scene this player is watching, if any
+cutscenes.ids();              // every scene
+```
+
+| Event | When |
+|---|---|
+| `CutsceneStartEvent` | A scene is about to play. Cancel it and nothing changes for the viewers. `preview()` is true for **Play on server** in the editor |
+| `CutsceneMarkerEvent` | The scene reached a marker: `marker()` |
+| `CutsceneEvent` | The scene reached an event its author put on the timeline for other plugins: `name()` |
+| `CutsceneEndEvent` | It ended and the viewers are back. `cause()` is `FINISHED`, `SKIPPED`, `STOPPED` or `QUIT` |
+
+Call all of it on the main thread. The events are in
+`ai.resourcepack.addons.cutscenes.api`, with the rest.
