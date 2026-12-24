@@ -57,6 +57,7 @@ What it makes:
 ```
 plugins/MCGUI/
   config.yml
+  messages.yml  ← everything the plugin says
   pages/        ← your pages: menu, rules, shop and market to start from
   sounds/       ← .ogg files to put in the pack
   cursors/      ← .png pointers to put in the pack
@@ -128,15 +129,15 @@ a template, or write the HTML. Along the top:
 | **Map** | Every page in the project as a card, with where each button goes |
 | **Design** | One page, to build by dragging. See [Designing a page](#designing-a-page). **Try it** lets you click through it as a player would |
 | **Code** | The HTML and CSS beside a live preview. The line under the code says what won't work in MC GUI |
-| The AI bar | Describe a new page, or a change to the open one. **Minecraft** or **Modern** is the look it designs in, and you can attach a sketch or screenshot for it to copy (or paste one with Ctrl+V). Each request costs 10 AI Credits from your ResourcePack AI account |
+| The AI bar | Describe a new page, or a change to the open one. **Minecraft** or **Modern** is the look it designs in, and you can attach a sketch or screenshot for it to copy (or paste one with Ctrl+V). Requests spend AI Credits from your ResourcePack AI account, and the button shows how many |
 | **Export** | Download everything as a .zip for `plugins/MCGUI/pages/`, or just the open page |
 | **Send to server** | Gives you a code for `/mcgui import` |
 
 In the pages list, **+** makes a new page: name it, say what's on it and press
 **Make it with AI**, or start from Blank, Cards, List, Text, Two columns or
 Confirm. Each page's menu can copy the `/mcgui open` command that opens it.
-The same editor is in Studio as a **Custom GUI**, kept in a pack on its GUIs
-tab.
+The same editor is in Studio as a **Custom GUI**, kept in a pack on its
+Menus tab.
 
 ### Designing a page
 

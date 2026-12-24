@@ -124,7 +124,12 @@ were last online.
 - **`storage`**: SQLite out of the box, or MySQL/MariaDB to share one record
   across a network. Changing it needs a restart.
 - **`reasons`**: the presets, each with how long a mute and a temp-ban for it
-  last.
+  last. `require-reason: true` refuses a punishment without a reason, and
+  `default-reason` is what one without a reason says.
+- **`commands`**: every command's name and aliases, and whether it exists.
+- **`lengths`**: what the panel's length list offers. `default-length` is how
+  long a mute or temp-ban lasts when neither the staff member nor the reason
+  says.
 - **`limits`**: caps per staff rank, by permission. A helper might mute for a
   day and temp-ban for three; longer lengths are cut down, and the staff member
   is told.
@@ -133,7 +138,10 @@ were last online.
   A step only runs if the warner could have run that command themselves.
 - **`mute`**: which commands a muted player cannot use, and whether signs and
   books are blocked too.
+- **`protection`**: the permission that makes a player exempt, and whether staff
+  can punish themselves (for testing).
 - **`broadcast`**: who hears about each punishment: everyone, staff or nobody.
+- **`date-format`**: how dates are written in the history and on the panel.
 - **`update-check`**: whether to ask SpigotMC for newer versions.
 
 `plugins/Punishments/messages.yml` has every word, in

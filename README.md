@@ -36,8 +36,9 @@ Cloudflare config.
 
 A page is `src/app/(docs)/<path>/page.mdx`, routed by folder like any other
 Next.js page. It needs a `metadata` export and an `h1`, and it needs an entry
-in `src/lib/nav.ts` — that file is the single source of truth for the sidebar,
-the ⌘K search index and the prev/next pager, so a page missing from it is
+in `src/lib/nav.ts` (`engine-nav.ts` for a page in `(engine)`, `plugins-nav.ts`
+for one in `(plugins)`, `api-nav.ts` for an API guide). Those files are the
+single source of truth for the sidebar, the ⌘K search index and the prev/next pager, so a page missing from them is
 reachable by URL and invisible everywhere else.
 
 The components available inside a page without importing anything — `Callout`,

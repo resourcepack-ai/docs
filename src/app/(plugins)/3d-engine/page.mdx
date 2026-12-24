@@ -39,6 +39,7 @@ pack from them and sends it to players as they join. Players install nothing.
     ```
     plugins/3DEngine/
       config.yml
+      messages.yml
       models/     ← your 3D files
       effects/    ← shader effects, optional
       cache/      ← baked models, kept between restarts
@@ -421,7 +422,7 @@ console, a player's name at the end runs a command as that player:
 | `/3d list` | Every model, its height and states, and any that failed to bake | `3dengine.list` |
 | `/3d near [blocks]` | The placed models around you and where they are | `3dengine.near` |
 | `/3d place <model> [scale]` | Places a model on the block you look at | `3dengine.place.command` |
-| `/3d give <model> [player]` | A model item that places the model where it is used | `3dengine.give` (`.give.others` for another player) |
+| `/3d give <model> [player]` | A model item that places the model where it is used | `3dengine.give`, plus `3dengine.give.others` for another player |
 | `/3d remove` | Removes the model you look at | `3dengine.remove` |
 | `/3d scale <n>` | Resizes it. `1` is normal size | `3dengine.scale` |
 | `/3d rotate <degrees>` | Turns it | `3dengine.rotate` |
