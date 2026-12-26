@@ -99,14 +99,33 @@ The GUI editor shows the vanilla window frame and a guide box on every slot
 a panel up with the grid.
 
 Add pieces from its add menu: **Blank**, **Button**, **Text**, **Formatted
-text**, **Icon**, **QR code**, **Scroll bar**, **Tabs**, **Upload image**, **AI
-image**, **Title plate**, **AI title plate**, **Background** and **Player
+text**, **Icon**, **QR code**, **Scroll bar**, **Tabs**, **Upload image**, **HD
+image**, **AI image**, **Title plate**, **AI title plate**, **Background** and **Player
 head**. A player head shows the viewer's own face and needs RP Engine on the
 server. Everything is a layer you can move and edit.
 
 `Ctrl+C` copies the selected piece and `Ctrl+V` pastes it, into this GUI or
 another one in any tab. Pasting pixels copied from a texture, or an image
 copied outside Studio, adds it as an image.
+
+### HD images
+
+**Upload image** turns your picture into pixel art, one pixel for each pixel of
+the screen. **HD image** keeps its detail: up to four times as fine on most
+screens, twice on the short ones (a hopper, a chest of one or two rows). Use it
+for detailed items, logos and artwork.
+
+It's a layer like any other: drag a box for it, then move it, resize it, round
+its corners, give it a border or remove its background. Paint on it with the
+pencil and those spots become ordinary pixels.
+
+- Overlays only. The Player Inventory and Escape Menu have no HD images.
+- It's as sharp as the player's **GUI Scale** allows. At a scale of 4 all of it
+  shows; at 2, half as much.
+- Adding the first HD image gives the GUI a new, longer
+  [title](#opening-it-from-your-own-plugin). If your own plugin opens the GUI, copy
+  the title again. The old one still works and shows the image as pixel art.
+- ItemsAdder, Nexo, Oraxen and CraftEngine exports show it as pixel art.
 
 ### Your own fonts
 
@@ -156,7 +175,8 @@ items. To run the command yourself, first send the pack to your game with
 ### Opening it from your own plugin
 
 Without RP Engine, your plugin opens the inventory with the GUI's **title**, in
-white. The title is two characters that look blank but draw your art. Copy it
+white. The title is a few characters that look blank but draw your art (two, or
+more with an [HD image](#hd-images)). Copy it
 from **Title for your own plugin** on the GUI's panel in Studio. For every GUI at
 once, [export](/exporting) the pack and open `studio-content.json` at the top of the
 `.zip`: each GUI is listed under `screens` with its `id`, its `title` and the
