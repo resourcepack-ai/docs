@@ -31,6 +31,7 @@ You give it only the ID. The plugin works out which editor to use:
 | An item with a `model:` | The model editor: geometry, paint, display, animation |
 | An item with no `model:` | The pixel editor, on its sprite |
 | A vehicle | The vehicle editor: seats, handling, effects |
+| A dialog | The dialog editor: layout, words, buttons, pages (RP Engine 0.3.22 or newer) |
 
 Other kinds of content (sounds, screens, recipes) have no editor yet, and the
 command tells you so. The ID tab-completes, and only things that can be opened
@@ -49,8 +50,8 @@ something and change your mind, close the tab and nothing has happened.
 
 ## What crosses, and what does not
 
-Only the thing you named: one model and its textures, one texture, or one
-vehicle's settings. Not the rest of your pack, and not your config.
+Only the thing you named: one model and its textures, one texture, one
+vehicle's settings, or one dialog. Not the rest of your pack, and not your config.
 
 The link is the key. Anybody who has it can edit that one thing until it
 expires, so do not paste it anywhere public. `/rp edit close` ends it early.
@@ -90,6 +91,32 @@ Comments inside the edited vehicle are lost.
 
 The vehicle's model is shown so the seats have bodywork to sit in, but it is
 read-only there. Open the item it wears to change its shape.
+
+## Dialogs
+
+A dialog you wrote by hand in YAML opens laid out from what it says: its
+title, its lines and its buttons, with the commands they run. From there you
+can move things, add pictures and boxes, or add pages.
+
+The first time you press Send to server:
+
+- The drawn dialog is saved in a folder of its own,
+  `dialogs/<name>.studio/`, and its art goes into your pack from there.
+- The entry in your YAML file keeps its ID and now points at that folder. What
+  you had written is kept just above it, as comments. To go back, delete the
+  new entry and uncomment the old one.
+
+Open it again with the same command and it is as you left it. Changes to files
+inside the `.studio` folder are replaced by the next send, so make them in the
+editor.
+
+If the edit makes the console run a command it did not run before, the plugin
+tells you in chat and in the log.
+
+A dialog [exported from Studio](/dialogs) for RP Engine opens too, if it was
+exported after this was added. An older export says it can't be opened: export
+it again. A new dialog needs an entry in a `dialogs/*.yml` file first, and a
+`title:` is enough.
 
 ## Textures
 
