@@ -242,7 +242,7 @@ A body entry is a string (one line of text) or a map:
 | Key | What it does |
 |---|---|
 | `text:` | MiniMessage. A list is several lines. `width:` 1 to 1024, default 200 |
-| `item:` | An item id, drawn with `description:` beside it. Also takes `name:`, `lore:`, `amount:`, `model:` (an item model id), `custom-model-data:`, `glow:`, `tooltip:` (`false` turns off its hover tooltip), `decorations:` (`false` hides its count and durability bar), and `width:`/`height:` 1 to 256. `api.<name>` is an item a plugin hands over: see [An item from your plugin](#an-item-from-your-plugin) |
+| `item:` | An item id, drawn with `description:` beside it. Also takes `name:`, `lore:`, `amount:`, `model:` (an item model id), `custom-model-data:`, `dyed-color:`, `glow:`, `tooltip:` (`false` turns off its hover tooltip), `decorations:` (`false` hides its count and durability bar), and `width:`/`height:` 1 to 256. `api.<name>` is an item a plugin hands over: see [An item from your plugin](#an-item-from-your-plugin) |
 | `head:` | A player's name, drawn as their head |
 | `if:` | Only drawn when this holds. See [Conditions](#conditions) |
 | `for-each:` | Drawn once per row of a list. See [Lists and pages](#lists-and-pages) |
@@ -273,6 +273,28 @@ body:
     custom-model-data:          # or the game's own lists, by name
       floats: [1001]
       strings: ["{gem}"]        # placeholders are filled first
+```
+
+`dyed-color:` tints a model your pack draws with a `minecraft:dye` tint (leather
+armour, or a cosmetic of your own): `"#rrggbb"` in quotes, or a number.
+Placeholders are filled first, so an input can pick the colour. Since 0.9.5.
+
+```yaml
+inputs:
+  - key: color
+    type: options
+    options:
+      - "#ff5555": Red
+      - "#5555ff": Blue
+body:
+  - item: paper
+    model: myserver:cape
+    dyed-color: "{color}"
+    width: 48
+    height: 48
+buttons:
+  - label: Preview
+    actions: ["[refresh]"]
 ```
 
 ### Inputs
@@ -1055,7 +1077,7 @@ body:
 
 Your item is asked for each time the dialog is drawn, so `refresh` shows a new
 one. The entry's own `name:`, `lore:`, `amount:`, `model:`,
-`custom-model-data:` and `glow:` are put over it where it has them. On Paper
+`custom-model-data:`, `dyed-color:` and `glow:` are put over it where it has them. On Paper
 every component of your item is shown; Spigot can only send its name, lore,
 model, custom model data, glint and a head's owner. Since 0.8.3.
 
