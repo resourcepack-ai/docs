@@ -1037,6 +1037,7 @@ engine.dialogs().info(id);                     // name, command, settings it dec
 engine.dialogs().supported();                  // false before 1.21.6
 engine.dialogs().canShow(player, id);          // would show get as far as the client?
 engine.dialogs().showing(player);              // the dialog they were last shown, if it still counts
+engine.dialogs().opening(player);              // this one time it was opened, for an answer that comes back late
 ```
 
 ```kotlin
@@ -1047,6 +1048,7 @@ engine.dialogs().info(id)                      // name, command, settings it dec
 engine.dialogs().supported()                   // false before 1.21.6
 engine.dialogs().canShow(player, id)           // would show get as far as the client?
 engine.dialogs().showing(player)               // the dialog they were last shown, if it still counts
+engine.dialogs().opening(player)               // this one time it was opened, for an answer that comes back late
 ```
 
 </CodeTabs>
@@ -1069,10 +1071,11 @@ A dialog opens straight away even if it was pushed a moment ago. `pending()`
 only tells you whether its id is in the server's registry yet, which matters
 only to a datapack or command block of your own that names it.
 
-`showing(player)` is the dialog a player was last shown, until the server
-closes it or ten minutes pass with no click in it. A player who presses Escape
-tells nobody, so read it as "may still be clicking in it", not "is on their
-screen".
+`showing(player)` is the dialog a player was last shown, until it closes or ten
+minutes pass with no click in it. Escape presses a dialog's Close, which every
+Studio dialog has, so the server hears of it. A dialog written by hand with no
+button for Escape to press closes without a word, so for those read it as "may
+still be clicking in it", not "is on their screen".
 
 ### When a player clicks a button
 
@@ -1131,7 +1134,13 @@ fun onClick(event: DialogClickEvent) {
 - **`DialogClickEvent`** is a click that reaches the server as a command. A
   link that opens a URL, copies text, or turns to a page the client already
   holds never reaches the server, and neither does a plain Close, so there is
-  no event for those.
+  no event for those. `outdated()` (0.3.23+) is true for a click made on an
+  earlier drawing than the one last sent, such as the second of two quick
+  clicks.
+- **`DialogPageChangeEvent`** (0.3.23+) is a click about to turn a page or open
+  a dropdown's list: `from()` and `to()`. Canceling stays on the page. After a
+  restart the client can turn some pages by itself; while any plugin listens to
+  this event, every turn goes through the server.
 
 For typed inputs and an action per button in Java, use
 [Dialog Engine](/dialog-engine), a separate plugin built for that.
@@ -1242,9 +1251,55 @@ engine.dialogs().reopen(player)    // the store again, with the new balance on i
 
 </CodeTabs>
 
-The server isn't told when a player closes a dialog, so `reopen` opens it
-whether it is still on screen or not. Call it in answer to a click, not on a
-timer.
+`reopen` draws whatever `showing` answers, and a hand-written dialog can close
+without the server hearing, so call it in answer to a click, not on a timer. If
+the new value takes a moment to fetch, use an opening instead.
+
+### When the answer comes back late
+
+If your plugin looks a price up and then calls `reopen`, the player may have
+closed the dialog by then, or opened the same one about another item. A
+`DialogOpening` (0.3.23+) is one time a dialog was opened for one player, and it
+only ever draws on that screen:
+
+<CodeTabs labels={["Java", "Kotlin"]}>
+
+```java
+engine.dialogs().show(player, "shop:item", Map.of("item", id));
+DialogOpening opening = engine.dialogs().opening(player).orElseThrow();
+prices.fetch(id).thenAccept(price ->
+        opening.refresh(Map.of("price", price)));   // false, and nothing drawn, if they moved on
+```
+
+```kotlin
+engine.dialogs().show(player, "shop:item", mapOf("item" to id))
+val opening = engine.dialogs().opening(player).orElseThrow()
+prices.fetch(id).thenAccept { price ->
+    opening.refresh(mapOf("price" to price))        // false, and nothing drawn, if they moved on
+}
+```
+
+</CodeTabs>
+
+`show` returns false when the dialog can't open, and then there is no opening
+to get, so check it first where that can happen.
+
+Opening the same dialog again is a new opening. Turning a page, opening a
+dropdown, changing a setting, `reopen` and `refresh` stay in the same one, and
+each adds one to `revision()`.
+
+| | |
+|---|---|
+| `isCurrent()` | Whether it is still what the player has open |
+| `page()`, `openDropdown()` | The page on the screen, and the dropdown whose list is open, if one is |
+| `refresh(changes)` | Draws it again where it is, with some values changed |
+| `turnTo(page, changes)` | The same, on another of its pages |
+| `replace(dialog, values)` | Opens another dialog in its place, as a new opening |
+| `close()` | Closes it, and nothing else the player may have open |
+
+The last four do nothing and return false once the opening is over. Every
+dialog event except `DialogSettingChangeEvent` and `DialogSlotMoveEvent` carries
+its opening as `opening()`.
 
 ### Player settings
 
@@ -1283,6 +1338,46 @@ them as `%rpengine_var_<name>%`. Limits:
 `setSetting` returns false for anything outside those. Your plugin may set any
 name, not only one a dialog declares. Nothing reopens on its own, so call
 `reopen` if they're looking at it.
+
+### Answering a control yourself
+
+To keep a control's value in your plugin instead of as a player setting, listen
+for `DialogControlEvent` (0.3.23+). It fires for every click on a switch,
+slider, stepper or dropdown, before the engine does anything, and also when the
+player picks the option it is already on. Call `setHandled(true)` and the engine
+saves nothing, turns no page and draws nothing. The dialog stays as it is until
+you answer:
+
+<CodeTabs labels={["Java", "Kotlin"]}>
+
+```java
+engine.dialogs().show(player, "shop:list", Map.of("sort", "price"));
+
+@EventHandler
+public void onControl(DialogControlEvent event) {
+    if (!event.name().equals("sort")) return;
+    event.setHandled(true);
+    // nextPage() is the page under the dropdown's list, so this closes the list too
+    event.opening().turnTo(event.nextPage(), Map.of("sort", event.selected()));
+}
+```
+
+```kotlin
+engine.dialogs().show(player, "shop:list", mapOf("sort" to "price"))
+
+@EventHandler
+fun onControl(event: DialogControlEvent) {
+    if (event.name() != "sort") return
+    event.isHandled = true
+    // nextPage() is the page under the dropdown's list, so this closes the list too
+    event.opening().turnTo(event.nextPage(), mapOf("sort" to event.selected()))
+}
+```
+
+</CodeTabs>
+
+A control shows the value the dialog was opened with before the player's own
+setting, so handing the new value to `turnTo` is what moves it.
 
 ### Your own container in a dialog
 
@@ -1332,8 +1427,8 @@ move happens, on the main thread. A move reads both slots at that moment, so a
 stale screen can't duplicate items. `DialogSlotMoveEvent` fires before every
 move in any container.
 
-`set` and `value` are safe from any thread. Everything else in dialogs touches
-a player and is main thread only.
+`set`, `value` and everything on a `DialogOpening` are safe from any thread.
+Everything else in dialogs touches a player and is main thread only.
 
 ## Vehicles
 
@@ -2118,6 +2213,8 @@ otherwise.
 | `DialogOpenEvent` | A dialog is about to be put on a player's screen. `dialog()`, `values()`, and `followed()`: true when they reached it from the dialog they were in (a page, a move, a changed setting). Canceling leaves their screen as it is |
 | `DialogClickEvent` | A player clicked something in a dialog that runs a command. `dialog()`, `values()` and `command()` (no leading slash). Canceling stops the command running |
 | `DialogCloseEvent` | A dialog the engine showed has left the player's screen (0.3.8+). `dialog()`, `values()`, `settings()`, `reason()` (`EXIT` for its Close or Escape, `BUTTON` when a click closed it, `REPLACED` by `next()`, `PLUGIN`, `QUIT`). A close the client makes without a command (a link, Escape with no button) never reaches the server. Not cancellable |
+| `DialogControlEvent` | A player clicked a switch, slider, stepper or dropdown, the option already picked included (0.3.23+). `opening()`, `dialog()`, `name()`, `previous()`, `selected()`, `repeated()`, `nextPage()`, `turnsPage()`, `outdated()`. Fires before `DialogSettingChangeEvent`. `setHandled(true)` leaves it to your plugin: nothing saved, no page turned, nothing drawn |
+| `DialogPageChangeEvent` | A player's click is about to turn a dialog's page, or open or shut a dropdown's list (0.3.23+). `opening()`, `from()`, `to()`. Canceling stays on the page |
 | `DialogSettingChangeEvent` | A player's own click on a switch, slider or dropdown is about to change a setting (0.3.8+). `dialog()`, `name()`, `oldValue()` (null if never set), `newValue()`. Canceling keeps the old value and draws the dialog again |
 | `DialogSlotMoveEvent` | A player is about to move a stack in a dialog's item slots. `dialog()`, `from()` and `to()` (slot keys like `inv/5`, `ender/3`, `api.bank/0`), `moving()` and `onto()` (the stack already there). A button click is `DialogClickEvent`, see [When a player clicks a button](#when-a-player-clicks-a-button) |
 

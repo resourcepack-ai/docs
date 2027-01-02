@@ -239,6 +239,8 @@ dialog shows, set values from code with `dialogs().set(...)` and open it again.
 Close or Escape, a click that closed it, another dialog replacing it, a plugin,
 or the player leaving. `DialogSettingChangeEvent` (0.3.8+) fires before a
 player's own click changes a setting, and canceling it keeps the old value.
+`DialogControlEvent` (0.3.23+) fires for every click on a switch, slider, stepper
+or dropdown, and lets your plugin answer it instead of the engine.
 See [Dialogs in the API](/rp-engine/api#dialogs). Moving an item in a Studio
 dialog's slots fires `DialogSlotMoveEvent`, which you can cancel.
 

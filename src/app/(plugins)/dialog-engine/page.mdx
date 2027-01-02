@@ -815,6 +815,11 @@ and `pack.url` says where you put it.
 Players with `dialogengine.pack.notify` are told the download address when the
 pack fails to load for them.
 
+If another plugin sends its own pack or clears every pack, the drawn pack is
+sent again by itself (0.9.7+). Once Dialog Engine has seen another plugin send a
+pack as players join, it waits up to three seconds for that one and sends its
+own after it, so players get one loading screen instead of two.
+
 ### Other plugins' items
 
 A drawn dialog that shows a player's inventory draws each item as itself,
@@ -986,7 +991,8 @@ was drawn with. Nothing a player types in chat presses a button.
 
 Add `depend: [DialogEngine]` to your `plugin.yml` (or `softdepend`, and check
 `DialogEngine.isEnabled()` first) and compile against the jar. The API is in
-`ai.resourcepack.dialogs.api`, and every call is main-thread only.
+`ai.resourcepack.dialogs.api`, and every call is main-thread only, except those
+on a [`DialogOpening`](#when-the-answer-comes-back-late).
 
 ```java
 DialogEngineAPI dialogs = DialogEngine.api();
@@ -1056,6 +1062,64 @@ dialogs.registerList(this, "myplugin_quests", (viewer, ctx) -> quests.of(viewer)
 
 Everything a plugin registers is dropped when it disables.
 
+### When the answer comes back late
+
+If your plugin looks a price up and then calls `refresh(player)`, the player may
+have moved on by then, or opened the same dialog about another item. A
+`DialogOpening` is one time a dialog was opened for one player, and it only ever
+draws on that screen. Since 0.9.6.
+
+```java
+dialogs.open(player, "myplugin:item", Map.of("item", id));
+DialogOpening opening = dialogs.opening(player).orElseThrow();
+prices.fetch(id).thenAccept(price ->
+        opening.refresh(Map.of("price", price)));   // false, and nothing drawn, if they moved on
+```
+
+Refreshes, page turns, dropdowns and settings stay in the same opening, and each
+adds one to `revision()`. Opening the same dialog again is a new one. It is safe
+from any thread.
+
+| | |
+|---|---|
+| `isCurrent()` | Whether it is still what the player has open |
+| `page()`, `openDropdown()` | A drawn dialog's page on the screen, and the dropdown whose list is open, if one is |
+| `refresh(changes)` | Draws it again where it is, with some values changed |
+| `turnTo(page, changes)` | The same, on another of a drawn dialog's pages |
+| `replace(id, values)` | Opens another dialog in its place, as a new opening |
+| `close()` | Closes it, and nothing else the player may have open |
+
+The last four do nothing and return false once the opening is over.
+
+A drawn dialog opened before the player has its pack is shown once the pack has
+loaded, and `opening(player)` is empty until then. `DialogOpenEvent.getOpening()`
+has it whenever that is. The click, close, page and control
+[events](#events) have `getOpening()` too.
+
+### Answering a control yourself
+
+A drawn dialog's switches, sliders, steppers and dropdowns are saved as the
+player's settings. To keep a value in your plugin instead, listen for
+`DialogControlEvent`. It fires for every click on one, before anything is done
+about it, and also when the player picks the option it is already on. Call
+`setHandled(true)` and nothing is saved, no page turns and nothing is drawn until
+you answer. Since 0.9.6.
+
+```java
+dialogs.open(player, "shop:list", Map.of("sort", "price"));
+
+@EventHandler
+public void onControl(DialogControlEvent event) {
+    if (!event.getName().equals("sort")) return;
+    event.setHandled(true);
+    // getNextPage() is the page under the dropdown's list, so this closes the list too
+    event.getOpening().turnTo(event.getNextPage(), Map.of("sort", event.getSelected()));
+}
+```
+
+A control shows the value the dialog was opened with before the player's own
+setting, so handing the new value to `turnTo` is what moves it.
+
 ### An item from your plugin
 
 A YAML dialog's body item, its icon, can be an item stack your plugin makes
@@ -1112,7 +1176,8 @@ cannot duplicate an item. `mayTake` and `mayPlace` refuse a move per slot, and
 | `DialogOpenEvent` | A dialog is about to be drawn: opened, refreshed, paged or returned to. Cancellable. `getValues()` can be changed, and `isReopened()` says whether it is the same dialog again |
 | `DialogClickEvent` | A button was pressed and its inputs passed, before its actions run. Cancellable. `getButtonId()`, `getInputs()` (what was typed, chosen and toggled), `getSettings()` (a drawn dialog's switches, sliders and dropdowns), `getValues()`, `getActions()` (changeable), `isDrawn()`, and `getContext()` to open, refresh or close |
 | `DialogCloseEvent` | A dialog left the player's screen. `getReason()` says how, `getButtonId()` which button closed it, `getNextDialogId()` what replaced it, and `getValues()` and `getSettings()` what it was left with. See below |
-| `DialogPageChangeEvent` | A player clicked to another page of a drawn dialog. Cancellable: they stay on the page they were on. `getDialogId()`, `getFromPage()`, `getToPage()`, pages named as Studio names them. Since 0.9.2 |
+| `DialogControlEvent` | A drawn dialog's switch, slider, stepper or dropdown was clicked. `getOpening()`, `getName()`, `getPrevious()`, `getSelected()`, `isRepeated()`, `getNextPage()`, `isOutdated()`. `setHandled(true)` [leaves it to your plugin](#answering-a-control-yourself). Since 0.9.6 |
+| `DialogPageChangeEvent` | A player clicked to another page of a drawn dialog, or to open or shut a dropdown's list. Cancellable: they stay on the page they were on. `getDialogId()`, `getFromPage()`, `getToPage()`, pages named as Studio names them. Since 0.9.2 |
 | `DialogSettingChangeEvent` | A switch, slider or dropdown on a drawn dialog is about to change a setting. Cancellable: the setting keeps its old value. `getName()`, `getOldValue()`, `getNewValue()` |
 | `DialogSlotMoveEvent` | A stack is about to move between a drawn dialog's item slots. Cancellable: the items stay put. `getFrom()` and `getTo()` (`inv/5`, `ender/3`...), and copies of both stacks |
 | `DialogInputErrorEvent` | An input failed its check. The message can be changed |

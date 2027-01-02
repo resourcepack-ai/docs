@@ -21,7 +21,9 @@ pack from them and sends it to players as they join. Players install nothing.
 
 - **Spigot or Paper on Minecraft 26.3 to 26.4.1** (26.4 since 3D Engine
   0.1.10), with **Java 21** (a 26.4 server itself needs Java 25). Players need
-  to be on one of those versions too.
+  to be on one of those versions too: somebody on an older game, let in by
+  ViaBackwards, is not sent the pack and does not see the models. On an older
+  server the plugin says so in the console and turns itself off.
 - Nothing else. Models that walk use Paper's pathfinding on Paper and the
   engine's own on Spigot; everything else is the same on both.
 
@@ -69,6 +71,12 @@ pack from them and sends it to players as they join. Players install nothing.
 Every `/3d reload` builds a new pack, writes it to `plugins/3DEngine/pack.zip`
 and serves it. Players get it as they join, and everyone online is sent the new
 one when a reload changes it.
+
+**Beside another plugin's pack.** If another plugin sends its own pack or clears
+every pack, 3D Engine's is sent again by itself, and a download that fails is
+tried again a few times (0.2.3+). Once it has seen another plugin send a pack as
+players join, it waits up to three seconds for that one and sends its own after
+it, so players get one loading screen instead of two.
 
 **Already sending your own pack?** Set `pack.send: false` and merge
 `pack.zip` into yours after every reload. `/3d pack` sends you the engine's

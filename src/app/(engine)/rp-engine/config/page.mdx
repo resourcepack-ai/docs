@@ -74,9 +74,10 @@ The reason in brackets says what went wrong. Usually it is one of:
   yourself (below).
 - **The pack is over 95 MB.** Make it smaller, or serve it yourself.
 
-RP Engine tries the upload again on `/rp reload`, on a restart and every six
-hours. Until then, players are sent the pack from your game port, which works
-when they connect to this server directly.
+RP Engine keeps trying the upload by itself, first after 30 seconds and then
+less often, up to every 30 minutes, and the console says when it works again.
+Until then, players are sent the pack from your game port, which works when they
+connect to this server directly.
 
 **Behind Velocity or BungeeCord** the game port cannot serve a pack, because a
 proxy only passes Minecraft through, so players get nothing until an upload
@@ -113,6 +114,12 @@ Work down this list:
    or **Prompt**. On **Disabled** the game turns down every pack the server
    sends without asking, and a player who once pressed **No** at the prompt
    can be left on Disabled.
+
+A download that fails is tried again by itself, up to three times in the first
+half a minute or so (0.3.27+), so one dropped connection needs nothing from you.
+
+If nobody is sent a pack at all, check [`default-bundle`](#the-pack-and-the-join-prompt).
+The console says so at startup when it is empty or missing.
 
 Being sent the pack on every join is normal, not a fault: the server sends it
 each time, and the game reuses the copy it already downloaded unless the pack
@@ -202,6 +209,21 @@ send:
 | `send.on-join` | `true` | Sends the packs when a player joins. With `before-join` on, only what did not arrive before it. `false` sends nothing at join, for a server that sends the packs itself |
 | `send.on-reload` | `true` | Sends everybody online the new packs after `/rp reload`. `false` keeps what they have until they next join |
 | `send.delay` | `0` | How long after joining the packs are sent, in ticks (20 a second). Does not apply to `before-join` |
+
+### When another plugin sends a pack too
+
+Some plugins send their pack in a way that removes every other pack the player
+has, and some clear them all. RP Engine notices and sends its own again, on top,
+so items and icons don't turn black and pink (0.3.27+). Players see another short
+loading screen when that happens.
+
+If the other plugin sends its pack as players join, RP Engine remembers that.
+From the next join on, it waits up to three seconds for the other pack and sends
+its own after it, so players get one loading screen instead of two. This needs
+Minecraft 1.20.3 or newer, where packs stack.
+
+For no extra loading screen at all, put the other plugin's pack
+[inside RP Engine's](#merging-other-packs) and turn off its own sending.
 
 ## How it talks
 
@@ -537,9 +559,8 @@ inside its own pack. Players get no extra pack and no extra loading screen.
 RP Engine's pack has to sit above the other plugin's, so when it has merged a
 shader, a joining player's packs wait up to three seconds for the other
 plugin's to arrive first. If it comes later than that, RP Engine sends its own
-again, on top. Some plugins (BetterHud among them) send theirs in a way that
-removes every other pack the player has, so without this RP Engine's would be
-gone.
+again, on top. See
+[When another plugin sends a pack too](#when-another-plugin-sends-a-pack-too).
 
 The console says what happened, and so does chat for players with
 `rpengine.shaders.notify` (ops), when it happens and when they join. Set

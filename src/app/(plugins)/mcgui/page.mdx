@@ -621,7 +621,7 @@ under `resource-pack`:
 | `mode` | Does |
 | --- | --- |
 | `upload` (default) | Uploads the pack to ResourcePack AI's free pack host, `packs.resourcepack.ai`, and players download it from there. Nothing to open or set up |
-| `serve` | Serves `pack.zip` itself on `port`; set `public-url` to an address players can reach, such as `http://play.example.com:25602/pack.zip`, and open that port |
+| `serve` | Serves `pack.zip` itself on `port`; set `public-url` to an address players can reach, such as `http://play.example.com:25602`, and open that port. With or without `/pack.zip` on the end both work (0.9.5+) |
 | `external` | Serves nothing: host `plugins/MCGUI/pack.zip` yourself and set `public-url`, or merge it into another plugin's pack (ItemsAdder, Nexo) and leave `public-url` blank. The pack is also unpacked into `plugins/MCGUI/pack/` for plugins that merge folders: for ItemsAdder, add `MCGUI/pack` under `resource-pack.zip.merge_other_plugins_resourcepacks_folders` in its `config.yml` and run `/iazip`. **Merge again after every MC GUI update**: an old merged pack draws pages wrong, often in the wrong colors |
 | `off` | No pack: walls show plain map colors, and pages do not open |
 
@@ -630,6 +630,14 @@ as long as your server uses it (one nothing has used for 30 days is deleted),
 and only the Minecraft client can download it. If an upload fails, MC GUI
 serves the pack itself on `port` and `public-url` until it works, and the
 console says so.
+
+When a player's game can't download the pack, the console says so with the link
+it was sent (0.9.5+). Open that link from another network: if it doesn't load
+there, the address is wrong or the port is closed.
+
+Players need Minecraft 1.21.11 or newer. Somebody on an older game, let in by
+ViaBackwards, is not sent the pack, and opening a page tells them which version
+it needs.
 
 <Callout type="warning" title="Upgrading from 0.5.2 or older">
   Your `config.yml` may still say `mode: serve` with a blank `public-url`,
